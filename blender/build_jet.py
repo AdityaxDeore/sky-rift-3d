@@ -187,7 +187,7 @@ def build_lod(spec, lod, parent, M, sfx):
     dih = math.radians(w["dihedral_deg"])
     span = w["tip_y"] - w["root_y"]
     c45 = w["tip_chamfer"] * math.cos(math.radians(45))
-    dk = (span - c45)
+    dk = (span - c45) if c45>0 else span*0.999
     tanle = (w["tip_le_x"] - w["root_le_x"]) / span
     x_te_r, x_te_t = w["root_le_x"] + w["root_chord"], w["tip_le_x"] + w["tip_chord"]
     cd = math.cos(dih)
@@ -255,7 +255,7 @@ def build_lod(spec, lod, parent, M, sfx):
     s_te1 = st["root_le_x"] + sspan * tl50 + st["tip_chord"]
     s_te = lambda d: s_te0 + d / sspan * (s_te1 - s_te0)
     s_tc = lambda d: st["tc_root"] + clamp01(d / sspan) * (st["tc_tip"] - st["tc_root"])
-    ssurf = wing.Surface(s_le, s_te, s_tc, st["root_y"], st["z"], (1.0, 0.0), (0.0, 1.0), st["te_thickness"])
+    sdih=math.radians(st.get('dihedral_deg',0)); ssurf = wing.Surface(s_le, s_te, s_tc, st["root_y"], st["z"], (math.cos(sdih), math.sin(sdih)), (-math.sin(sdih), math.cos(sdih)), st["te_thickness"])
     skeys = [(-st["root_embed"], 'n'), (0.0, 'n'), (sspan, 'n')]
     if lod < 2:
         skeys.append((d_dt - eps, 'step'))

@@ -1,550 +1,858 @@
 {
-  "afterburner": {
-    "core_cone": {
-      "colors": ["#ffd9a0", "#ff7a2a"],
-      "length": 2.0
-    },
-    "dry_turbine_emissive": {
-      "color": "#5a1a08",
-      "intensity": 0.15,
-      "when": "golden_hour_from_behind_only"
-    },
-    "flicker": {
-      "amp": 0.06,
-      "hz": 18
-    },
-    "hold_s": 0.3,
-    "note": "plan S3.7 shared AB behaviour (eagle.json omits it; added for completeness)",
-    "outer_cone": {
-      "alpha_root": 0.25,
-      "color": "#3a6cff",
-      "length": 4.5
-    },
-    "petal_open_s": 0.4,
-    "shock_diamonds": {
-      "count": 5,
-      "spacing": 0.55
-    },
-    "throttle_min": 0.95
+ "afterburner": {
+  "core_cone": {
+   "colors": [
+    "#ffd9a0",
+    "#ff7a2a"
+   ],
+   "length": 2.0
   },
-  "budgets": {
-    "lod0": 45000,
-    "lod1": 12000,
-    "lod2": 2500
+  "dry_turbine_emissive": {
+   "color": "#5a1a08",
+   "intensity": 0.15,
+   "when": "golden_hour_from_behind_only"
   },
-  "canopy": {
-    "bubble": {
-      "embed": 0.03,
-      "half_width": [
-        [5.1, 0.52],
-        [5.6, 0.6],
-        [7.0, 0.6],
-        [8.3, 0.3]
-      ],
-      "kind": "one_piece_clamshell",
-      "mid_bow_x": 6.5,
-      "n": 2.2,
-      "peak": [
-        [5.1, 1.18],
-        [5.6, 1.3],
-        [6.5, 1.24],
-        [7.0, 1.26],
-        [8.3, 0.82]
-      ],
-      "profile_note": "plan peaks z1.30@x5.6 and z1.26@x7.0 and sill half-width 0.60 are exact; other profile points derived to close onto spine/sill",
-      "seats": ["pilot", "rio"],
-      "x0": 5.1,
-      "x1": 8.3
-    },
-    "glass_thickness": 0.008,
-    "reflect_boost": 0.1,
-    "tint": "neutral_grey",
-    "tint_note": "derived, plan gives no tomcat tint (eagle values)",
-    "windscreen": {
-      "base_half_width": 0.32,
-      "corner_t": 0.6,
-      "frame": 0.05,
-      "note": "x/pieces plan; frame/base/corner derived (eagle pattern)",
-      "pieces": 3,
-      "x0": 4.2,
-      "x1": 5.1
-    }
+  "flicker": {
+   "amp": 0.06,
+   "hz": 18
   },
-  "cockpit": {
-    "dep": [5.4, 0.95],
-    "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
-    "rio_tub_x": 7.0,
-    "seats": 2,
-    "tub": {
-      "floor_dz": -1.05,
-      "half_width": 0.44,
-      "x_aft": 0.6,
-      "x_fwd": -1.1
-    }
+  "hold_s": 0.3,
+  "note": "plan S3.7 shared AB behaviour (eagle.json omits it; added for completeness)",
+  "outer_cone": {
+   "alpha_root": 0.25,
+   "color": "#3a6cff",
+   "length": 4.5
   },
-  "cockpit_well": {
-    "floor_z": -0.1,
-    "inset": 0.07,
-    "max_hw": 0.44,
-    "note": "derived (eagle pattern, stretched for tandem seats); floor_z = dep z 0.95 + tub floor_dz -1.05",
-    "x0": 4.5,
-    "x1": 8.0
+  "petal_open_s": 0.4,
+  "shock_diamonds": {
+   "count": 5,
+   "spacing": 0.55
   },
-  "control_limits_deg": {
-    "aileron_spoiler": 20,
-    "le_flap": [0, 25],
-    "note": "S3.0 table; speed_brake 60 is S3.4 beaver-tail value, overrides S3.0 generic 45",
-    "rudder": 30,
-    "speed_brake": [0, 60],
-    "stab": 20,
-    "wing_pivot": [20, 68]
-  },
-  "dims": {
-    "H": 4.9,
-    "L": 19.1,
-    "note": "span_swept 11.0 is plan geometry (real jet 11.65, plan S2 fn2); fin tip z 3.29 gives H 4.94, within tol",
-    "span": 19.5,
-    "span_at_sweep_deg": 20,
-    "span_swept": 11.0,
-    "span_swept_at_sweep_deg": 68,
-    "tol": 0.02,
-    "wing_area": 52.5,
-    "x_cg": 9.93,
-    "z_ground": -1.65
-  },
-  "fins": {
-    "cant_deg": 5.0,
-    "height": 2.6,
-    "le_sweep_deg": 40.0,
-    "mount": "nacelle inner tops",
-    "root_chord": 3.3,
-    "root_embed": 0.18,
-    "root_embed_note": "root_z 0.70 is nacelle top at centre_y 1.90; fin at y 1.62 sits on the curved shoulder (surface z ~0.63-0.68), embed 0.18 reaches into nacelle",
-    "root_le_x": 13.8,
-    "root_z": 0.7,
-    "rudder": {
-      "eta": [0.0, 0.85],
-      "xi": 0.7
-    },
-    "rudder_note": "derived, plan gives no tomcat rudder fraction (S3.0 limit +-30deg only)",
-    "tc": 0.05,
-    "tc_note": "derived, plan gives no fin tc",
-    "te_thickness": 0.006,
-    "tip_band": 0.25,
-    "tip_chord": 1.2,
-    "y": 1.62
-  },
-  "fuselage": {
-    "beaver_tail": {
-      "note": "centre body between nozzles; plan hw/thickness at both ends, z centre derived to sit between nacelle centrelines z0.0",
-      "speed_brakes": {
-        "deflection_deg": [0, 60],
-        "half_width": 0.55,
-        "note": "x/half_width derived (plan: brakes on beaver tail, no size); sized inside beaver-tail planform so hinge edge stays on the tail",
-        "surfaces": ["top", "bottom"],
-        "x0": 17.9,
-        "x1": 18.9
-      },
-      "stations": [
-        {
-          "half_width": 1.0,
-          "thickness": 0.25,
-          "x": 17.6,
-          "z": 0.05
-        },
-        {
-          "half_width": 0.6,
-          "thickness": 0.12,
-          "x": 19.1,
-          "z": 0.05
-        }
-      ]
-    },
-    "columns": ["x", "hw", "zt", "zb", "zw", "nt", "nb"],
-    "derived_stations": [
-      [8.2, 1.9, 0.62, -0.48, 0.05, 3.4, 3.4]
+  "throttle_min": 0.95
+ },
+ "budgets": {
+  "lod0": 45000,
+  "lod1": 12000,
+  "lod2": 2500
+ },
+ "canopy": {
+  "bubble": {
+   "embed": 0.03,
+   "half_width": [
+    [
+     5.1,
+     0.52
     ],
-    "derived_stations_note": "not in plan table: shape-only blend core->pancake so the loft does not jump hw 0.70->2.62 between x7.0 and 9.5 (intake trunks + glove cover the sides there)",
-    "major_joints": [4.2, 5.2, 7.0, 9.6, 11.2, 13.8, 16.0, 17.6],
-    "major_joints_note": "derived from S3.4 station notes (windscreen/glove LE/intake/glove tip/pivot/fin LE/stab LE/nozzle start)",
-    "nose_ogive_power": 0.55,
-    "note": "core forward fuselage, then flat pancake centre body. Aft rows: hw is nacelle outer (1.90+0.72), zt/zb are the PANCAKE top/bottom; nacelle zt/zb are in nacelles.stations. x7.0 row is core only (hw 0.70); intake outer 2.62 at that x is the intake trunk, see intake.trunk",
-    "nt_nb_note": "plan gives nt/nb '-' at x0.0 and x17.6; 2.0/4.0 filled derived, checked rows unchanged",
-    "pitot": {
-      "length": 0.6,
-      "note": "length plan S3.4; r derived (viper pitot r in plan)",
-      "r": 0.02
-    },
-    "stations": [
-      [0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0],
-      [1.2, 0.34, 0.32, -0.3, 0.0, 2.0, 2.0],
-      [2.8, 0.54, 0.56, -0.5, 0.0, 2.0, 2.2],
-      [4.2, 0.62, 0.7, -0.6, 0.0, 2.2, 2.4],
-      [6.0, 0.66, 0.74, -0.66, 0.0, 2.3, 2.6],
-      [7.0, 0.7, 0.72, -0.7, 0.0, 2.4, 2.8],
-      [9.5, 2.62, 0.5, -0.25, 0.12, 4.0, 4.0],
-      [12.0, 2.62, 0.48, -0.25, 0.12, 4.0, 4.0],
-      [13.8, 2.6, 0.45, -0.22, 0.12, 4.0, 4.0],
-      [16.0, 2.55, 0.4, -0.2, 0.1, 4.0, 4.0],
-      [17.6, 2.45, 0.3, -0.15, 0.08, 4.0, 4.0]
+    [
+     5.6,
+     0.6
     ],
-    "zw_note": "plan gives zw '-' aft of x7.0; values above are derived (mid pancake) so the loft has a max-width line"
-  },
-  "gear": {
-    "Gear_Nose": {
-      "door_dy": 0.26,
-      "door_len": 1.0,
-      "fork": true,
-      "rake": -0.12,
-      "strut_r": 0.07,
-      "strut_top_z": -0.55,
-      "tyre_r": 0.32,
-      "tyre_w": 0.18,
-      "x": 5.8,
-      "y": 0.0
-    },
-    "Gear_R": {
-      "door_dy": -0.24,
-      "door_len": 1.6,
-      "rake": 0.0,
-      "strut_r": 0.09,
-      "strut_top_z": -0.65,
-      "tyre_r": 0.46,
-      "tyre_w": 0.24,
-      "wheel_dy": 0.17,
-      "x": 11.8,
-      "y": 2.0
-    },
-    "note": "derived entirely (plan gives z_ground only, hangar); sized so wheel bottoms sit on z_ground -1.65 and strut tops embed in body/nacelle"
-  },
-  "glove": {
-    "le_root": [5.2, 0.7],
-    "le_sweep_deg": 65.6,
-    "le_tip": [9.6, 2.7],
-    "note": "fixed glove, extra block (no eagle equivalent). LE and pivot chord plan; TE/root/z derived sized so outer-wing root stays buried in the glove at every sweep 20-68deg",
-    "pivot_chord": 5.4,
-    "pivot_chord_x": [9.6, 15.0],
-    "root_embed": 0.15,
-    "tc": 0.07,
-    "te_root": [13.2, 0.7],
-    "te_root_note": "derived, plan gives no glove TE at root",
-    "te_tip": [15.0, 2.7],
-    "vanes": {
-      "chord": 0.45,
-      "cosmetic": true,
-      "extend_above_mach": 1.0,
-      "length": 0.8,
-      "note": "length/x/mach plan; chord/thickness/travel derived, vane root embedded in glove LE when retracted",
-      "shape": "triangular",
-      "thickness": 0.03,
-      "travel": 0.55,
-      "x0": 6.6,
-      "x1": 7.5
-    },
-    "z": 0.3,
-    "z_note": "derived: glove centre 0.05 below outer-wing z 0.35, tc 7% of 5.4 chord = 0.38 thick, so wing root (0.31 thick) sits inside glove slot"
-  },
-  "hardpoints": {
-    "Gun": [7.8, -1.95, 0.15],
-    "MSL_1": [10.5, 0.55, -0.4],
-    "MSL_2": [13.0, 0.55, -0.4],
-    "WingPylon_R": {
-      "note": "outer-panel local coords, moves with sweep",
-      "panel_s": 3.2,
-      "xi": 0.45
-    },
-    "note": "derived positions (plan S3.8 store sizes only); wing pylon must be parented to outer panel so it follows sweep"
-  },
-  "id": "tomcat",
-  "intake": {
-    "cavity": {
-      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
-      "note": "duct cavity subtracted from trunk; starts ahead of face so boolean leaves the lip. Sizes derived from face minus lip",
-      "stations": [
-        [6.6, 1.95, 0.485, 0.61, -0.71, 6.0],
-        [7.9, 1.93, 0.54, 0.6, -0.71, 5.0],
-        [9.5, 1.9, 0.56, 0.58, -0.68, 4.0],
-        [10.5, 1.9, 0.5, 0.5, -0.6, 3.5]
-      ]
-    },
-    "compressor": {
-      "blades": 28,
-      "depth": 3.1,
-      "note": "derived, plan gives duct depth only; r sized inside cavity hw 0.485..0.55, depth inside 3.5 duct",
-      "r": 0.52
-    },
-    "duct_depth": 3.5,
-    "face_width": 1.05,
-    "face_yc": 1.95,
-    "face_zb": -0.75,
-    "face_zt": 0.65,
-    "kind": "rectangular_raked",
-    "lip": 0.04,
-    "lip_note": "derived, plan gives no tomcat lip thickness (eagle 0.03)",
-    "rake_bottom_x": 7.9,
-    "rake_deg": 48,
-    "rake_note": "plan gives rake 48deg AND lip x 7.0/7.9 over 1.40 height (that dx is 32.7deg from vertical); lip x positions are authoritative for geometry",
-    "rake_top_x": 7.0,
-    "ramp_panel": {
-      "finish": "dark",
-      "inside": "top",
-      "length": 1.2,
-      "note": "plan: dark variable ramp panel on top inside, no size; length derived"
-    },
-    "splitter": {
-      "aft_embed_x": 8.1,
-      "gap": 0.1,
-      "length": 1.6,
-      "note": "gap plan (large splitter plate); thickness/length/x derived, aft end embedded into trunk side so plate touches body+trunk",
-      "thickness": 0.03,
-      "x0": 6.5
-    },
-    "trunk": {
-      "note": "same loft as nacelles.stations (face ring raked rake_top_x..rake_bottom_x); kept as reference, do not build twice",
-      "ref": "nacelles.stations"
-    },
-    "white_depth": 0.4,
-    "white_depth_note": "S3.0/S5.5 shared intake interior, not restated for tomcat"
-  },
-  "lod": {
-    "lod0": {
-      "airfoil": 32,
-      "boom_ring": 24,
-      "boom_rings": 20,
-      "canopy_len": 16,
-      "canopy_ring": 32,
-      "cockpit": true,
-      "fin_span": 12,
-      "frames": true,
-      "petal_ang": 3,
-      "petal_len": 4,
-      "ring": 64,
-      "rings": 48,
-      "span": 16,
-      "trunk_ring": 32,
-      "trunk_rings": 26
-    },
-    "lod1": {
-      "airfoil": 12,
-      "boom_ring": 12,
-      "boom_rings": 10,
-      "canopy_len": 8,
-      "canopy_ring": 16,
-      "cockpit": false,
-      "fin_span": 4,
-      "frames": false,
-      "petal_ang": 1,
-      "petal_len": 1,
-      "ring": 24,
-      "rings": 30,
-      "span": 6,
-      "trunk_ring": 16,
-      "trunk_rings": 12
-    },
-    "lod2": {
-      "airfoil": 5,
-      "boom_ring": 8,
-      "boom_rings": 5,
-      "canopy_len": 4,
-      "canopy_ring": 8,
-      "cockpit": false,
-      "fin_span": 2,
-      "frames": false,
-      "petal_ang": 0,
-      "petal_len": 0,
-      "ring": 10,
-      "rings": 14,
-      "span": 2,
-      "trunk_ring": 8,
-      "trunk_rings": 5
-    },
-    "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial); eagle.json deviates (64 rings, lod2 ring 12) - flagged. Other counts copied from eagle, derived"
-  },
-  "nacelles": {
-    "centre_y": 1.9,
-    "columns": ["x", "yc", "hw", "zt", "zb", "n"],
-    "max_r": 0.72,
-    "note": "wide nacelles, centres y +-1.90, max r 0.72 (plan). Loft doubles as intake trunk forward and engine bay aft; it must intersect the pancake slab (zt 0.50/zb -0.25) along its whole length - nacelle zt/zb below are the plan S3.4 nacelle values",
-    "stations": [
-      [7.0, 1.95, 0.525, 0.65, -0.75, 6.0],
-      [7.9, 1.93, 0.62, 0.68, -0.75, 5.0],
-      [9.5, 1.9, 0.72, 0.7, -0.75, 3.5],
-      [12.0, 1.9, 0.72, 0.72, -0.75, 3.5],
-      [13.8, 1.9, 0.7, 0.7, -0.72, 3.0],
-      [16.0, 1.9, 0.65, 0.65, -0.7, 2.5],
-      [17.6, 1.9, 0.62, 0.62, -0.62, 2.0]
+    [
+     7.0,
+     0.6
     ],
-    "stations_note": "x7.0 face ring from intake face (yc 1.95, w 1.05, z 0.65..-0.75); x7.9 derived flare to nacelle width; x9.5-17.6 zt/zb plan, hw derived = outer hw minus centre_y (2.62-1.90=0.72 etc); n derived (rectangular face -> round nozzle start r 0.62)"
-  },
-  "name": "Tomcat",
-  "nozzle": {
-    "count": 2,
-    "flameholder_depth": 1.4,
-    "flameholder_note": "derived (eagle plan value), not restated for tomcat",
-    "heat_tint": ["#b08a4a", "#4a4f7a", "#6f7378"],
-    "heat_tint_note": "S3.1 ramp, not restated for tomcat",
-    "petals": {
-      "count": 18,
-      "fill": 0.92,
-      "length": 1.3,
-      "r_base": 0.6,
-      "r_exit_ab": 0.58,
-      "r_exit_dry": 0.48,
-      "thickness": 0.02,
-      "x0": 17.8
-    },
-    "shroud": {
-      "note": "derived split of plan nozzle start x17.6 r0.62 and petal length 1.3 ending at exit x19.1",
-      "r_in": 0.55,
-      "r_out0": 0.62,
-      "r_out1": 0.6,
-      "x0": 17.6,
-      "x1": 17.8
-    },
-    "tail_cone": {
-      "length": 0.7,
-      "note": "derived (eagle pattern), plan S3.0 turbine cone only",
-      "r": 0.22,
-      "x0": 17.6
-    },
-    "y": 1.9,
-    "z": 0.0,
-    "z_note": "derived: x17.6 nacelle zt 0.62 / zb -0.62 centres nozzle on z0.0"
-  },
-  "paint": {
-    "antiglare": "#1d1f22",
-    "fin_band": "#5a6a7a",
-    "lower": "#8a929a",
-    "metalness": 0.05,
-    "note": "plan S5.4 (outside S2-3, kept for eagle schema parity)",
-    "radome": "#5d6168",
-    "radome_value": -0.08,
-    "roughness": 0.58,
-    "seat": "#3d4a36",
-    "tub": "#4f5357",
-    "upper": "#6b7480"
-  },
-  "stab": {
-    "all_moving": true,
-    "dihedral_deg": 0.0,
-    "dihedral_note": "derived, plan gives z only",
-    "le_sweep_deg": 50.0,
-    "pivot_xi": 0.4,
-    "pivot_xi_note": "derived (eagle value), plan S3.0 all-moving +-20deg only",
-    "root_chord": 3.2,
-    "root_embed": 0.2,
-    "root_embed_note": "root_y 2.55 is exactly nacelle outer hw at x16.0, so root section is extended 0.20 inboard into the nacelle for contact",
-    "root_le_x": 16.0,
-    "root_y": 2.55,
-    "tc_note": "derived, plan gives no stab tc (eagle pattern)",
-    "tc_root": 0.05,
-    "tc_tip": 0.04,
-    "te_thickness": 0.006,
-    "tip_chord": 1.2,
-    "tip_te_x": 20.1,
-    "tip_y": 4.99,
-    "z": -0.05
-  },
-  "stores": {
-    "FuelTank2300L": {
-      "diameter": 0.75,
-      "length": 7.2,
-      "mount": "hangar loadout only"
-    },
-    "MRAAM": {
-      "diameter": 0.178,
-      "fin_span": 0.53,
-      "fins": "4 mid + 4 tail",
-      "length": 3.65
-    },
-    "SRAAM": {
-      "diameter": 0.127,
-      "fin_span": 0.64,
-      "fins": "4 canards + 4 tail",
-      "length": 2.87,
-      "mount": "side bays"
-    },
-    "note": "plan S3.8 real-scale table, tomcat-applicable rows; pylon chord 1.2 thickness 0.10, must touch wing underside and store",
-    "pylon": {
-      "chord": 1.2,
-      "thickness": 0.1
-    }
-  },
-  "type": "F-14-like swing-wing interceptor",
-  "units": "metres; x aft from nose tip, y starboard, z up from FRL",
-  "ventral_fins": {
-    "cant_deg": 20.0,
-    "mount": "under nacelles",
-    "root_chord": 1.6,
-    "root_embed": 0.15,
-    "root_embed_note": "CONTACT FIX: plan root z -0.75 is ~0.045 BELOW nacelle bottom at x15.2 (zb ~-0.705); root extended 0.15 up into nacelle or it floats",
-    "root_le_x": 15.2,
-    "root_z": -0.75,
-    "span": 0.7,
-    "tc": 0.05,
-    "tip_chord": 1.1,
-    "tip_chord_tc_note": "derived, plan gives chord/span/cant only",
-    "y": 1.95
-  },
-  "wing": {
-    "dihedral_deg": 0.0,
-    "kind": "swing_outer_panel",
-    "manual_override": true,
-    "note": "extra fields vs eagle: pivot/sweep schedule. Panel length measured from pivot; root section extended inboard of pivot (root_embed_s) so it never leaves the glove",
-    "panel_length": 7.5,
-    "pivot": [11.2, 2.7],
-    "pivot_chord_fraction": 0.45,
-    "pivot_chord_fraction_note": "derived, plan gives pivot point but not its chordwise position; 0.45c keeps root LE corner inside glove LE line at 20deg and root TE corner buried at 68deg",
-    "rib_pitch": 0.55,
-    "root_chord": 3.4,
-    "root_embed": 0.12,
-    "root_embed_s": -0.6,
-    "spars": [0.15, 0.7],
-    "surfaces": [
-      {
-        "eta": [0.02, 0.98],
-        "name": "Slat",
-        "xi": 0.15
-      },
-      {
-        "eta": [0.02, 0.98],
-        "name": "Flap",
-        "xi": 0.75
-      },
-      {
-        "eta": [0.15, 0.85],
-        "name": "Spoiler",
-        "side": "top",
-        "xi": 0.55
-      }
+    [
+     8.3,
+     0.3
+    ]
+   ],
+   "kind": "one_piece_clamshell",
+   "mid_bow_x": 6.5,
+   "n": 2.2,
+   "peak": [
+    [
+     5.1,
+     1.18
     ],
-    "surfaces_note": "plan: spoilers on top, full-span slats/flaps (panel lines + separate nodes); xi/eta derived (slat/flap eta full-span per plan, spoiler eta guessed)",
-    "sweep_deg": {
-      "max": 68,
-      "min": 20
-    },
-    "sweep_schedule": [
-      {
-        "mach_below": 0.4,
-        "sweep_deg": 20
-      },
-      {
-        "interp": "linear",
-        "mach": [0.4, 0.9],
-        "sweep_deg": [20, 50]
-      },
-      {
-        "mach_above": 0.9,
-        "sweep_deg": 68
-      }
+    [
+     5.6,
+     1.3
     ],
-    "sweep_schedule_note": "exactly as plan; GAP: plan jumps 50->68deg at 0.9M with no ramp band - runtime must smooth or accept the step, not specified",
-    "tc_root": 0.09,
-    "tc_tip": 0.06,
-    "te_thickness": 0.008,
-    "tip_chord": 1.3,
-    "tip_y_at_20deg": 9.75,
-    "tip_y_at_68deg": 5.51,
-    "z": 0.35
+    [
+     6.5,
+     1.24
+    ],
+    [
+     7.0,
+     1.26
+    ],
+    [
+     8.3,
+     0.82
+    ]
+   ],
+   "profile_note": "plan peaks z1.30@x5.6 and z1.26@x7.0 and sill half-width 0.60 are exact; other profile points derived to close onto spine/sill",
+   "seats": [
+    "pilot",
+    "rio"
+   ],
+   "x0": 5.1,
+   "x1": 8.3
+  },
+  "glass_thickness": 0.008,
+  "reflect_boost": 0.1,
+  "tint": "neutral_grey",
+  "tint_note": "derived, plan gives no tomcat tint (eagle values)",
+  "windscreen": {
+   "base_half_width": 0.32,
+   "corner_t": 0.6,
+   "frame": 0.05,
+   "note": "x/pieces plan; frame/base/corner derived (eagle pattern)",
+   "pieces": 3,
+   "x0": 4.2,
+   "x1": 5.1
   }
+ },
+ "cockpit": {
+  "dep": [
+   5.4,
+   0.95
+  ],
+  "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
+  "rio_tub_x": 7.0,
+  "seats": 2,
+  "tub": {
+   "floor_dz": -1.05,
+   "half_width": 0.44,
+   "x_aft": 0.6,
+   "x_fwd": -1.1
+  }
+ },
+ "cockpit_well": {
+  "floor_z": -0.1,
+  "inset": 0.07,
+  "max_hw": 0.44,
+  "note": "derived (eagle pattern, stretched for tandem seats); floor_z = dep z 0.95 + tub floor_dz -1.05",
+  "x0": 4.5,
+  "x1": 8.0
+ },
+ "control_limits_deg": {
+  "aileron_spoiler": 20,
+  "le_flap": [
+   0,
+   25
+  ],
+  "note": "S3.0 table; speed_brake 60 is S3.4 beaver-tail value, overrides S3.0 generic 45",
+  "rudder": 30,
+  "speed_brake": [
+   0,
+   60
+  ],
+  "stab": 20,
+  "wing_pivot": [
+   20,
+   68
+  ]
+ },
+ "dims": {
+  "H": 4.9,
+  "L": 19.1,
+  "note": "span_swept 11.0 is plan geometry (real jet 11.65, plan S2 fn2); fin tip z 3.29 gives H 4.94, within tol",
+  "span": 19.5,
+  "span_at_sweep_deg": 20,
+  "span_swept": 11.0,
+  "span_swept_at_sweep_deg": 68,
+  "tol": 0.02,
+  "wing_area": 52.5,
+  "x_cg": 9.93,
+  "z_ground": -1.65
+ },
+ "fins": {
+  "cant_deg": 5.0,
+  "height": 2.6,
+  "le_sweep_deg": 40.0,
+  "mount": "nacelle inner tops",
+  "root_chord": 3.3,
+  "root_embed": 0.18,
+  "root_embed_note": "root_z 0.70 is nacelle top at centre_y 1.90; fin at y 1.62 sits on the curved shoulder (surface z ~0.63-0.68), embed 0.18 reaches into nacelle",
+  "root_le_x": 13.8,
+  "root_z": 0.7,
+  "rudder": {
+   "eta": [
+    0.0,
+    0.85
+   ],
+   "xi": 0.7
+  },
+  "rudder_note": "derived, plan gives no tomcat rudder fraction (S3.0 limit +-30deg only)",
+  "tc": 0.05,
+  "tc_note": "derived, plan gives no fin tc",
+  "te_thickness": 0.006,
+  "tip_band": 0.25,
+  "tip_chord": 1.2,
+  "y": 1.62
+ },
+ "fuselage": {
+  "beaver_tail": {
+   "note": "centre body between nozzles; plan hw/thickness at both ends, z centre derived to sit between nacelle centrelines z0.0",
+   "speed_brakes": {
+    "deflection_deg": [
+     0,
+     60
+    ],
+    "half_width": 0.55,
+    "note": "x/half_width derived (plan: brakes on beaver tail, no size); sized inside beaver-tail planform so hinge edge stays on the tail",
+    "surfaces": [
+     "top",
+     "bottom"
+    ],
+    "x0": 17.9,
+    "x1": 18.9
+   },
+   "stations": [
+    {
+     "half_width": 1.0,
+     "thickness": 0.25,
+     "x": 17.6,
+     "z": 0.05
+    },
+    {
+     "half_width": 0.6,
+     "thickness": 0.12,
+     "x": 19.1,
+     "z": 0.05
+    }
+   ]
+  },
+  "columns": [
+   "x",
+   "hw",
+   "zt",
+   "zb",
+   "zw",
+   "nt",
+   "nb"
+  ],
+  "derived_stations": [
+   [
+    8.2,
+    1.9,
+    0.62,
+    -0.48,
+    0.05,
+    3.4,
+    3.4
+   ]
+  ],
+  "derived_stations_note": "not in plan table: shape-only blend core->pancake so the loft does not jump hw 0.70->2.62 between x7.0 and 9.5 (intake trunks + glove cover the sides there)",
+  "major_joints": [
+   4.2,
+   5.2,
+   7.0,
+   9.6,
+   11.2,
+   13.8,
+   16.0,
+   17.6
+  ],
+  "major_joints_note": "derived from S3.4 station notes (windscreen/glove LE/intake/glove tip/pivot/fin LE/stab LE/nozzle start)",
+  "nose_ogive_power": 0.55,
+  "note": "core forward fuselage, then flat pancake centre body. Aft rows: hw is nacelle outer (1.90+0.72), zt/zb are the PANCAKE top/bottom; nacelle zt/zb are in nacelles.stations. x7.0 row is core only (hw 0.70); intake outer 2.62 at that x is the intake trunk, see intake.trunk",
+  "nt_nb_note": "plan gives nt/nb '-' at x0.0 and x17.6; 2.0/4.0 filled derived, checked rows unchanged",
+  "pitot": {
+   "length": 0.6,
+   "note": "length plan S3.4; r derived (viper pitot r in plan)",
+   "r": 0.02
+  },
+  "stations": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    2.0
+   ],
+   [
+    1.2,
+    0.34,
+    0.32,
+    -0.3,
+    0.0,
+    2.0,
+    2.0
+   ],
+   [
+    2.8,
+    0.54,
+    0.56,
+    -0.5,
+    0.0,
+    2.0,
+    2.2
+   ],
+   [
+    4.2,
+    0.62,
+    0.7,
+    -0.6,
+    0.0,
+    2.2,
+    2.4
+   ],
+   [
+    6.0,
+    0.66,
+    0.74,
+    -0.66,
+    0.0,
+    2.3,
+    2.6
+   ],
+   [
+    7.0,
+    0.7,
+    0.72,
+    -0.7,
+    0.0,
+    2.4,
+    2.8
+   ],
+   [
+    9.5,
+    2.62,
+    0.5,
+    -0.25,
+    0.12,
+    4.0,
+    4.0
+   ],
+   [
+    12.0,
+    2.62,
+    0.48,
+    -0.25,
+    0.12,
+    4.0,
+    4.0
+   ],
+   [
+    13.8,
+    2.6,
+    0.45,
+    -0.22,
+    0.12,
+    4.0,
+    4.0
+   ],
+   [
+    16.0,
+    2.55,
+    0.4,
+    -0.2,
+    0.1,
+    4.0,
+    4.0
+   ],
+   [
+    17.6,
+    2.45,
+    0.3,
+    -0.15,
+    0.08,
+    4.0,
+    4.0
+   ]
+  ],
+  "zw_note": "plan gives zw '-' aft of x7.0; values above are derived (mid pancake) so the loft has a max-width line"
+ },
+ "gear": {
+  "Gear_Nose": {
+   "door_dy": 0.26,
+   "door_len": 1.0,
+   "fork": true,
+   "rake": -0.12,
+   "strut_r": 0.07,
+   "strut_top_z": -0.55,
+   "tyre_r": 0.32,
+   "tyre_w": 0.18,
+   "x": 5.8,
+   "y": 0.0
+  },
+  "Gear_R": {
+   "door_dy": -0.24,
+   "door_len": 1.6,
+   "rake": 0.0,
+   "strut_r": 0.09,
+   "strut_top_z": -0.65,
+   "tyre_r": 0.46,
+   "tyre_w": 0.24,
+   "wheel_dy": 0.17,
+   "x": 11.8,
+   "y": 2.0
+  }
+ },
+ "glove": {
+  "le_root": [
+   5.2,
+   0.7
+  ],
+  "le_sweep_deg": 65.6,
+  "le_tip": [
+   9.6,
+   2.7
+  ],
+  "note": "fixed glove, extra block (no eagle equivalent). LE and pivot chord plan; TE/root/z derived sized so outer-wing root stays buried in the glove at every sweep 20-68deg",
+  "pivot_chord": 5.4,
+  "pivot_chord_x": [
+   9.6,
+   15.0
+  ],
+  "root_embed": 0.15,
+  "tc": 0.07,
+  "te_root": [
+   13.2,
+   0.7
+  ],
+  "te_root_note": "derived, plan gives no glove TE at root",
+  "te_tip": [
+   15.0,
+   2.7
+  ],
+  "vanes": {
+   "chord": 0.45,
+   "cosmetic": true,
+   "extend_above_mach": 1.0,
+   "length": 0.8,
+   "note": "length/x/mach plan; chord/thickness/travel derived, vane root embedded in glove LE when retracted",
+   "shape": "triangular",
+   "thickness": 0.03,
+   "travel": 0.55,
+   "x0": 6.6,
+   "x1": 7.5
+  },
+  "z": 0.3,
+  "z_note": "derived: glove centre 0.05 below outer-wing z 0.35, tc 7% of 5.4 chord = 0.38 thick, so wing root (0.31 thick) sits inside glove slot"
+ },
+ "hardpoints": {
+  "Gun": [
+   7.8,
+   -1.95,
+   0.15
+  ],
+  "MSL_1": [
+   10.5,
+   0.55,
+   -0.4
+  ],
+  "MSL_2": [
+   13.0,
+   0.55,
+   -0.4
+  ],
+  "WingPylon_R": {
+   "note": "outer-panel local coords, moves with sweep",
+   "panel_s": 3.2,
+   "xi": 0.45
+  }
+ },
+ "id": "tomcat",
+ "intake": {
+  "cavity": {
+   "columns": [
+    "x",
+    "yc",
+    "hw",
+    "zt",
+    "zb",
+    "n"
+   ],
+   "note": "duct cavity subtracted from trunk; starts ahead of face so boolean leaves the lip. Sizes derived from face minus lip",
+   "stations": [
+    [
+     6.6,
+     1.95,
+     0.485,
+     0.61,
+     -0.71,
+     6.0
+    ],
+    [
+     7.9,
+     1.93,
+     0.54,
+     0.6,
+     -0.71,
+     5.0
+    ],
+    [
+     9.5,
+     1.9,
+     0.56,
+     0.58,
+     -0.68,
+     4.0
+    ],
+    [
+     10.5,
+     1.9,
+     0.5,
+     0.5,
+     -0.6,
+     3.5
+    ]
+   ]
+  },
+  "compressor": {
+   "blades": 28,
+   "depth": 3.1,
+   "note": "derived, plan gives duct depth only; r sized inside cavity hw 0.485..0.55, depth inside 3.5 duct",
+   "r": 0.52
+  },
+  "duct_depth": 3.5,
+  "face_width": 1.05,
+  "face_yc": 1.95,
+  "face_zb": -0.75,
+  "face_zt": 0.65,
+  "kind": "rectangular_raked",
+  "lip": 0.04,
+  "lip_note": "derived, plan gives no tomcat lip thickness (eagle 0.03)",
+  "rake_bottom_x": 7.9,
+  "rake_deg": 48,
+  "rake_note": "plan gives rake 48deg AND lip x 7.0/7.9 over 1.40 height (that dx is 32.7deg from vertical); lip x positions are authoritative for geometry",
+  "rake_top_x": 7.0,
+  "ramp_panel": {
+   "finish": "dark",
+   "inside": "top",
+   "length": 1.2,
+   "note": "plan: dark variable ramp panel on top inside, no size; length derived"
+  },
+  "splitter": {
+   "aft_embed_x": 8.1,
+   "gap": 0.1,
+   "length": 1.6,
+   "note": "gap plan (large splitter plate); thickness/length/x derived, aft end embedded into trunk side so plate touches body+trunk",
+   "thickness": 0.03,
+   "x0": 6.5
+  },
+  "trunk": {
+   "note": "same loft as nacelles.stations (face ring raked rake_top_x..rake_bottom_x); kept as reference, do not build twice",
+   "ref": "nacelles.stations"
+  },
+  "white_depth": 0.4,
+  "white_depth_note": "S3.0/S5.5 shared intake interior, not restated for tomcat"
+ },
+ "lod": {
+  "lod0": {
+   "airfoil": 32,
+   "boom_ring": 24,
+   "boom_rings": 20,
+   "canopy_len": 16,
+   "canopy_ring": 32,
+   "cockpit": true,
+   "fin_span": 12,
+   "frames": true,
+   "petal_ang": 3,
+   "petal_len": 4,
+   "ring": 64,
+   "rings": 48,
+   "span": 16,
+   "trunk_ring": 32,
+   "trunk_rings": 26
+  },
+  "lod1": {
+   "airfoil": 12,
+   "boom_ring": 12,
+   "boom_rings": 10,
+   "canopy_len": 8,
+   "canopy_ring": 16,
+   "cockpit": false,
+   "fin_span": 4,
+   "frames": false,
+   "petal_ang": 1,
+   "petal_len": 1,
+   "ring": 24,
+   "rings": 30,
+   "span": 6,
+   "trunk_ring": 16,
+   "trunk_rings": 12
+  },
+  "lod2": {
+   "airfoil": 5,
+   "boom_ring": 8,
+   "boom_rings": 5,
+   "canopy_len": 4,
+   "canopy_ring": 8,
+   "cockpit": false,
+   "fin_span": 2,
+   "frames": false,
+   "petal_ang": 0,
+   "petal_len": 0,
+   "ring": 10,
+   "rings": 14,
+   "span": 2,
+   "trunk_ring": 8,
+   "trunk_rings": 5
+  },
+  "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial); eagle.json deviates (64 rings, lod2 ring 12) - flagged. Other counts copied from eagle, derived"
+ },
+ "nacelles": {
+  "centre_y": 1.9,
+  "columns": [
+   "x",
+   "yc",
+   "hw",
+   "zt",
+   "zb",
+   "n"
+  ],
+  "max_r": 0.72,
+  "note": "wide nacelles, centres y +-1.90, max r 0.72 (plan). Loft doubles as intake trunk forward and engine bay aft; it must intersect the pancake slab (zt 0.50/zb -0.25) along its whole length - nacelle zt/zb below are the plan S3.4 nacelle values",
+  "stations": [
+   [
+    7.0,
+    1.95,
+    0.525,
+    0.65,
+    -0.75,
+    6.0
+   ],
+   [
+    7.9,
+    1.93,
+    0.62,
+    0.68,
+    -0.75,
+    5.0
+   ],
+   [
+    9.5,
+    1.9,
+    0.72,
+    0.7,
+    -0.75,
+    3.5
+   ],
+   [
+    12.0,
+    1.9,
+    0.72,
+    0.72,
+    -0.75,
+    3.5
+   ],
+   [
+    13.8,
+    1.9,
+    0.7,
+    0.7,
+    -0.72,
+    3.0
+   ],
+   [
+    16.0,
+    1.9,
+    0.65,
+    0.65,
+    -0.7,
+    2.5
+   ],
+   [
+    17.6,
+    1.9,
+    0.62,
+    0.62,
+    -0.62,
+    2.0
+   ]
+  ],
+  "stations_note": "x7.0 face ring from intake face (yc 1.95, w 1.05, z 0.65..-0.75); x7.9 derived flare to nacelle width; x9.5-17.6 zt/zb plan, hw derived = outer hw minus centre_y (2.62-1.90=0.72 etc); n derived (rectangular face -> round nozzle start r 0.62)"
+ },
+ "name": "Tomcat",
+ "nozzle": {
+  "count": 2,
+  "flameholder_depth": 1.4,
+  "flameholder_note": "derived (eagle plan value), not restated for tomcat",
+  "heat_tint": [
+   "#b08a4a",
+   "#4a4f7a",
+   "#6f7378"
+  ],
+  "heat_tint_note": "S3.1 ramp, not restated for tomcat",
+  "petals": {
+   "count": 18,
+   "fill": 0.92,
+   "length": 1.3,
+   "r_base": 0.6,
+   "r_exit_ab": 0.58,
+   "r_exit_dry": 0.48,
+   "thickness": 0.02,
+   "x0": 17.8
+  },
+  "shroud": {
+   "note": "derived split of plan nozzle start x17.6 r0.62 and petal length 1.3 ending at exit x19.1",
+   "r_in": 0.55,
+   "r_out0": 0.62,
+   "r_out1": 0.6,
+   "x0": 17.6,
+   "x1": 17.8
+  },
+  "tail_cone": {
+   "length": 0.7,
+   "note": "derived (eagle pattern), plan S3.0 turbine cone only",
+   "r": 0.22,
+   "x0": 17.6
+  },
+  "y": 1.9,
+  "z": 0.0,
+  "z_note": "derived: x17.6 nacelle zt 0.62 / zb -0.62 centres nozzle on z0.0"
+ },
+ "paint": {
+  "antiglare": "#1d1f22",
+  "fin_band": "#5a6a7a",
+  "lower": "#8a929a",
+  "metalness": 0.05,
+  "note": "plan S5.4 (outside S2-3, kept for eagle schema parity)",
+  "radome": "#5d6168",
+  "radome_value": -0.08,
+  "roughness": 0.58,
+  "seat": "#3d4a36",
+  "tub": "#4f5357",
+  "upper": "#6b7480"
+ },
+ "stab": {
+  "all_moving": true,
+  "dihedral_deg": 0.0,
+  "dihedral_note": "derived, plan gives z only",
+  "le_sweep_deg": 50.0,
+  "pivot_xi": 0.4,
+  "pivot_xi_note": "derived (eagle value), plan S3.0 all-moving +-20deg only",
+  "root_chord": 3.2,
+  "root_embed": 0.2,
+  "root_embed_note": "root_y 2.55 is exactly nacelle outer hw at x16.0, so root section is extended 0.20 inboard into the nacelle for contact",
+  "root_le_x": 16.0,
+  "root_y": 2.55,
+  "tc_note": "derived, plan gives no stab tc (eagle pattern)",
+  "tc_root": 0.05,
+  "tc_tip": 0.04,
+  "te_thickness": 0.006,
+  "tip_chord": 1.2,
+  "tip_te_x": 20.1,
+  "tip_y": 4.99,
+  "z": -0.05
+ },
+ "stores": {
+  "FuelTank2300L": {
+   "diameter": 0.75,
+   "length": 7.2,
+   "mount": "hangar loadout only"
+  },
+  "MRAAM": {
+   "diameter": 0.178,
+   "fin_span": 0.53,
+   "fins": "4 mid + 4 tail",
+   "length": 3.65
+  },
+  "SRAAM": {
+   "diameter": 0.127,
+   "fin_span": 0.64,
+   "fins": "4 canards + 4 tail",
+   "length": 2.87,
+   "mount": "side bays"
+  },
+  "note": "plan S3.8 real-scale table, tomcat-applicable rows; pylon chord 1.2 thickness 0.10, must touch wing underside and store",
+  "pylon": {
+   "chord": 1.2,
+   "thickness": 0.1
+  }
+ },
+ "type": "F-14-like swing-wing interceptor",
+ "units": "metres; x aft from nose tip, y starboard, z up from FRL",
+ "ventral_fins": {
+  "cant_deg": 20.0,
+  "mount": "under nacelles",
+  "root_chord": 1.6,
+  "root_embed": 0.15,
+  "root_embed_note": "CONTACT FIX: plan root z -0.75 is ~0.045 BELOW nacelle bottom at x15.2 (zb ~-0.705); root extended 0.15 up into nacelle or it floats",
+  "root_le_x": 15.2,
+  "root_z": -0.75,
+  "span": 0.7,
+  "tc": 0.05,
+  "tip_chord": 1.1,
+  "tip_chord_tc_note": "derived, plan gives chord/span/cant only",
+  "y": 1.95
+ },
+ "wing": {
+  "dihedral_deg": 0.0,
+  "kind": "swing_outer_panel",
+  "manual_override": true,
+  "note": "extra fields vs eagle: pivot/sweep schedule. Panel length measured from pivot; root section extended inboard of pivot (root_embed_s) so it never leaves the glove",
+  "panel_length": 7.5,
+  "pivot": [
+   11.2,
+   2.7
+  ],
+  "pivot_chord_fraction": 0.45,
+  "pivot_chord_fraction_note": "derived, plan gives pivot point but not its chordwise position; 0.45c keeps root LE corner inside glove LE line at 20deg and root TE corner buried at 68deg",
+  "rib_pitch": 0.55,
+  "root_chord": 3.4,
+  "root_embed": 0.12,
+  "root_embed_s": -0.6,
+  "spars": [
+   0.15,
+   0.7
+  ],
+  "surfaces": [
+   {
+    "eta": [
+     0.02,
+     0.98
+    ],
+    "name": "Slat",
+    "xi": 0.15
+   },
+   {
+    "eta": [
+     0.02,
+     0.98
+    ],
+    "name": "Flap",
+    "xi": 0.75
+   },
+   {
+    "eta": [
+     0.15,
+     0.85
+    ],
+    "name": "Spoiler",
+    "side": "top",
+    "xi": 0.55
+   }
+  ],
+  "surfaces_note": "plan: spoilers on top, full-span slats/flaps (panel lines + separate nodes); xi/eta derived (slat/flap eta full-span per plan, spoiler eta guessed)",
+  "sweep_deg": {
+   "max": 68,
+   "min": 20
+  },
+  "sweep_schedule": [
+   {
+    "mach_below": 0.4,
+    "sweep_deg": 20
+   },
+   {
+    "interp": "linear",
+    "mach": [
+     0.4,
+     0.9
+    ],
+    "sweep_deg": [
+     20,
+     50
+    ]
+   },
+   {
+    "mach_above": 0.9,
+    "sweep_deg": 68
+   }
+  ],
+  "sweep_schedule_note": "exactly as plan; GAP: plan jumps 50->68deg at 0.9M with no ramp band - runtime must smooth or accept the step, not specified",
+  "tc_root": 0.09,
+  "tc_tip": 0.06,
+  "te_thickness": 0.008,
+  "tip_chord": 1.3,
+  "tip_y_at_20deg": 9.75,
+  "tip_y_at_68deg": 5.51,
+  "z": 0.35
+ }
 }

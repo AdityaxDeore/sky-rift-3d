@@ -1,463 +1,742 @@
 {
-  "afterburner": {
-    "core_cone": {
-      "colors": ["#ffd9a0", "#ff7a2a"],
-      "length": 2.0
-    },
-    "dry_turbine_emissive": {
-      "color": "#5a1a08",
-      "intensity": 0.15,
-      "when": "golden_hour_from_behind_only"
-    },
-    "flicker": {
-      "amp": 0.06,
-      "hz": 18
-    },
-    "hold_s": 0.3,
-    "note": "plan S3.7 shared AB behaviour (eagle.json omits it; added for completeness). Flaps open to exit_height_ab over petal_open_s",
-    "outer_cone": {
-      "alpha_root": 0.25,
-      "color": "#3a6cff",
-      "length": 4.5
-    },
-    "petal_open_s": 0.4,
-    "shock_diamonds": {
-      "count": 5,
-      "spacing": 0.55
-    },
-    "throttle_min": 0.95
+ "afterburner": {
+  "core_cone": {
+   "colors": [
+    "#ffd9a0",
+    "#ff7a2a"
+   ],
+   "length": 2.0
   },
-  "budgets": {
-    "lod0": 45000,
-    "lod1": 12000,
-    "lod2": 2500
+  "dry_turbine_emissive": {
+   "color": "#5a1a08",
+   "intensity": 0.15,
+   "when": "golden_hour_from_behind_only"
   },
-  "canopy": {
-    "bubble": {
-      "aft_frame": {
-        "kind": "sawtooth",
-        "note": "teeth plan, depth derived",
-        "teeth": 3,
-        "tooth_depth": 0.06
-      },
-      "embed": 0.03,
-      "half_width": [
-        [3.6, 0.45],
-        [5.0, 0.62],
-        [6.4, 0.58],
-        [7.2, 0.3]
-      ],
-      "kind": "frameless_one_piece",
-      "n": 2.2,
-      "peak": [
-        [3.6, 0.85],
-        [5.0, 1.22],
-        [6.2, 1.12],
-        [7.2, 0.78]
-      ],
-      "profile_note": "plan peak z1.22@x5.0 and sill half-width 0.62 exact; other points derived to close onto sill (zt 0.66 at x5.0) and spine",
-      "x0": 3.6,
-      "x1": 7.2
-    },
-    "glass_thickness": 0.008,
-    "reflect_color": "#c9a85a",
-    "reflect_note": "gold 35% plan S3.6; reflect colour S5.5 gold F0",
-    "tint": "gold",
-    "tint_strength": 0.35,
-    "windscreen": null,
-    "windscreen_note": "frameless one-piece, no separate windscreen (plan)"
+  "flicker": {
+   "amp": 0.06,
+   "hz": 18
   },
-  "cockpit": {
-    "dep": [5.0, 0.92],
-    "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
-    "seats": 1,
-    "tub": {
-      "floor_dz": -1.05,
-      "half_width": 0.44,
-      "x_aft": 0.6,
-      "x_fwd": -1.1
-    }
+  "hold_s": 0.3,
+  "note": "plan S3.7 shared AB behaviour (eagle.json omits it; added for completeness). Flaps open to exit_height_ab over petal_open_s",
+  "outer_cone": {
+   "alpha_root": 0.25,
+   "color": "#3a6cff",
+   "length": 4.5
   },
-  "cockpit_well": {
-    "floor_z": -0.13,
-    "inset": 0.07,
-    "max_hw": 0.44,
-    "note": "derived (eagle pattern); floor_z = dep z 0.92 + tub floor_dz -1.05",
-    "x0": 4.0,
-    "x1": 6.9
+  "petal_open_s": 0.4,
+  "shock_diamonds": {
+   "count": 5,
+   "spacing": 0.55
   },
-  "control_limits_deg": {
-    "aileron": 20,
-    "le_flap": [0, 25],
-    "note": "S3.0 table + S3.6 nozzle vector +-20deg animated with pitch input; no speed brake in plan S3.6",
-    "nozzle_vector_pitch": 20,
-    "rudder": 30,
-    "stab": 20
-  },
-  "dims": {
-    "H": 5.1,
-    "L": 18.9,
-    "note": "fin tip z 3.24 gives H 5.10; tip y 6.78 gives span 13.56 - within tol",
-    "span": 13.6,
-    "tol": 0.02,
-    "wing_area": 78.0,
-    "x_cg": 9.83,
-    "z_ground": -1.86
-  },
-  "fins": {
-    "cant_deg": 28.0,
-    "height": 3.05,
-    "le_sweep_deg": 22.9,
-    "root_chord": 3.6,
-    "root_embed": 0.5,
-    "root_embed_note": "CONTACT FIX: plan root_z 0.55 at y1.75 floats ~0.4 above faceted shoulder (surface z~0.16 at x12.8, ~0.0 at x15.0, body hw <1.75 aft of x~15.8); root extended 0.50 down to z0.05 so fin slab intersects shoulder/stab root along most of root chord",
-    "root_le_x": 12.8,
-    "root_z": 0.55,
-    "rudder": {
-      "eta": [0.05, 0.85],
-      "xi": 0.7
-    },
-    "rudder_note": "derived, plan gives no raptor rudder fraction (S3.0 limit +-30deg only)",
-    "tc": 0.05,
-    "tc_note": "derived, plan gives no fin tc",
-    "te_sweep_deg": -21.6,
-    "te_sweep_note": "plan TE swept forward approx 21.6deg (tip TE x15.19 vs root TE x16.40)",
-    "te_thickness": 0.006,
-    "tip_band": 0.25,
-    "tip_chord": 1.1,
-    "y": 1.75
-  },
-  "fuselage": {
-    "columns": ["x", "hw", "zt", "zb", "zc"],
-    "derived_stations": [
-      [7.2, 1.7, 0.71, -0.8, -0.06]
+  "throttle_min": 0.95
+ },
+ "budgets": {
+  "lod0": 45000,
+  "lod1": 12000,
+  "lod2": 2500
+ },
+ "canopy": {
+  "bubble": {
+   "aft_frame": {
+    "kind": "sawtooth",
+    "note": "teeth plan, depth derived",
+    "teeth": 3,
+    "tooth_depth": 0.06
+   },
+   "embed": 0.03,
+   "half_width": [
+    [
+     3.6,
+     0.45
     ],
-    "derived_stations_note": "blend core->chine/wing body between x6.4 and 8.0 so facets do not jump hw 0.95->2.10 (caret trunk covers sides)",
-    "kind": "faceted_8pt_polygon",
-    "major_joints": [3.6, 6.4, 8.0, 12.8, 15.0, 17.2],
-    "major_joints_note": "derived from S3.6 station notes (windscreen/intake/wing LE/fin LE/stab LE/nozzle box)",
-    "note": "extra structure vs eagle: NOT superellipse loft. Section polygon per station from plan formula below; hard edges at chine and shoulder",
-    "section": {
-      "auto_smooth_deg": 30,
-      "hard_edges": ["chine", "shoulder"],
-      "points": {
-        "chine": ["+-hw", "zc"],
-        "keel": [0, "zb"],
-        "lower": ["+-0.55*hw", "zb+0.04"],
-        "shoulder": ["+-0.45*hw", "zt-0.06"],
-        "top": [0, "zt"]
-      }
-    },
-    "stations": [
-      [0.0, 0.0, -0.02, -0.02, -0.02],
-      [1.0, 0.32, 0.22, -0.2, -0.04],
-      [2.5, 0.6, 0.46, -0.36, -0.06],
-      [3.6, 0.76, 0.62, -0.44, -0.08],
-      [5.0, 0.88, 0.66, -0.5, -0.08],
-      [6.4, 0.95, 0.7, -0.55, -0.08],
-      [8.0, 2.1, 0.72, -0.88, -0.05],
-      [10.5, 2.3, 0.7, -0.85, -0.05],
-      [12.8, 2.15, 0.62, -0.8, -0.05],
-      [15.0, 1.85, 0.55, -0.7, -0.05],
-      [17.2, 1.5, 0.45, -0.5, -0.05],
-      [18.9, 1.4, 0.4, -0.45, -0.05]
+    [
+     5.0,
+     0.62
     ],
-    "stations_note": "x6.4 row is CORE (hw 0.95, zb -0.55); caret intake to hw 1.70 / zb -0.95 is intake block. x18.9 zt/zb/zc derived - plan row gives hw 1.40 only ('nozzle exits'); sized to close body around 2D nozzle boxes (outer y 1.175, exit height 0.48/0.62)",
-    "weapons_bay": {
-      "side_bays": {
-        "note": "derived position for SRAAM side bays (S3.8); plan S3.6 gives no side-bay geometry",
-        "x": [9.3, 12.2],
-        "y": 1.85
-      },
-      "ventral_doors": {
-        "edge": "sawtooth",
-        "tooth": 0.08,
-        "tooth_note": "derived, plan gives extent + sawtooth only",
-        "x": [8.8, 13.0],
-        "y": 0.9
-      }
-    }
-  },
-  "gear": {
-    "Gear_Nose": {
-      "door_dy": 0.26,
-      "door_len": 1.0,
-      "fork": true,
-      "rake": -0.12,
-      "strut_r": 0.07,
-      "strut_top_z": -0.4,
-      "tyre_r": 0.3,
-      "tyre_w": 0.17,
-      "x": 5.2,
-      "y": 0.0
-    },
-    "Gear_R": {
-      "door_dy": -0.24,
-      "door_len": 1.6,
-      "rake": 0.0,
-      "strut_r": 0.09,
-      "strut_top_z": -0.7,
-      "tyre_r": 0.42,
-      "tyre_w": 0.22,
-      "wheel_dy": 0.17,
-      "x": 11.2,
-      "y": 1.45
-    },
-    "note": "derived entirely (plan gives z_ground only, hangar); sized so wheel bottoms sit on z_ground -1.86 and strut tops embed in body"
-  },
-  "hardpoints": {
-    "Bay_MSL_1": [10.9, 0.45, -0.85],
-    "Gun": [9.0, 1.9, 0.35],
-    "SideBay_SRAAM_R": [10.7, 1.85, -0.3],
-    "note": "derived positions (plan S3.8 store sizes + bay extents only); internal carriage, no wing pylons in plan"
-  },
-  "id": "raptor",
-  "intake": {
-    "black_beyond_depth": 1.2,
-    "bleed_slot": {
-      "finish": "dark panel strip",
-      "note": "replaces splitter plate (plan)",
-      "width": 0.05
-    },
-    "cavity": {
-      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
-      "note": "serpentine duct cavity, derived; aft end closes inside body before any compressor (black beyond 1.2m depth)",
-      "stations": [
-        [6.2, 1.32, 0.34, 0.11, -0.91, 6.0],
-        [7.2, 1.4, 0.4, 0.12, -0.9, 5.0],
-        [8.5, 1.35, 0.42, 0.05, -0.75, 4.0],
-        [9.9, 1.1, 0.32, -0.05, -0.55, 3.5]
-      ]
-    },
-    "compressor": null,
-    "compressor_note": "no line of sight to compressor, rendered black beyond 1.2m (plan) - do not build fan face",
-    "duct": "serpentine",
-    "duct_depth": 3.5,
-    "face": {
-      "corners_note": "derived from plan face dims above; top_outer dx = 0.75*tan42 = 0.68",
-      "corners_xyz": {
-        "bottom_inner": [6.52, 0.95, -0.95],
-        "bottom_outer": [7.2, 1.7, -0.95],
-        "top_inner": [6.4, 0.95, 0.15],
-        "top_outer": [7.08, 1.7, 0.15]
-      },
-      "height": 1.1,
-      "inner_edge": "vertical",
-      "lip_note": "lip x6.4 top-inner -> x7.2 bottom-outer (plan)",
-      "lip_x": [6.4, 7.2],
-      "outer_rake_deg": 42,
-      "shape": "parallelogram",
-      "top_sweep_deg": 42,
-      "top_width": 0.75
-    },
-    "kind": "caret",
-    "note": "extra fields vs eagle: parallelogram face, no splitter plate. Face y/z derived sized for contact: inner y 0.95 = core hw at x6.4, top width 0.75 reaches caret hw 1.70, height 1.10 from intake zb -0.95 to z 0.15",
-    "splitter": null,
-    "trunk": {
-      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
-      "note": "caret outer loft blending face into chine/wing body hw 2.10 at x8.0; stations derived sized to intersect fuselage facets along inner edge",
-      "stations": [
-        [6.4, 1.32, 0.38, 0.15, -0.95, 6.0],
-        [7.2, 1.45, 0.45, 0.2, -0.95, 5.0],
-        [8.0, 1.55, 0.55, 0.3, -0.88, 4.0],
-        [9.5, 1.45, 0.5, 0.25, -0.8, 4.0],
-        [11.0, 1.2, 0.35, 0.1, -0.6, 3.5]
-      ]
-    }
-  },
-  "lod": {
-    "lod0": {
-      "airfoil": 32,
-      "boom_ring": 24,
-      "boom_rings": 20,
-      "canopy_len": 16,
-      "canopy_ring": 32,
-      "cockpit": true,
-      "fin_span": 12,
-      "frames": true,
-      "petal_ang": 0,
-      "petal_len": 0,
-      "ring": 64,
-      "rings": 48,
-      "span": 16,
-      "trunk_ring": 32,
-      "trunk_rings": 26
-    },
-    "lod1": {
-      "airfoil": 12,
-      "boom_ring": 12,
-      "boom_rings": 10,
-      "canopy_len": 8,
-      "canopy_ring": 16,
-      "cockpit": false,
-      "fin_span": 4,
-      "frames": false,
-      "petal_ang": 0,
-      "petal_len": 0,
-      "ring": 24,
-      "rings": 30,
-      "span": 6,
-      "trunk_ring": 16,
-      "trunk_rings": 12
-    },
-    "lod2": {
-      "airfoil": 5,
-      "boom_ring": 8,
-      "boom_rings": 5,
-      "canopy_len": 4,
-      "canopy_ring": 8,
-      "cockpit": false,
-      "fin_span": 2,
-      "frames": false,
-      "petal_ang": 0,
-      "petal_len": 0,
-      "ring": 10,
-      "rings": 14,
-      "span": 2,
-      "trunk_ring": 8,
-      "trunk_rings": 5
-    },
-    "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial) but faceted section subdivides facet edges, ring count is per-section sample budget; eagle.json deviates (64 rings, lod2 ring 12) - flagged. Petal counts 0 (2D flaps). Other counts copied from eagle, derived"
-  },
-  "name": "Raptor",
-  "nozzle": {
-    "box_start_x": 17.2,
-    "count": 2,
-    "exit_height_ab": 0.62,
-    "exit_height_dry": 0.48,
-    "flaps": {
-      "edge": "sawtooth",
-      "length": 0.9,
-      "note": "length/sawtooth/vector plan; x0 derived (flap ends at exit), tooth derived",
-      "surfaces": ["upper", "lower"],
-      "tooth": 0.07,
-      "vector_deg": 20,
-      "x0": 18.0,
-      "x1": 18.9
-    },
-    "heat_tint": ["#b08a4a", "#4a4f7a", "#6f7378"],
-    "heat_tint_note": "sidewalls carry heat tint (plan); ramp colours S3.1",
-    "kind": "rectangular_2d",
-    "note": "extra fields vs eagle: no petals, upper/lower flaps vector in pitch. Flaps open to AB exit height instead of petal radius",
-    "petals": {
-      "count": 0,
-      "note": "2D nozzle, no petals"
-    },
-    "width": 1.05,
-    "x_exit": 18.9,
-    "y": 0.65,
-    "z": -0.02,
-    "z_note": "derived: body zt 0.45 / zb -0.50 at x17.2 centres box near z0"
-  },
-  "paint": {
-    "antiglare": null,
-    "band": "#6e737a",
-    "fin_band": "#5a6a7a",
-    "lower": "#6e737a",
-    "metalness": 0.3,
-    "note": "plan S5.4 (outside S2-3, kept for eagle schema parity); antiglare null per S4 (not on raptor)",
-    "pattern": "mirage patches",
-    "radome_value": -0.08,
-    "roughness": 0.35,
-    "seat": "#3d4a36",
-    "tub": "#4f5357",
-    "upper": "#5c6168"
-  },
-  "stab": {
-    "all_moving": true,
-    "dihedral_deg": 0.0,
-    "dihedral_note": "derived, plan gives z only",
-    "le_sweep_deg": 42.0,
-    "pivot_xi": 0.4,
-    "pivot_xi_note": "derived (eagle value), plan S3.0 all-moving +-20deg only",
-    "root_chord": 3.4,
-    "root_embed": 0.2,
-    "root_embed_note": "body hw 1.85 at x15.0 vs root_y 1.55 already inboard, but faceted shoulder at y1.55 is z~-0.01; embed extends root section inboard/down so stab slab intersects body facet, not just touches chine line",
-    "root_le_x": 15.0,
-    "root_y": 1.55,
-    "tc_note": "derived, plan gives no stab tc (eagle pattern)",
-    "tc_root": 0.05,
-    "tc_tip": 0.04,
-    "te_root_notch": {
-      "depth": 0.25,
-      "eta": [0.0, 0.15],
-      "kind": "sawtooth",
-      "note": "derived size, plan: TE notched at root (sawtooth) only"
-    },
-    "te_thickness": 0.006,
-    "tip_chord": 0.95,
-    "tip_le_x": 17.57,
-    "tip_te_x": 18.52,
-    "tip_y": 4.4,
-    "z": -0.05
-  },
-  "stores": {
-    "FuelTank2300L": {
-      "diameter": 0.75,
-      "length": 7.2,
-      "mount": "hangar loadout only"
-    },
-    "MRAAM": {
-      "diameter": 0.178,
-      "fin_span": 0.53,
-      "fins": "4 mid + 4 tail",
-      "length": 3.65,
-      "mount": "ventral bay"
-    },
-    "SRAAM": {
-      "diameter": 0.127,
-      "fin_span": 0.64,
-      "fins": "4 canards + 4 tail",
-      "length": 2.87,
-      "mount": "side bays"
-    },
-    "note": "plan S3.8 real-scale table, raptor-applicable rows; pylon chord 1.2 thickness 0.10 where pylons used",
-    "pylon": {
-      "chord": 1.2,
-      "thickness": 0.1
-    }
-  },
-  "type": "F-22-like stealth air dominance",
-  "units": "metres; x aft from nose tip, y starboard, z up from FRL",
-  "wing": {
-    "dihedral_deg": -3.25,
-    "kind": "diamond",
-    "le_sweep_deg": 42.0,
-    "note": "forward-swept TE -17deg is the diamond signature; chine line becomes wing LE line at root",
-    "rib_pitch": 0.55,
-    "root_chord": 8.0,
-    "root_embed": 0.12,
-    "root_embed_note": "root_y 2.10 = body hw at x8.0 (chine), root section extended 0.12 into body; root chord 8.0 runs x8.0-16.0 along body side",
-    "root_le_x": 8.0,
-    "root_y": 2.1,
-    "spars": [0.15, 0.7],
-    "surfaces": [
-      {
-        "eta": [0.02, 0.98],
-        "name": "LEFlap",
-        "xi": 0.15
-      },
-      {
-        "eta": [0.05, 0.5],
-        "name": "Flaperon",
-        "xi": 0.75
-      },
-      {
-        "eta": [0.52, 0.92],
-        "name": "Aileron",
-        "xi": 0.75
-      }
+    [
+     6.4,
+     0.58
     ],
-    "surfaces_note": "LEF 0.15c plan (xi = hinge at 0.15c); flaperon/aileron split derived, plan names surfaces only",
-    "tc_root": 0.059,
-    "tc_tip": 0.043,
-    "te_sweep_deg": -17.0,
-    "te_thickness": 0.008,
-    "tip": "clipped parallel to axis",
-    "tip_chord": 2.36,
-    "tip_le_x": 12.21,
-    "tip_te_x": 14.57,
-    "tip_y": 6.78,
-    "z": 0.0
+    [
+     7.2,
+     0.3
+    ]
+   ],
+   "kind": "frameless_one_piece",
+   "n": 2.2,
+   "peak": [
+    [
+     3.6,
+     0.85
+    ],
+    [
+     5.0,
+     1.22
+    ],
+    [
+     6.2,
+     1.12
+    ],
+    [
+     7.2,
+     0.78
+    ]
+   ],
+   "profile_note": "plan peak z1.22@x5.0 and sill half-width 0.62 exact; other points derived to close onto sill (zt 0.66 at x5.0) and spine",
+   "x0": 3.6,
+   "x1": 7.2
+  },
+  "glass_thickness": 0.008,
+  "reflect_color": "#c9a85a",
+  "reflect_note": "gold 35% plan S3.6; reflect colour S5.5 gold F0",
+  "tint": "gold",
+  "tint_strength": 0.35,
+  "windscreen": null,
+  "windscreen_note": "frameless one-piece, no separate windscreen (plan)"
+ },
+ "cockpit": {
+  "dep": [
+   5.0,
+   0.92
+  ],
+  "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
+  "seats": 1,
+  "tub": {
+   "floor_dz": -1.05,
+   "half_width": 0.44,
+   "x_aft": 0.6,
+   "x_fwd": -1.1
   }
+ },
+ "cockpit_well": {
+  "floor_z": -0.13,
+  "inset": 0.07,
+  "max_hw": 0.44,
+  "note": "derived (eagle pattern); floor_z = dep z 0.92 + tub floor_dz -1.05",
+  "x0": 4.0,
+  "x1": 6.9
+ },
+ "control_limits_deg": {
+  "aileron": 20,
+  "le_flap": [
+   0,
+   25
+  ],
+  "note": "S3.0 table + S3.6 nozzle vector +-20deg animated with pitch input; no speed brake in plan S3.6",
+  "nozzle_vector_pitch": 20,
+  "rudder": 30,
+  "stab": 20
+ },
+ "dims": {
+  "H": 5.1,
+  "L": 18.9,
+  "note": "fin tip z 3.24 gives H 5.10; tip y 6.78 gives span 13.56 - within tol",
+  "span": 13.6,
+  "tol": 0.02,
+  "wing_area": 78.0,
+  "x_cg": 9.83,
+  "z_ground": -1.86
+ },
+ "fins": {
+  "cant_deg": 28.0,
+  "height": 3.05,
+  "le_sweep_deg": 22.9,
+  "root_chord": 3.6,
+  "root_embed": 0.5,
+  "root_embed_note": "CONTACT FIX: plan root_z 0.55 at y1.75 floats ~0.4 above faceted shoulder (surface z~0.16 at x12.8, ~0.0 at x15.0, body hw <1.75 aft of x~15.8); root extended 0.50 down to z0.05 so fin slab intersects shoulder/stab root along most of root chord",
+  "root_le_x": 12.8,
+  "root_z": 0.55,
+  "rudder": {
+   "eta": [
+    0.05,
+    0.85
+   ],
+   "xi": 0.7
+  },
+  "rudder_note": "derived, plan gives no raptor rudder fraction (S3.0 limit +-30deg only)",
+  "tc": 0.05,
+  "tc_note": "derived, plan gives no fin tc",
+  "te_sweep_deg": -21.6,
+  "te_sweep_note": "plan TE swept forward approx 21.6deg (tip TE x15.19 vs root TE x16.40)",
+  "te_thickness": 0.006,
+  "tip_band": 0.25,
+  "tip_chord": 1.1,
+  "y": 1.75
+ },
+ "fuselage": {
+  "columns": [
+   "x",
+   "hw",
+   "zt",
+   "zb",
+   "zc"
+  ],
+  "derived_stations": [
+   [
+    7.2,
+    1.7,
+    0.71,
+    -0.8,
+    -0.06
+   ]
+  ],
+  "derived_stations_note": "blend core->chine/wing body between x6.4 and 8.0 so facets do not jump hw 0.95->2.10 (caret trunk covers sides)",
+  "kind": "faceted_8pt_polygon",
+  "major_joints": [
+   3.6,
+   6.4,
+   8.0,
+   12.8,
+   15.0,
+   17.2
+  ],
+  "major_joints_note": "derived from S3.6 station notes (windscreen/intake/wing LE/fin LE/stab LE/nozzle box)",
+  "note": "extra structure vs eagle: NOT superellipse loft. Section polygon per station from plan formula below; hard edges at chine and shoulder",
+  "section": {
+   "auto_smooth_deg": 30,
+   "hard_edges": [
+    "chine",
+    "shoulder"
+   ],
+   "points": {
+    "chine": [
+     "+-hw",
+     "zc"
+    ],
+    "keel": [
+     0,
+     "zb"
+    ],
+    "lower": [
+     "+-0.55*hw",
+     "zb+0.04"
+    ],
+    "shoulder": [
+     "+-0.45*hw",
+     "zt-0.06"
+    ],
+    "top": [
+     0,
+     "zt"
+    ]
+   }
+  },
+  "stations": [
+   [
+    0.0,
+    0.0,
+    -0.02,
+    -0.02,
+    -0.02
+   ],
+   [
+    1.0,
+    0.32,
+    0.22,
+    -0.2,
+    -0.04
+   ],
+   [
+    2.5,
+    0.6,
+    0.46,
+    -0.36,
+    -0.06
+   ],
+   [
+    3.6,
+    0.76,
+    0.62,
+    -0.44,
+    -0.08
+   ],
+   [
+    5.0,
+    0.88,
+    0.66,
+    -0.5,
+    -0.08
+   ],
+   [
+    6.4,
+    0.95,
+    0.7,
+    -0.55,
+    -0.08
+   ],
+   [
+    8.0,
+    2.1,
+    0.72,
+    -0.88,
+    -0.05
+   ],
+   [
+    10.5,
+    2.3,
+    0.7,
+    -0.85,
+    -0.05
+   ],
+   [
+    12.8,
+    2.15,
+    0.62,
+    -0.8,
+    -0.05
+   ],
+   [
+    15.0,
+    1.85,
+    0.55,
+    -0.7,
+    -0.05
+   ],
+   [
+    17.2,
+    1.5,
+    0.45,
+    -0.5,
+    -0.05
+   ],
+   [
+    18.9,
+    1.4,
+    0.4,
+    -0.45,
+    -0.05
+   ]
+  ],
+  "stations_note": "x6.4 row is CORE (hw 0.95, zb -0.55); caret intake to hw 1.70 / zb -0.95 is intake block. x18.9 zt/zb/zc derived - plan row gives hw 1.40 only ('nozzle exits'); sized to close body around 2D nozzle boxes (outer y 1.175, exit height 0.48/0.62)",
+  "weapons_bay": {
+   "side_bays": {
+    "note": "derived position for SRAAM side bays (S3.8); plan S3.6 gives no side-bay geometry",
+    "x": [
+     9.3,
+     12.2
+    ],
+    "y": 1.85
+   },
+   "ventral_doors": {
+    "edge": "sawtooth",
+    "tooth": 0.08,
+    "tooth_note": "derived, plan gives extent + sawtooth only",
+    "x": [
+     8.8,
+     13.0
+    ],
+    "y": 0.9
+   }
+  }
+ },
+ "gear": {
+  "Gear_Nose": {
+   "door_dy": 0.26,
+   "door_len": 1.0,
+   "fork": true,
+   "rake": -0.12,
+   "strut_r": 0.07,
+   "strut_top_z": -0.4,
+   "tyre_r": 0.3,
+   "tyre_w": 0.17,
+   "x": 5.2,
+   "y": 0.0
+  },
+  "Gear_R": {
+   "door_dy": -0.24,
+   "door_len": 1.6,
+   "rake": 0.0,
+   "strut_r": 0.09,
+   "strut_top_z": -0.7,
+   "tyre_r": 0.42,
+   "tyre_w": 0.22,
+   "wheel_dy": 0.17,
+   "x": 11.2,
+   "y": 1.45
+  }
+ },
+ "hardpoints": {
+  "Bay_MSL_1": [
+   10.9,
+   0.45,
+   -0.85
+  ],
+  "Gun": [
+   9.0,
+   1.9,
+   0.35
+  ],
+  "SideBay_SRAAM_R": [
+   10.7,
+   1.85,
+   -0.3
+  ]
+ },
+ "id": "raptor",
+ "intake": {
+  "black_beyond_depth": 1.2,
+  "bleed_slot": {
+   "finish": "dark panel strip",
+   "note": "replaces splitter plate (plan)",
+   "width": 0.05
+  },
+  "cavity": {
+   "columns": [
+    "x",
+    "yc",
+    "hw",
+    "zt",
+    "zb",
+    "n"
+   ],
+   "note": "serpentine duct cavity, derived; aft end closes inside body before any compressor (black beyond 1.2m depth)",
+   "stations": [
+    [
+     6.2,
+     1.32,
+     0.34,
+     0.11,
+     -0.91,
+     6.0
+    ],
+    [
+     7.2,
+     1.4,
+     0.4,
+     0.12,
+     -0.9,
+     5.0
+    ],
+    [
+     8.5,
+     1.35,
+     0.42,
+     0.05,
+     -0.75,
+     4.0
+    ],
+    [
+     9.9,
+     1.1,
+     0.32,
+     -0.05,
+     -0.55,
+     3.5
+    ]
+   ]
+  },
+  "compressor": null,
+  "compressor_note": "no line of sight to compressor, rendered black beyond 1.2m (plan) - do not build fan face",
+  "duct": "serpentine",
+  "duct_depth": 3.5,
+  "face": {
+   "corners_note": "derived from plan face dims above; top_outer dx = 0.75*tan42 = 0.68",
+   "corners_xyz": {
+    "bottom_inner": [
+     6.52,
+     0.95,
+     -0.95
+    ],
+    "bottom_outer": [
+     7.2,
+     1.7,
+     -0.95
+    ],
+    "top_inner": [
+     6.4,
+     0.95,
+     0.15
+    ],
+    "top_outer": [
+     7.08,
+     1.7,
+     0.15
+    ]
+   },
+   "height": 1.1,
+   "inner_edge": "vertical",
+   "lip_note": "lip x6.4 top-inner -> x7.2 bottom-outer (plan)",
+   "lip_x": [
+    6.4,
+    7.2
+   ],
+   "outer_rake_deg": 42,
+   "shape": "parallelogram",
+   "top_sweep_deg": 42,
+   "top_width": 0.75
+  },
+  "kind": "caret",
+  "note": "extra fields vs eagle: parallelogram face, no splitter plate. Face y/z derived sized for contact: inner y 0.95 = core hw at x6.4, top width 0.75 reaches caret hw 1.70, height 1.10 from intake zb -0.95 to z 0.15",
+  "splitter": null,
+  "trunk": {
+   "columns": [
+    "x",
+    "yc",
+    "hw",
+    "zt",
+    "zb",
+    "n"
+   ],
+   "note": "caret outer loft blending face into chine/wing body hw 2.10 at x8.0; stations derived sized to intersect fuselage facets along inner edge",
+   "stations": [
+    [
+     6.4,
+     1.32,
+     0.38,
+     0.15,
+     -0.95,
+     6.0
+    ],
+    [
+     7.2,
+     1.45,
+     0.45,
+     0.2,
+     -0.95,
+     5.0
+    ],
+    [
+     8.0,
+     1.55,
+     0.55,
+     0.3,
+     -0.88,
+     4.0
+    ],
+    [
+     9.5,
+     1.45,
+     0.5,
+     0.25,
+     -0.8,
+     4.0
+    ],
+    [
+     11.0,
+     1.2,
+     0.35,
+     0.1,
+     -0.6,
+     3.5
+    ]
+   ]
+  }
+ },
+ "lod": {
+  "lod0": {
+   "airfoil": 32,
+   "boom_ring": 24,
+   "boom_rings": 20,
+   "canopy_len": 16,
+   "canopy_ring": 32,
+   "cockpit": true,
+   "fin_span": 12,
+   "frames": true,
+   "petal_ang": 0,
+   "petal_len": 0,
+   "ring": 64,
+   "rings": 48,
+   "span": 16,
+   "trunk_ring": 32,
+   "trunk_rings": 26
+  },
+  "lod1": {
+   "airfoil": 12,
+   "boom_ring": 12,
+   "boom_rings": 10,
+   "canopy_len": 8,
+   "canopy_ring": 16,
+   "cockpit": false,
+   "fin_span": 4,
+   "frames": false,
+   "petal_ang": 0,
+   "petal_len": 0,
+   "ring": 24,
+   "rings": 30,
+   "span": 6,
+   "trunk_ring": 16,
+   "trunk_rings": 12
+  },
+  "lod2": {
+   "airfoil": 5,
+   "boom_ring": 8,
+   "boom_rings": 5,
+   "canopy_len": 4,
+   "canopy_ring": 8,
+   "cockpit": false,
+   "fin_span": 2,
+   "frames": false,
+   "petal_ang": 0,
+   "petal_len": 0,
+   "ring": 10,
+   "rings": 14,
+   "span": 2,
+   "trunk_ring": 8,
+   "trunk_rings": 5
+  },
+  "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial) but faceted section subdivides facet edges, ring count is per-section sample budget; eagle.json deviates (64 rings, lod2 ring 12) - flagged. Petal counts 0 (2D flaps). Other counts copied from eagle, derived"
+ },
+ "name": "Raptor",
+ "nozzle": {
+  "box_start_x": 17.2,
+  "count": 2,
+  "exit_height_ab": 0.62,
+  "exit_height_dry": 0.48,
+  "flaps": {
+   "edge": "sawtooth",
+   "length": 0.9,
+   "note": "length/sawtooth/vector plan; x0 derived (flap ends at exit), tooth derived",
+   "surfaces": [
+    "upper",
+    "lower"
+   ],
+   "tooth": 0.07,
+   "vector_deg": 20,
+   "x0": 18.0,
+   "x1": 18.9
+  },
+  "heat_tint": [
+   "#b08a4a",
+   "#4a4f7a",
+   "#6f7378"
+  ],
+  "heat_tint_note": "sidewalls carry heat tint (plan); ramp colours S3.1",
+  "kind": "rectangular_2d",
+  "note": "extra fields vs eagle: no petals, upper/lower flaps vector in pitch. Flaps open to AB exit height instead of petal radius",
+  "petals": {
+   "count": 0,
+   "note": "2D nozzle, no petals"
+  },
+  "width": 1.05,
+  "x_exit": 18.9,
+  "y": 0.65,
+  "z": -0.02,
+  "z_note": "derived: body zt 0.45 / zb -0.50 at x17.2 centres box near z0"
+ },
+ "paint": {
+  "antiglare": null,
+  "band": "#6e737a",
+  "fin_band": "#5a6a7a",
+  "lower": "#6e737a",
+  "metalness": 0.3,
+  "note": "plan S5.4 (outside S2-3, kept for eagle schema parity); antiglare null per S4 (not on raptor)",
+  "pattern": "mirage patches",
+  "radome_value": -0.08,
+  "roughness": 0.35,
+  "seat": "#3d4a36",
+  "tub": "#4f5357",
+  "upper": "#5c6168"
+ },
+ "stab": {
+  "all_moving": true,
+  "dihedral_deg": 0.0,
+  "dihedral_note": "derived, plan gives z only",
+  "le_sweep_deg": 42.0,
+  "pivot_xi": 0.4,
+  "pivot_xi_note": "derived (eagle value), plan S3.0 all-moving +-20deg only",
+  "root_chord": 3.4,
+  "root_embed": 0.2,
+  "root_embed_note": "body hw 1.85 at x15.0 vs root_y 1.55 already inboard, but faceted shoulder at y1.55 is z~-0.01; embed extends root section inboard/down so stab slab intersects body facet, not just touches chine line",
+  "root_le_x": 15.0,
+  "root_y": 1.55,
+  "tc_note": "derived, plan gives no stab tc (eagle pattern)",
+  "tc_root": 0.05,
+  "tc_tip": 0.04,
+  "te_root_notch": {
+   "depth": 0.25,
+   "eta": [
+    0.0,
+    0.15
+   ],
+   "kind": "sawtooth",
+   "note": "derived size, plan: TE notched at root (sawtooth) only"
+  },
+  "te_thickness": 0.006,
+  "tip_chord": 0.95,
+  "tip_le_x": 17.57,
+  "tip_te_x": 18.52,
+  "tip_y": 4.4,
+  "z": -0.05
+ },
+ "stores": {
+  "FuelTank2300L": {
+   "diameter": 0.75,
+   "length": 7.2,
+   "mount": "hangar loadout only"
+  },
+  "MRAAM": {
+   "diameter": 0.178,
+   "fin_span": 0.53,
+   "fins": "4 mid + 4 tail",
+   "length": 3.65,
+   "mount": "ventral bay"
+  },
+  "SRAAM": {
+   "diameter": 0.127,
+   "fin_span": 0.64,
+   "fins": "4 canards + 4 tail",
+   "length": 2.87,
+   "mount": "side bays"
+  },
+  "note": "plan S3.8 real-scale table, raptor-applicable rows; pylon chord 1.2 thickness 0.10 where pylons used",
+  "pylon": {
+   "chord": 1.2,
+   "thickness": 0.1
+  }
+ },
+ "type": "F-22-like stealth air dominance",
+ "units": "metres; x aft from nose tip, y starboard, z up from FRL",
+ "wing": {
+  "dihedral_deg": -3.25,
+  "kind": "diamond",
+  "le_sweep_deg": 42.0,
+  "note": "forward-swept TE -17deg is the diamond signature; chine line becomes wing LE line at root",
+  "rib_pitch": 0.55,
+  "root_chord": 8.0,
+  "root_embed": 0.12,
+  "root_embed_note": "root_y 2.10 = body hw at x8.0 (chine), root section extended 0.12 into body; root chord 8.0 runs x8.0-16.0 along body side",
+  "root_le_x": 8.0,
+  "root_y": 2.1,
+  "spars": [
+   0.15,
+   0.7
+  ],
+  "surfaces": [
+   {
+    "eta": [
+     0.02,
+     0.98
+    ],
+    "name": "LEFlap",
+    "xi": 0.15
+   },
+   {
+    "eta": [
+     0.05,
+     0.5
+    ],
+    "name": "Flaperon",
+    "xi": 0.75
+   },
+   {
+    "eta": [
+     0.52,
+     0.92
+    ],
+    "name": "Aileron",
+    "xi": 0.75
+   }
+  ],
+  "surfaces_note": "LEF 0.15c plan (xi = hinge at 0.15c); flaperon/aileron split derived, plan names surfaces only",
+  "tc_root": 0.059,
+  "tc_tip": 0.043,
+  "te_sweep_deg": -17.0,
+  "te_thickness": 0.008,
+  "tip": "clipped parallel to axis",
+  "tip_chord": 2.36,
+  "tip_le_x": 12.21,
+  "tip_te_x": 14.57,
+  "tip_y": 6.78,
+  "z": 0.0
+ }
 }

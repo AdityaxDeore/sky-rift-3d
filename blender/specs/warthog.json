@@ -1,447 +1,701 @@
 {
-  "budgets": {
-    "lod0": 45000,
-    "lod1": 12000,
-    "lod2": 2500
-  },
-  "canopy": {
-    "bubble": {
-      "embed": 0.03,
-      "half_width": [
-        [2.7, 0.5],
-        [3.3, 0.55],
-        [4.2, 0.52],
-        [4.7, 0.28]
-      ],
-      "hinge": "aft",
-      "n": 2.2,
-      "peak": [
-        [2.7, 1.32],
-        [3.3, 1.45],
-        [4.0, 1.3],
-        [4.7, 0.95]
-      ],
-      "profile_note": "plan peak z1.45@x3.3 and sill half-width 0.55 exact; other points derived to close onto sill/spine (zt 0.92 at x4.8)",
-      "x0": 2.7,
-      "x1": 4.7
-    },
-    "glass_thickness": 0.008,
-    "reflect_boost": 0.05,
-    "reflect_note": "derived, plan says clear tint only",
-    "tint": "clear",
-    "windscreen": {
-      "base_half_width": 0.34,
-      "corner_t": 0.6,
-      "flat_armoured": true,
-      "frame": 0.08,
-      "note": "x/pieces/frame plan; base/corner derived (eagle pattern)",
-      "pieces": 3,
-      "x0": 2.0,
-      "x1": 2.7
-    }
-  },
-  "cockpit": {
-    "dep": [3.3, 1.1],
-    "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
-    "seats": 1,
-    "tub": {
-      "floor_dz": -1.05,
-      "half_width": 0.44,
-      "x_aft": 0.6,
-      "x_fwd": -1.1
-    }
-  },
-  "cockpit_well": {
-    "floor_z": 0.05,
-    "inset": 0.07,
-    "max_hw": 0.44,
-    "note": "derived (eagle pattern); floor_z = dep z 1.10 + tub floor_dz -1.05",
-    "x0": 2.3,
-    "x1": 4.5
-  },
-  "control_limits_deg": {
-    "aileron": 20,
-    "elevator": 20,
-    "note": "S3.0 table; plan gives warthog no LE flap / speed brake (split-aileron brake not in S3.5) - not invented",
-    "rudder": 30
-  },
-  "dims": {
-    "H": 4.5,
-    "L": 16.3,
-    "note": "fin top z 2.72 gives H 4.47; tip y 8.76 gives span 17.52 - both within tol of plan dims. L excludes gun cluster protruding to x -0.45",
-    "span": 17.5,
-    "tol": 0.02,
-    "wing_area": 47.0,
-    "x_cg": 8.48,
-    "z_ground": -1.75
-  },
-  "fins": {
-    "cant_deg": 0.0,
-    "contact_note": "fin centreline y2.87 = stab tip_y; stab chord x14.2-16.0 overlaps fin chord x13.9-15.9 at stab z0.30, so fin slab intersects stab tip - no embed needed, do not shorten stab",
-    "height": 2.42,
-    "height_above_stab": 2.42,
-    "height_below_stab": 1.0,
-    "kind": "h_tail_on_stab_tips",
-    "le_sweep_deg": 7.1,
-    "note": "extra fields vs eagle: fin extends BELOW stab as well as above; root_z is stab z, height split above/below",
-    "root_chord": 2.0,
-    "root_embed": 0.0,
-    "root_le_x": 13.9,
-    "root_z": 0.3,
-    "rudder": {
-      "eta": [0.05, 0.9],
-      "xi": 0.65
-    },
-    "rudder_note": "xi from plan rudder 0.35c; eta derived",
-    "tc": 0.08,
-    "te_thickness": 0.006,
-    "tip_band": 0.25,
-    "tip_chord": 1.4,
-    "tip_le_x": 14.2,
-    "tip_tc_note": "tip_chord/tip_le_x/le_sweep/tc derived (plan: chord 2.0, x13.9-15.9, rounded top r0.6, z range only); tc 8% of 2.0 chord = 0.16 thick, inner face y2.79 overlaps stab tip y2.87",
-    "top_radius": 0.6,
-    "x": [13.9, 15.9],
-    "y": 2.87,
-    "z_bottom": -0.7,
-    "z_top": 2.72
-  },
-  "fuselage": {
-    "columns": ["x", "hw", "zt", "zb", "zw", "nt", "nb"],
-    "major_joints": [2.0, 6.0, 9.6, 14.2],
-    "major_joints_note": "derived from S3.5 station notes (windscreen/wing LE/pylon LE/stab LE)",
-    "nose_note": "derived (eagle value); blunt nose so ogive barely applies",
-    "nose_ogive_power": 0.55,
-    "note": "blunt nose (x0.0 is a real section, not a point) to tail cone tip; gun cluster ahead of x0 is the gun block below",
-    "stations": [
-      [0.0, 0.3, 0.1, -0.45, -0.15, 2.6, 2.6],
-      [1.0, 0.52, 0.4, -0.72, -0.15, 2.6, 2.8],
-      [2.0, 0.66, 0.7, -0.85, -0.1, 2.6, 3.0],
-      [3.3, 0.72, 0.78, -0.88, -0.1, 2.8, 3.2],
-      [4.8, 0.76, 0.92, -0.88, -0.1, 3.0, 3.2],
-      [6.0, 0.78, 0.9, -0.88, -0.1, 3.0, 3.2],
-      [8.5, 0.72, 0.8, -0.8, -0.1, 2.8, 3.0],
-      [9.6, 0.65, 0.75, -0.7, -0.05, 2.6, 2.8],
-      [11.5, 0.55, 0.62, -0.55, 0.0, 2.4, 2.4],
-      [13.5, 0.42, 0.48, -0.38, 0.05, 2.2, 2.2],
-      [14.2, 0.38, 0.42, -0.32, 0.05, 2.0, 2.0],
-      [16.3, 0.1, 0.2, -0.05, 0.08, 2.0, 2.0]
+ "budgets": {
+  "lod0": 45000,
+  "lod1": 12000,
+  "lod2": 2500
+ },
+ "canopy": {
+  "bubble": {
+   "embed": 0.03,
+   "half_width": [
+    [
+     2.7,
+     0.5
+    ],
+    [
+     3.3,
+     0.55
+    ],
+    [
+     4.2,
+     0.52
+    ],
+    [
+     4.7,
+     0.28
     ]
-  },
-  "gear": {
-    "Gear_Nose": {
-      "door_dy": 0.26,
-      "door_len": 1.0,
-      "fork": true,
-      "rake": -0.12,
-      "strut_r": 0.07,
-      "strut_top_z": -0.75,
-      "tyre_r": 0.3,
-      "tyre_w": 0.18,
-      "x": 2.6,
-      "y": -0.28,
-      "y_note": "offset derived to clear gun centreline y-0.10"
-    },
-    "Gear_R": {
-      "door_dy": -0.24,
-      "door_len": 1.6,
-      "mount": "gear pod (pod zb -1.0, strut top inside pod)",
-      "rake": 0.0,
-      "strut_r": 0.09,
-      "strut_top_z": -0.85,
-      "tyre_r": 0.44,
-      "tyre_w": 0.24,
-      "wheel_dy": 0.17,
-      "x": 7.8,
-      "y": 2.9
-    },
-    "note": "derived entirely (plan gives z_ground + gear pods only, hangar); mains in gear pods, wheel bottoms on z_ground -1.75, strut tops embed in pod/body"
-  },
-  "gun": {
-    "barrel_layout": "1 centre + 6 on barrel_ring_r",
-    "barrel_length": 0.55,
-    "barrel_r": 0.035,
-    "barrel_ring_r": 0.11,
-    "barrels": 7,
-    "centre": [-0.45, -0.1, -0.2],
-    "cluster_r": 0.2,
-    "embed_note": "barrels run x -0.45..0.10, aft end buried in blunt nose section (hw 0.30 at x0) for contact; muzzle ring r/width derived",
-    "muzzle_ring": {
-      "r": 0.21,
-      "width": 0.08
-    },
-    "muzzle_x": -0.45,
-    "note": "extra block, no eagle equivalent. Cluster position/radius plan; barrel layout derived"
-  },
-  "hardpoints": {
-    "Centreline": [7.2, 0.0, -1.05],
-    "Gun": [-0.45, -0.1, -0.2],
-    "note": "derived positions (plan S3.8 store sizes + 11 pylons only); pylon y stations in wing.pylons"
-  },
-  "id": "warthog",
-  "intake": {
-    "kind": "podded_fan_top_mounted",
-    "nacelle": {
-      "cavity_note": "inner duct derived: lip_inner_r 0.56 at x9.4 tapering to fan face at x9.75; fan/spinner must touch duct wall ring or contact check fails",
-      "cavity_radius_stations": [
-        [9.4, 0.56],
-        [9.75, 0.54],
-        [10.4, 0.52]
-      ],
-      "centre_y": 1.75,
-      "centre_z": 1.25,
-      "columns": ["x", "r"],
-      "fan": {
-        "blades": 28,
-        "depth": 0.35,
-        "real_geometry": true,
-        "spinner_r": 0.18,
-        "x": 9.75
-      },
-      "lip_inner_r": 0.56,
-      "plug_cone": {
-        "protrude": 0.3,
-        "r": 0.22,
-        "x1": 13.9
-      },
-      "radius_stations": [
-        [9.4, 0.62],
-        [10.4, 0.68],
-        [12.2, 0.62],
-        [13.6, 0.48]
-      ],
-      "x0": 9.4,
-      "x1": 13.6
-    },
-    "note": "extra structure vs eagle: engines are pods on pylons above rear fuselage, not trunk lofts. Nacelle/pylon/fan numbers plan S3.5 unless noted",
-    "pylon": {
-      "chord": 2.2,
-      "embed_note": "root/tip points plan; strut extended past both (root into fuselage section hw~0.6/zt~0.7, tip to within 0.36 of nacelle centre, inside r~0.65 shell) - plan: 'must intersect both, or the contact check fails'",
-      "kind": "airfoil_strut",
-      "root": [0.5, 0.62],
-      "root_embed_to": [0.35, 0.5],
-      "thickness": 0.22,
-      "tip": [1.25, 0.9],
-      "tip_embed_to": [1.45, 1.05],
-      "x0": 9.6,
-      "x1": 11.8,
-      "x_note": "LE x9.6 from fuselage station note 'nacelle pylon LE'; x1 = x0+chord"
-    }
-  },
-  "lod": {
-    "lod0": {
-      "airfoil": 32,
-      "boom_ring": 24,
-      "boom_rings": 20,
-      "canopy_len": 16,
-      "canopy_ring": 32,
-      "cockpit": true,
-      "fan_blades": 28,
-      "fin_span": 12,
-      "frames": true,
-      "petal_ang": 3,
-      "petal_len": 4,
-      "ring": 64,
-      "rings": 48,
-      "span": 16,
-      "trunk_ring": 32,
-      "trunk_rings": 26
-    },
-    "lod1": {
-      "airfoil": 12,
-      "boom_ring": 12,
-      "boom_rings": 10,
-      "canopy_len": 8,
-      "canopy_ring": 16,
-      "cockpit": false,
-      "fan_blades": 28,
-      "fin_span": 4,
-      "frames": false,
-      "petal_ang": 1,
-      "petal_len": 1,
-      "ring": 24,
-      "rings": 30,
-      "span": 6,
-      "trunk_ring": 16,
-      "trunk_rings": 12
-    },
-    "lod2": {
-      "airfoil": 5,
-      "boom_ring": 8,
-      "boom_rings": 5,
-      "canopy_len": 4,
-      "canopy_ring": 8,
-      "cockpit": false,
-      "fan_blades": 0,
-      "fin_span": 2,
-      "frames": false,
-      "petal_ang": 0,
-      "petal_len": 0,
-      "ring": 10,
-      "rings": 14,
-      "span": 2,
-      "trunk_ring": 8,
-      "trunk_rings": 5
-    },
-    "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial); eagle.json deviates (64 rings, lod2 ring 12) - flagged. Nacelle/fan counts derived, other counts copied from eagle"
-  },
-  "name": "Warthog",
-  "nozzle": {
-    "afterburner": false,
-    "count": 2,
-    "exit_r": 0.48,
-    "heat_tint": ["#8a7a5a", "#6f7378"],
-    "heat_tint_note": "derived light tint only (plan wording), not the AB ramp",
-    "ir_suppressor_lip_extend": 0.15,
-    "kind": "fixed_tailpipe_plug",
-    "petals": {
-      "count": 0,
-      "note": "no AB, no petals - fixed tailpipe (plan S3.5)"
-    },
-    "plug_cone": {
-      "protrude": 0.3,
-      "r": 0.22
-    },
-    "x_exit": 13.6,
-    "y": 1.75,
-    "z": 1.25
-  },
-  "paint": {
-    "antiglare": "#1d1f22",
-    "fin_band": "#5a6a7a",
-    "lower": "#5f666c",
-    "metalness": 0.03,
-    "note": "plan S5.4 (outside S2-3, kept for eagle schema parity)",
-    "radome_value": -0.08,
-    "roughness": 0.65,
-    "seat": "#3d4a36",
-    "tub": "#4f5357",
-    "upper": "#4d5560"
-  },
-  "stab": {
-    "all_moving": false,
-    "all_moving_note": "fixed stab + elevator (unlike eagle/tomcat/raptor all-moving); S3.0 +-20deg applied to elevator",
-    "dihedral_deg": 0.0,
-    "elevator": {
-      "eta": [0.05, 0.95],
-      "xi": 0.7
-    },
-    "elevator_note": "derived, plan gives no elevator fraction",
-    "kind": "rectangular",
-    "le_sweep_deg": 0.0,
-    "root_chord": 1.8,
-    "root_embed": 0.18,
-    "root_embed_note": "root_y derived: fuselage hw 0.38 at x14.2, stab root section starts y0.20 inside body; tip_y 2.87 = fin centreline (H-tail contact, see fins)",
-    "root_le_x": 14.2,
-    "root_y": 0.2,
-    "span": 5.74,
-    "tc_root": 0.1,
-    "tc_tip": 0.1,
-    "te_thickness": 0.006,
-    "tip_chord": 1.8,
-    "tip_y": 2.87,
-    "x": [14.2, 16.0],
-    "z": 0.3
-  },
-  "stores": {
-    "Bomb2000lb": {
-      "diameter": 0.46,
-      "fin_span": 0.64,
-      "fins": "4 tail",
-      "length": 3.84
-    },
-    "FuelTank2300L": {
-      "diameter": 0.75,
-      "length": 7.2,
-      "mount": "hangar loadout only"
-    },
-    "RocketPod": {
-      "diameter": 0.4,
-      "fins": "none",
-      "length": 2.4
-    },
-    "note": "plan S3.8 real-scale table, warthog-applicable rows (no MRAAM/SRAAM); pylon chord 1.2 thickness 0.10, must touch wing underside and store",
-    "pylon": {
-      "chord": 1.2,
-      "thickness": 0.1
-    }
-  },
-  "type": "A-10-like CAS",
-  "units": "metres; x aft from nose tip, y starboard, z up from FRL",
-  "wing": {
-    "airfoil": "NACA6716-like cambered",
-    "airfoil_note": "plan tc 16%->13% 'thick (NACA 6716-like)' - NOT the shared symmetric NACA 64A00t of S3.0",
-    "gear_pods": {
-      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
-      "half_width": 0.38,
-      "height": 0.55,
-      "stations": [
-        [6.2, 2.9, 0.18, -0.55, -0.9, 2.5],
-        [6.8, 2.9, 0.38, -0.45, -1.0, 3.0],
-        [8.2, 2.9, 0.38, -0.45, -1.0, 3.0],
-        [8.8, 2.9, 0.15, -0.58, -0.88, 2.5]
-      ],
-      "stations_note": "pod end taper derived, plan gives extent only",
-      "x0": 6.2,
-      "x1": 8.8,
-      "y": 2.9,
-      "z_note": "derived: wing underside at y2.9 is z~-0.73 (z -0.55 + dihedral rise - half thickness); pod top -0.45 embeds into wing, zb = zt-height",
-      "zb": -1.0,
-      "zt": -0.45
-    },
-    "kind": "straight_segmented",
-    "le_sweep_deg": 0.0,
-    "note": "extra fields vs eagle: two dihedral segments + gear pods + drooped tips. LE x6.0 constant, 0deg sweep, TE swept forward by taper",
-    "pylons": {
-      "chord": 1.2,
-      "count": 11,
-      "height": 0.35,
-      "height_note": "derived; pylon top embeds 0.05 into wing underside (z from wing z/dihedral/tc at that y), bottom carries store - S3.8 contact both ends",
-      "thickness": 0.1,
-      "y_note": "derived stations (plan: 11 pylons, no positions); centreline + 5 pairs, skipping gear-pod y2.9",
-      "y_stations": [0.0, 1.35, 2.15, 3.65, 4.9, 6.2]
-    },
-    "rib_pitch": 0.55,
-    "root_chord": 3.04,
-    "root_embed": 0.12,
-    "root_embed_note": "root_y 0.78 = fuselage hw at x6.0, root section extended 0.12 into body for contact",
-    "root_le_x": 6.0,
-    "root_y": 0.78,
-    "segments": [
-      {
-        "dihedral_deg": 0.0,
-        "y": [0.78, 2.6]
-      },
-      {
-        "dihedral_deg": 7.0,
-        "tip_rise": 0.76,
-        "y": [2.6, 8.76]
-      }
+   ],
+   "hinge": "aft",
+   "n": 2.2,
+   "peak": [
+    [
+     2.7,
+     1.32
     ],
-    "spars": [0.15, 0.7],
-    "surfaces": [
-      {
-        "eta": [0.02, 0.42],
-        "name": "Flap",
-        "xi": 0.75
-      },
-      {
-        "eta": [0.45, 0.95],
-        "name": "Aileron",
-        "xi": 0.72
-      }
+    [
+     3.3,
+     1.45
     ],
-    "surfaces_note": "derived entirely, plan S3.5 gives no warthog flap/aileron fractions",
-    "tc_root": 0.16,
-    "tc_tip": 0.13,
-    "te_thickness": 0.008,
-    "tip_chord": 1.99,
-    "tip_le_x": 6.0,
-    "tip_y": 8.76,
-    "tips": {
-      "droop_deg": -10,
-      "kind": "drooped_hoerner",
-      "length": 0.35
-    },
-    "z": -0.55
+    [
+     4.0,
+     1.3
+    ],
+    [
+     4.7,
+     0.95
+    ]
+   ],
+   "profile_note": "plan peak z1.45@x3.3 and sill half-width 0.55 exact; other points derived to close onto sill/spine (zt 0.92 at x4.8)",
+   "x0": 2.7,
+   "x1": 4.7
+  },
+  "glass_thickness": 0.008,
+  "reflect_boost": 0.05,
+  "reflect_note": "derived, plan says clear tint only",
+  "tint": "clear",
+  "windscreen": {
+   "base_half_width": 0.34,
+   "corner_t": 0.6,
+   "flat_armoured": true,
+   "frame": 0.08,
+   "note": "x/pieces/frame plan; base/corner derived (eagle pattern)",
+   "pieces": 3,
+   "x0": 2.0,
+   "x1": 2.7
   }
+ },
+ "cockpit": {
+  "dep": [
+   3.3,
+   1.1
+  ],
+  "dep_note": "plan S6 table (outside S2-3, kept for eagle schema parity)",
+  "seats": 1,
+  "tub": {
+   "floor_dz": -1.05,
+   "half_width": 0.44,
+   "x_aft": 0.6,
+   "x_fwd": -1.1
+  }
+ },
+ "cockpit_well": {
+  "floor_z": 0.05,
+  "inset": 0.07,
+  "max_hw": 0.44,
+  "note": "derived (eagle pattern); floor_z = dep z 1.10 + tub floor_dz -1.05",
+  "x0": 2.3,
+  "x1": 4.5
+ },
+ "control_limits_deg": {
+  "aileron": 20,
+  "elevator": 20,
+  "note": "S3.0 table; plan gives warthog no LE flap / speed brake (split-aileron brake not in S3.5) - not invented",
+  "rudder": 30
+ },
+ "dims": {
+  "H": 4.5,
+  "L": 16.3,
+  "note": "fin top z 2.72 gives H 4.47; tip y 8.76 gives span 17.52 - both within tol of plan dims. L excludes gun cluster protruding to x -0.45",
+  "span": 17.5,
+  "tol": 0.02,
+  "wing_area": 47.0,
+  "x_cg": 8.48,
+  "z_ground": -1.75
+ },
+ "fins": {
+  "cant_deg": 0.0,
+  "contact_note": "fin centreline y2.87 = stab tip_y; stab chord x14.2-16.0 overlaps fin chord x13.9-15.9 at stab z0.30, so fin slab intersects stab tip - no embed needed, do not shorten stab",
+  "height": 2.42,
+  "height_above_stab": 2.42,
+  "height_below_stab": 1.0,
+  "kind": "h_tail_on_stab_tips",
+  "le_sweep_deg": 7.1,
+  "note": "extra fields vs eagle: fin extends BELOW stab as well as above; root_z is stab z, height split above/below",
+  "root_chord": 2.0,
+  "root_embed": 0.0,
+  "root_le_x": 13.9,
+  "root_z": 0.3,
+  "rudder": {
+   "eta": [
+    0.05,
+    0.9
+   ],
+   "xi": 0.65
+  },
+  "rudder_note": "xi from plan rudder 0.35c; eta derived",
+  "tc": 0.08,
+  "te_thickness": 0.006,
+  "tip_band": 0.25,
+  "tip_chord": 1.4,
+  "tip_le_x": 14.2,
+  "tip_tc_note": "tip_chord/tip_le_x/le_sweep/tc derived (plan: chord 2.0, x13.9-15.9, rounded top r0.6, z range only); tc 8% of 2.0 chord = 0.16 thick, inner face y2.79 overlaps stab tip y2.87",
+  "top_radius": 0.6,
+  "x": [
+   13.9,
+   15.9
+  ],
+  "y": 2.87,
+  "z_bottom": -0.7,
+  "z_top": 2.72
+ },
+ "fuselage": {
+  "columns": [
+   "x",
+   "hw",
+   "zt",
+   "zb",
+   "zw",
+   "nt",
+   "nb"
+  ],
+  "major_joints": [
+   2.0,
+   6.0,
+   9.6,
+   14.2
+  ],
+  "major_joints_note": "derived from S3.5 station notes (windscreen/wing LE/pylon LE/stab LE)",
+  "nose_note": "derived (eagle value); blunt nose so ogive barely applies",
+  "nose_ogive_power": 0.55,
+  "note": "blunt nose (x0.0 is a real section, not a point) to tail cone tip; gun cluster ahead of x0 is the gun block below",
+  "stations": [
+   [
+    0.0,
+    0.3,
+    0.1,
+    -0.45,
+    -0.15,
+    2.6,
+    2.6
+   ],
+   [
+    1.0,
+    0.52,
+    0.4,
+    -0.72,
+    -0.15,
+    2.6,
+    2.8
+   ],
+   [
+    2.0,
+    0.66,
+    0.7,
+    -0.85,
+    -0.1,
+    2.6,
+    3.0
+   ],
+   [
+    3.3,
+    0.72,
+    0.78,
+    -0.88,
+    -0.1,
+    2.8,
+    3.2
+   ],
+   [
+    4.8,
+    0.76,
+    0.92,
+    -0.88,
+    -0.1,
+    3.0,
+    3.2
+   ],
+   [
+    6.0,
+    0.78,
+    0.9,
+    -0.88,
+    -0.1,
+    3.0,
+    3.2
+   ],
+   [
+    8.5,
+    0.72,
+    0.8,
+    -0.8,
+    -0.1,
+    2.8,
+    3.0
+   ],
+   [
+    9.6,
+    0.65,
+    0.75,
+    -0.7,
+    -0.05,
+    2.6,
+    2.8
+   ],
+   [
+    11.5,
+    0.55,
+    0.62,
+    -0.55,
+    0.0,
+    2.4,
+    2.4
+   ],
+   [
+    13.5,
+    0.42,
+    0.48,
+    -0.38,
+    0.05,
+    2.2,
+    2.2
+   ],
+   [
+    14.2,
+    0.38,
+    0.42,
+    -0.32,
+    0.05,
+    2.0,
+    2.0
+   ],
+   [
+    16.3,
+    0.1,
+    0.2,
+    -0.05,
+    0.08,
+    2.0,
+    2.0
+   ]
+  ]
+ },
+ "gear": {
+  "Gear_Nose": {
+   "door_dy": 0.26,
+   "door_len": 1.0,
+   "fork": true,
+   "rake": -0.12,
+   "strut_r": 0.07,
+   "strut_top_z": -0.75,
+   "tyre_r": 0.3,
+   "tyre_w": 0.18,
+   "x": 2.6,
+   "y": -0.28,
+   "y_note": "offset derived to clear gun centreline y-0.10"
+  },
+  "Gear_R": {
+   "door_dy": -0.24,
+   "door_len": 1.6,
+   "mount": "gear pod (pod zb -1.0, strut top inside pod)",
+   "rake": 0.0,
+   "strut_r": 0.09,
+   "strut_top_z": -0.85,
+   "tyre_r": 0.44,
+   "tyre_w": 0.24,
+   "wheel_dy": 0.17,
+   "x": 7.8,
+   "y": 2.9
+  }
+ },
+ "gun": {
+  "barrel_layout": "1 centre + 6 on barrel_ring_r",
+  "barrel_length": 0.55,
+  "barrel_r": 0.035,
+  "barrel_ring_r": 0.11,
+  "barrels": 7,
+  "centre": [
+   -0.45,
+   -0.1,
+   -0.2
+  ],
+  "cluster_r": 0.2,
+  "embed_note": "barrels run x -0.45..0.10, aft end buried in blunt nose section (hw 0.30 at x0) for contact; muzzle ring r/width derived",
+  "muzzle_ring": {
+   "r": 0.21,
+   "width": 0.08
+  },
+  "muzzle_x": -0.45,
+  "note": "extra block, no eagle equivalent. Cluster position/radius plan; barrel layout derived"
+ },
+ "hardpoints": {
+  "Centreline": [
+   7.2,
+   0.0,
+   -1.05
+  ],
+  "Gun": [
+   -0.45,
+   -0.1,
+   -0.2
+  ]
+ },
+ "id": "warthog",
+ "intake": {
+  "kind": "podded_fan_top_mounted",
+  "nacelle": {
+   "cavity_note": "inner duct derived: lip_inner_r 0.56 at x9.4 tapering to fan face at x9.75; fan/spinner must touch duct wall ring or contact check fails",
+   "cavity_radius_stations": [
+    [
+     9.4,
+     0.56
+    ],
+    [
+     9.75,
+     0.54
+    ],
+    [
+     10.4,
+     0.52
+    ]
+   ],
+   "centre_y": 1.75,
+   "centre_z": 1.25,
+   "columns": [
+    "x",
+    "r"
+   ],
+   "fan": {
+    "blades": 28,
+    "depth": 0.35,
+    "real_geometry": true,
+    "spinner_r": 0.18,
+    "x": 9.75
+   },
+   "lip_inner_r": 0.56,
+   "plug_cone": {
+    "protrude": 0.3,
+    "r": 0.22,
+    "x1": 13.9
+   },
+   "radius_stations": [
+    [
+     9.4,
+     0.62
+    ],
+    [
+     10.4,
+     0.68
+    ],
+    [
+     12.2,
+     0.62
+    ],
+    [
+     13.6,
+     0.48
+    ]
+   ],
+   "x0": 9.4,
+   "x1": 13.6
+  },
+  "note": "extra structure vs eagle: engines are pods on pylons above rear fuselage, not trunk lofts. Nacelle/pylon/fan numbers plan S3.5 unless noted",
+  "pylon": {
+   "chord": 2.2,
+   "embed_note": "root/tip points plan; strut extended past both (root into fuselage section hw~0.6/zt~0.7, tip to within 0.36 of nacelle centre, inside r~0.65 shell) - plan: 'must intersect both, or the contact check fails'",
+   "kind": "airfoil_strut",
+   "root": [
+    0.5,
+    0.62
+   ],
+   "root_embed_to": [
+    0.35,
+    0.5
+   ],
+   "thickness": 0.22,
+   "tip": [
+    1.25,
+    0.9
+   ],
+   "tip_embed_to": [
+    1.45,
+    1.05
+   ],
+   "x0": 9.6,
+   "x1": 11.8,
+   "x_note": "LE x9.6 from fuselage station note 'nacelle pylon LE'; x1 = x0+chord"
+  }
+ },
+ "lod": {
+  "lod0": {
+   "airfoil": 32,
+   "boom_ring": 24,
+   "boom_rings": 20,
+   "canopy_len": 16,
+   "canopy_ring": 32,
+   "cockpit": true,
+   "fan_blades": 28,
+   "fin_span": 12,
+   "frames": true,
+   "petal_ang": 3,
+   "petal_len": 4,
+   "ring": 64,
+   "rings": 48,
+   "span": 16,
+   "trunk_ring": 32,
+   "trunk_rings": 26
+  },
+  "lod1": {
+   "airfoil": 12,
+   "boom_ring": 12,
+   "boom_rings": 10,
+   "canopy_len": 8,
+   "canopy_ring": 16,
+   "cockpit": false,
+   "fan_blades": 28,
+   "fin_span": 4,
+   "frames": false,
+   "petal_ang": 1,
+   "petal_len": 1,
+   "ring": 24,
+   "rings": 30,
+   "span": 6,
+   "trunk_ring": 16,
+   "trunk_rings": 12
+  },
+  "lod2": {
+   "airfoil": 5,
+   "boom_ring": 8,
+   "boom_rings": 5,
+   "canopy_len": 4,
+   "canopy_ring": 8,
+   "cockpit": false,
+   "fan_blades": 0,
+   "fin_span": 2,
+   "frames": false,
+   "petal_ang": 0,
+   "petal_len": 0,
+   "ring": 10,
+   "rings": 14,
+   "span": 2,
+   "trunk_ring": 8,
+   "trunk_rings": 5
+  },
+  "note": "ring/rings follow plan S3.0 (48 rings, 64/24/10 radial); eagle.json deviates (64 rings, lod2 ring 12) - flagged. Nacelle/fan counts derived, other counts copied from eagle"
+ },
+ "name": "Warthog",
+ "nozzle": {
+  "afterburner": false,
+  "count": 2,
+  "exit_r": 0.48,
+  "heat_tint": [
+   "#8a7a5a",
+   "#6f7378"
+  ],
+  "heat_tint_note": "derived light tint only (plan wording), not the AB ramp",
+  "ir_suppressor_lip_extend": 0.15,
+  "kind": "fixed_tailpipe_plug",
+  "petals": {
+   "count": 0,
+   "note": "no AB, no petals - fixed tailpipe (plan S3.5)"
+  },
+  "plug_cone": {
+   "protrude": 0.3,
+   "r": 0.22
+  },
+  "x_exit": 13.6,
+  "y": 1.75,
+  "z": 1.25
+ },
+ "paint": {
+  "antiglare": "#1d1f22",
+  "fin_band": "#5a6a7a",
+  "lower": "#5f666c",
+  "metalness": 0.03,
+  "note": "plan S5.4 (outside S2-3, kept for eagle schema parity)",
+  "radome_value": -0.08,
+  "roughness": 0.65,
+  "seat": "#3d4a36",
+  "tub": "#4f5357",
+  "upper": "#4d5560"
+ },
+ "stab": {
+  "all_moving": false,
+  "all_moving_note": "fixed stab + elevator (unlike eagle/tomcat/raptor all-moving); S3.0 +-20deg applied to elevator",
+  "dihedral_deg": 0.0,
+  "elevator": {
+   "eta": [
+    0.05,
+    0.95
+   ],
+   "xi": 0.7
+  },
+  "elevator_note": "derived, plan gives no elevator fraction",
+  "kind": "rectangular",
+  "le_sweep_deg": 0.0,
+  "root_chord": 1.8,
+  "root_embed": 0.18,
+  "root_embed_note": "root_y derived: fuselage hw 0.38 at x14.2, stab root section starts y0.20 inside body; tip_y 2.87 = fin centreline (H-tail contact, see fins)",
+  "root_le_x": 14.2,
+  "root_y": 0.2,
+  "span": 5.74,
+  "tc_root": 0.1,
+  "tc_tip": 0.1,
+  "te_thickness": 0.006,
+  "tip_chord": 1.8,
+  "tip_y": 2.87,
+  "x": [
+   14.2,
+   16.0
+  ],
+  "z": 0.3
+ },
+ "stores": {
+  "Bomb2000lb": {
+   "diameter": 0.46,
+   "fin_span": 0.64,
+   "fins": "4 tail",
+   "length": 3.84
+  },
+  "FuelTank2300L": {
+   "diameter": 0.75,
+   "length": 7.2,
+   "mount": "hangar loadout only"
+  },
+  "RocketPod": {
+   "diameter": 0.4,
+   "fins": "none",
+   "length": 2.4
+  },
+  "note": "plan S3.8 real-scale table, warthog-applicable rows (no MRAAM/SRAAM); pylon chord 1.2 thickness 0.10, must touch wing underside and store",
+  "pylon": {
+   "chord": 1.2,
+   "thickness": 0.1
+  }
+ },
+ "type": "A-10-like CAS",
+ "units": "metres; x aft from nose tip, y starboard, z up from FRL",
+ "wing": {
+  "airfoil": "NACA6716-like cambered",
+  "airfoil_note": "plan tc 16%->13% 'thick (NACA 6716-like)' - NOT the shared symmetric NACA 64A00t of S3.0",
+  "gear_pods": {
+   "columns": [
+    "x",
+    "yc",
+    "hw",
+    "zt",
+    "zb",
+    "n"
+   ],
+   "half_width": 0.38,
+   "height": 0.55,
+   "stations": [
+    [
+     6.2,
+     2.9,
+     0.18,
+     -0.55,
+     -0.9,
+     2.5
+    ],
+    [
+     6.8,
+     2.9,
+     0.38,
+     -0.45,
+     -1.0,
+     3.0
+    ],
+    [
+     8.2,
+     2.9,
+     0.38,
+     -0.45,
+     -1.0,
+     3.0
+    ],
+    [
+     8.8,
+     2.9,
+     0.15,
+     -0.58,
+     -0.88,
+     2.5
+    ]
+   ],
+   "stations_note": "pod end taper derived, plan gives extent only",
+   "x0": 6.2,
+   "x1": 8.8,
+   "y": 2.9,
+   "z_note": "derived: wing underside at y2.9 is z~-0.73 (z -0.55 + dihedral rise - half thickness); pod top -0.45 embeds into wing, zb = zt-height",
+   "zb": -1.0,
+   "zt": -0.45
+  },
+  "kind": "straight_segmented",
+  "le_sweep_deg": 0.0,
+  "note": "extra fields vs eagle: two dihedral segments + gear pods + drooped tips. LE x6.0 constant, 0deg sweep, TE swept forward by taper",
+  "pylons": {
+   "chord": 1.2,
+   "count": 11,
+   "height": 0.35,
+   "height_note": "derived; pylon top embeds 0.05 into wing underside (z from wing z/dihedral/tc at that y), bottom carries store - S3.8 contact both ends",
+   "thickness": 0.1,
+   "y_note": "derived stations (plan: 11 pylons, no positions); centreline + 5 pairs, skipping gear-pod y2.9",
+   "y_stations": [
+    0.0,
+    1.35,
+    2.15,
+    3.65,
+    4.9,
+    6.2
+   ]
+  },
+  "rib_pitch": 0.55,
+  "root_chord": 3.04,
+  "root_embed": 0.12,
+  "root_embed_note": "root_y 0.78 = fuselage hw at x6.0, root section extended 0.12 into body for contact",
+  "root_le_x": 6.0,
+  "root_y": 0.78,
+  "segments": [
+   {
+    "dihedral_deg": 0.0,
+    "y": [
+     0.78,
+     2.6
+    ]
+   },
+   {
+    "dihedral_deg": 7.0,
+    "tip_rise": 0.76,
+    "y": [
+     2.6,
+     8.76
+    ]
+   }
+  ],
+  "spars": [
+   0.15,
+   0.7
+  ],
+  "surfaces": [
+   {
+    "eta": [
+     0.02,
+     0.42
+    ],
+    "name": "Flap",
+    "xi": 0.75
+   },
+   {
+    "eta": [
+     0.45,
+     0.95
+    ],
+    "name": "Aileron",
+    "xi": 0.72
+   }
+  ],
+  "surfaces_note": "derived entirely, plan S3.5 gives no warthog flap/aileron fractions",
+  "tc_root": 0.16,
+  "tc_tip": 0.13,
+  "te_thickness": 0.008,
+  "tip_chord": 1.99,
+  "tip_le_x": 6.0,
+  "tip_y": 8.76,
+  "tips": {
+   "droop_deg": -10,
+   "kind": "drooped_hoerner",
+   "length": 0.35
+  },
+  "z": -0.55
+ }
 }
