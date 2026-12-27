@@ -327,6 +327,11 @@
     ],
     "y": 0.9
    }
+  },
+  "speed_brake": {
+   "x0": 10.5,
+   "x1": 12.5,
+   "half_width": 0.5
   }
  },
  "gear": {
@@ -520,7 +525,12 @@
      3.5
     ]
    ]
-  }
+  },
+  "face_yc": 1.55,
+  "face_zt": 0.25,
+  "face_zb": -0.75,
+  "rake_top_x": 8.2,
+  "rake_bottom_x": 8.6
  },
  "lod": {
   "lod0": {
@@ -604,14 +614,34 @@
   "kind": "rectangular_2d",
   "note": "extra fields vs eagle: no petals, upper/lower flaps vector in pitch. Flaps open to AB exit height instead of petal radius",
   "petals": {
-   "count": 0,
-   "note": "2D nozzle, no petals"
+   "count": 12,
+   "x0": 18.1,
+   "length": 0.8,
+   "r_base": 0.46,
+   "r_exit_dry": 0.38,
+   "r_exit_ab": 0.44,
+   "thickness": 0.02,
+   "fill": 0.92,
+   "seal_offset": 0.5
   },
   "width": 1.05,
   "x_exit": 18.9,
   "y": 0.65,
   "z": -0.02,
-  "z_note": "derived: body zt 0.45 / zb -0.50 at x17.2 centres box near z0"
+  "z_note": "derived: body zt 0.45 / zb -0.50 at x17.2 centres box near z0",
+  "shroud": {
+   "x0": 17.6,
+   "x1": 18.1,
+   "r_in": 0.42,
+   "r_out0": 0.5,
+   "r_out1": 0.46
+  },
+  "tail_cone": {
+   "x0": 17.6,
+   "length": 0.7,
+   "r": 0.2
+  },
+  "flameholder_depth": 1.2
  },
  "paint": {
   "antiglare": null,
@@ -656,7 +686,11 @@
   "tip_le_x": 17.57,
   "tip_te_x": 18.52,
   "tip_y": 4.4,
-  "z": -0.05
+  "z": -0.05,
+  "dogtooth": {
+   "eta": 0.5,
+   "le_step": 0.0
+  }
  },
  "stores": {
   "FuelTank2300L": {
@@ -715,7 +749,7 @@
      0.05,
      0.5
     ],
-    "name": "Flaperon",
+    "name": "Flap",
     "xi": 0.75
    },
    {
@@ -737,6 +771,54 @@
   "tip_le_x": 12.21,
   "tip_te_x": 14.57,
   "tip_y": 6.78,
-  "z": 0.0
+  "z": 0.0,
+  "tip_chamfer": 0.0
+ },
+ "booms": {
+  "count": 2,
+  "columns": [
+   "x",
+   "yc",
+   "hw",
+   "zt",
+   "zb",
+   "n"
+  ],
+  "tip_x": 18.9,
+  "stations": [
+   [
+    11.5,
+    1.65,
+    0.35,
+    0.55,
+    -0.55,
+    3.0
+   ],
+   [
+    14.0,
+    1.65,
+    0.38,
+    0.58,
+    -0.6,
+    3.0
+   ],
+   [
+    16.5,
+    1.6,
+    0.35,
+    0.55,
+    -0.55,
+    3.0
+   ],
+   [
+    18.6,
+    1.55,
+    0.3,
+    0.45,
+    -0.45,
+    3.0
+   ]
+  ],
+  "note": "derived boom for builder"
  }
 }
