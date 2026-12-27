@@ -173,7 +173,19 @@ const loader=new GLTFLoader();loader.setDRACOLoader(draco);
 const jetTemplates:THREE.Group[]=[];let triCount=0;
 async function loadJets(){
   for(const j of JETS){
-    const g=await loader.loadAsync(`models/jet_${j.id}.glb`);
+    let g:Awaited<ReturnType<typeof loader.loadAsync>>|null=null,v3=false;
+    if(j.id==='eagle'){try{g=await loader.loadAsync(`models/eagle.glb`);v3=true;}catch(e){console.warn('v3 eagle fallback',e);}}
+    if(!g)g=await loader.loadAsync(`models/jet_${j.id}.glb`);
+    if(v3){ // v3 lofted jet: hide LODs + gear in flight, apply panel-line atlas to Skin
+      g.scene.traverse(o=>{if(/LOD[12]|Gear/.test(o.name))o.visible=false;});
+      const tl=new THREE.TextureLoader();
+      const alb=await tl.loadAsync('tex/eagle_albedo.png');alb.colorSpace=THREE.SRGBColorSpace;alb.anisotropy=8;
+      const nrm=await tl.loadAsync('tex/eagle_normal.png');const rgh=await tl.loadAsync('tex/eagle_rough.png');
+      g.scene.traverse(o=>{const m=(o as THREE.Mesh).material as THREE.MeshStandardMaterial|undefined;if(m&&m.name==='Skin'){m.map=alb;m.normalMap=nrm;m.roughnessMap=rgh;m.roughness=1;m.metalness=0.08;m.color.set(0xffffff);m.needsUpdate=true;}});
+      g.scene.userData.eye=[0,1.15,-3.4];g.scene.userData.len=19.4;
+      g.scene.traverse(o=>{if((o as THREE.Mesh).isMesh&&o.visible){o.castShadow=true;const geo=(o as THREE.Mesh).geometry;triCount+=(geo.index?geo.index.count:geo.attributes.position.count)/3;}});
+      jetTemplates.push(g.scene);continue;
+    }
     g.scene.updateMatrixWorld(true);
     for(const name of ['Exterior','Cockpit']){const grp=g.scene.getObjectByName(name);if(grp)mergeByMaterial(grp);}
     // cockpit eye point from the Cockpit group's bounds (nose is -Z); stored as array so clone() keeps it
