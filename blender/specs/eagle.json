@@ -26,6 +26,10 @@
       [16.5, 1.75, 0.55, -0.80, -0.10, 4.0, 3.5],
       [18.0, 1.30, 0.55, -0.65, -0.05, 4.0, 3.5]
     ],
+    "derived_stations_note": "not in the plan table: shape-only stations between plan rows (checked rows stay exactly as tabled)",
+    "derived_stations": [
+      [7.4,  1.10, 0.84, -0.86, -0.12, 3.2, 3.4]
+    ],
     "nose_ogive_power": 0.55,
     "aft_lobes": {
       "blend_from": 16.5, "x_end": 18.0,
@@ -40,17 +44,17 @@
     "columns": ["x", "yc", "hw", "zt", "zb", "n"],
     "stations": [
       [12.8, 1.60, 0.25, 0.45, -0.20, 2.5],
-      [14.4, 1.60, 0.33, 0.56, -0.30, 2.5],
-      [16.5, 1.60, 0.33, 0.56, -0.30, 2.5],
-      [18.6, 1.62, 0.30, 0.52, -0.25, 2.5],
-      [19.3, 1.62, 0.14, 0.40, -0.05, 2.2]
+      [14.4, 1.60, 0.27, 0.56, -0.26, 2.5],
+      [16.5, 1.60, 0.27, 0.56, -0.26, 2.5],
+      [18.6, 1.62, 0.25, 0.52, -0.22, 2.5],
+      [19.3, 1.62, 0.12, 0.40, -0.04, 2.2]
     ],
     "tip_x": 19.45
   },
 
   "intake": {
     "kind": "2d_ramp",
-    "face_yc": 1.38, "face_width": 0.95, "face_zt": 0.30, "face_zb": -1.00,
+    "face_yc": 1.36, "face_width": 1.00, "face_zt": 0.30, "face_zb": -1.00,
     "rake_top_x": 6.6, "rake_bottom_x": 7.0,
     "lip": 0.03,
     "ramp_droop_deg": [-4, 11],
@@ -62,8 +66,8 @@
       "note": "outer trunk loft, face ring is raked between rake_top_x and rake_bottom_x",
       "columns": ["x", "yc", "hw", "zt", "zb", "n"],
       "stations": [
-        [6.6,  1.38, 0.475, 0.30, -1.00, 6.0],
-        [7.6,  1.45, 0.520, 0.40, -1.00, 6.0],
+        [6.6,  1.36, 0.530, 0.30, -1.00, 6.0],
+        [7.6,  1.42, 0.550, 0.40, -1.00, 6.0],
         [8.2,  1.56, 0.560, 0.50, -0.98, 5.0],
         [10.5, 1.55, 0.550, 0.50, -0.94, 5.0],
         [12.5, 1.45, 0.500, 0.40, -0.85, 5.0],
@@ -74,9 +78,9 @@
       "note": "duct cavity subtracted from body; starts ahead of the face so the boolean leaves a 0.03 lip",
       "columns": ["x", "yc", "hw", "zt", "zb", "n"],
       "stations": [
-        [6.2, 1.38, 0.445, 0.27, -0.97, 6.0],
-        [7.2, 1.38, 0.445, 0.27, -0.97, 6.0],
-        [8.2, 1.40, 0.430, 0.28, -0.92, 5.0],
+        [6.2, 1.36, 0.500, 0.27, -0.97, 6.0],
+        [7.2, 1.36, 0.500, 0.27, -0.97, 6.0],
+        [8.2, 1.38, 0.460, 0.28, -0.92, 5.0],
         [9.6, 1.35, 0.400, 0.20, -0.80, 4.0]
       ]
     }
@@ -103,7 +107,7 @@
     "z": -0.05, "dihedral_deg": 0.0,
     "tc_root": 0.045, "tc_tip": 0.035,
     "te_thickness": 0.006,
-    "root_embed": 0.12,
+    "root_embed": 0.16,
     "dogtooth": { "eta": 0.35, "le_step": 0.12 },
     "pivot_xi": 0.40,
     "all_moving": true
@@ -145,6 +149,13 @@
     "tail_cone": { "x0": 17.6, "r": 0.22, "length": 0.7 },
     "heat_tint": ["#b08a4a", "#4a4f7a", "#6f7378"]
   },
+
+  "gear": {
+    "Gear_Nose": { "x": 5.6, "y": 0.0, "tyre_r": 0.29, "tyre_w": 0.17, "strut_top_z": -0.55, "strut_r": 0.07, "fork": true, "rake": -0.12, "door_dy": 0.26, "door_len": 1.0 },
+    "Gear_R": { "x": 10.9, "y": 1.30, "tyre_r": 0.43, "tyre_w": 0.22, "wheel_dy": 0.17, "strut_top_z": -0.80, "strut_r": 0.09, "rake": 0.0, "door_dy": -0.24, "door_len": 1.6 }
+  },
+
+  "cockpit_well": { "x0": 4.62, "x1": 7.75, "floor_z": -0.05, "inset": 0.07, "max_hw": 0.44 },
 
   "hardpoints": {
     "Gun": [8.6, 2.30, 0.30],

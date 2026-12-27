@@ -1,3 +1,7 @@
 node_modules
 dist
 *.blend1
+blender/out/
+blender/tex/
+public/models/*.raw.glb
+__pycache__/
