@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Sky Rift 3D — Canyon Flight</title>
+<meta name="description" content="Extreme-graphics Three.js canyon flight game: high-poly Blender plane, displacement terrain, river reflections, volumetric fog, adaptive 60fps." />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div class="hud-box"><span class="hud-label">SCORE</span><span id="score">0</span></div>
+    <div class="hud-box"><span class="hud-label">COMBO</span><span id="combo">×1</span></div>
+    <div class="hud-box"><span class="hud-label">HULL</span><span id="hull">♥♥♥</span></div>
+    <div class="hud-box"><span class="hud-label">ALTITUDE</span><span id="alt">0 m</span></div>
+    <div class="hud-box right"><span class="hud-label">FPS · QUALITY</span><span id="fps">—</span></div>
+  </div>
+  <div id="toast"></div>
+  <div id="speedo">
+    <div id="speed">0</div><div id="speed-unit">km/h</div>
+    <div id="nitro-wrap"><div id="nitro"></div></div>
+    <div id="nitro-label">BOOST · SHIFT</div>
+  </div>
+  <button id="pause-btn" aria-label="Pause">❚❚</button>
+</div>
+
+<div id="touch" class="hidden">
+  <div class="touch-side">
+    <button id="t-left">◀</button><button id="t-right">▶</button>
+  </div>
+  <div class="touch-side">
+    <button id="t-down">▼</button><button id="t-boost">BOOST</button><button id="t-up">▲</button>
+  </div>
+</div>
+
+<div id="menu">
+  <div class="menu-card">
+    <div class="menu-kicker">THREE.JS · WEBGL2 · BLENDER PIPELINE</div>
+    <h1>SKY<span>RIFT</span></h1>
+    <p class="menu-sub">Golden-hour canyon run. Thread the rings, skim the floating rocks, ride the river light.<br/>High-poly plane · displacement terrain · planar river reflections · volumetric fog · adaptive 60fps.</p>
+    <div class="paint-row" id="paints"></div>
+    <button id="start">TAKE OFF</button>
+    <div class="controls">
+      <span><b>W A S D / ←↑↓→</b> fly</span><span><b>SHIFT</b> boost</span>
+      <span><b>SPACE</b> brake</span><span><b>drag</b> steer</span><span><b>P</b> pause</span><span><b>C</b> camera</span>
+    </div>
+    <div id="best"></div>
+  </div>
+</div>
+
+<div id="gameover" class="hidden">
+  <div class="menu-card">
+    <div class="menu-kicker">HULL BREACHED</div>
+    <h1 class="small">DOWN</h1>
+    <p class="menu-sub" id="final-stats"></p>
+    <button id="restart">FLY AGAIN</button>
+  </div>
+</div>
+
+<div id="loading">LOADING CANYON…</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
