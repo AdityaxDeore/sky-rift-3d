@@ -1,0 +1,168 @@
+{
+  "id": "eagle",
+  "name": "Eagle",
+  "type": "F-15-like air superiority",
+  "units": "metres; x aft from nose tip, y starboard, z up from FRL",
+  "dims": {
+    "L": 19.4, "span": 13.1, "H": 5.6, "wing_area": 56.5,
+    "z_ground": -1.85, "x_cg": 10.09, "tol": 0.02
+  },
+  "budgets": { "lod0": 45000, "lod1": 12000, "lod2": 2500 },
+
+  "fuselage": {
+    "columns": ["x", "hw", "zt", "zb", "zw", "nt", "nb"],
+    "stations": [
+      [0.0,  0.00, 0.02,  0.02,  0.02, 2.0, 2.0],
+      [0.8,  0.26, 0.24, -0.22,  0.00, 2.0, 2.0],
+      [2.0,  0.46, 0.44, -0.42, -0.02, 2.0, 2.2],
+      [3.4,  0.60, 0.62, -0.58, -0.05, 2.0, 2.4],
+      [4.3,  0.66, 0.78, -0.66, -0.05, 2.2, 2.6],
+      [5.8,  0.70, 0.80, -0.72, -0.05, 2.4, 2.8],
+      [6.6,  0.74, 0.82, -0.80, -0.10, 2.6, 3.0],
+      [8.2,  2.10, 0.86, -0.95, -0.15, 3.0, 4.0],
+      [10.5, 2.15, 0.80, -0.95, -0.15, 3.5, 4.0],
+      [13.0, 2.05, 0.70, -0.92, -0.10, 3.5, 4.0],
+      [14.4, 1.95, 0.62, -0.88, -0.10, 4.0, 4.0],
+      [16.5, 1.75, 0.55, -0.80, -0.10, 4.0, 3.5],
+      [18.0, 1.30, 0.55, -0.65, -0.05, 4.0, 3.5]
+    ],
+    "nose_ogive_power": 0.55,
+    "aft_lobes": {
+      "blend_from": 16.5, "x_end": 18.0,
+      "lobe_y": 0.66, "lobe_z": -0.05, "lobe_r": 0.62, "web_half": 0.28
+    },
+    "major_joints": [3.4, 4.3, 8.2, 13.46, 14.4, 18.0],
+    "speed_brake": { "x0": 8.6, "x1": 11.2, "half_width": 0.55 }
+  },
+
+  "booms": {
+    "note": "tail booms carry fins (top) and stab pivots (side); not tabled in V3_PLAN, sized so fin root y 1.55 sits on the boom top and stab root y 1.95 embeds 0.12",
+    "columns": ["x", "yc", "hw", "zt", "zb", "n"],
+    "stations": [
+      [12.8, 1.60, 0.25, 0.45, -0.20, 2.5],
+      [14.4, 1.60, 0.33, 0.56, -0.30, 2.5],
+      [16.5, 1.60, 0.33, 0.56, -0.30, 2.5],
+      [18.6, 1.62, 0.30, 0.52, -0.25, 2.5],
+      [19.3, 1.62, 0.14, 0.40, -0.05, 2.2]
+    ],
+    "tip_x": 19.45
+  },
+
+  "intake": {
+    "kind": "2d_ramp",
+    "face_yc": 1.38, "face_width": 0.95, "face_zt": 0.30, "face_zb": -1.00,
+    "rake_top_x": 6.6, "rake_bottom_x": 7.0,
+    "lip": 0.03,
+    "ramp_droop_deg": [-4, 11],
+    "splitter": { "thickness": 0.02, "gap": 0.08, "x0": 6.4, "length": 0.9, "aft_embed_x": 7.4 },
+    "duct_depth": 3.0,
+    "white_depth": 0.4,
+    "compressor": { "r": 0.45, "depth": 2.6, "blades": 28 },
+    "trunk": {
+      "note": "outer trunk loft, face ring is raked between rake_top_x and rake_bottom_x",
+      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
+      "stations": [
+        [6.6,  1.38, 0.475, 0.30, -1.00, 6.0],
+        [7.6,  1.45, 0.520, 0.40, -1.00, 6.0],
+        [8.2,  1.56, 0.560, 0.50, -0.98, 5.0],
+        [10.5, 1.55, 0.550, 0.50, -0.94, 5.0],
+        [12.5, 1.45, 0.500, 0.40, -0.85, 5.0],
+        [13.8, 1.20, 0.350, 0.20, -0.60, 4.0]
+      ]
+    },
+    "cavity": {
+      "note": "duct cavity subtracted from body; starts ahead of the face so the boolean leaves a 0.03 lip",
+      "columns": ["x", "yc", "hw", "zt", "zb", "n"],
+      "stations": [
+        [6.2, 1.38, 0.445, 0.27, -0.97, 6.0],
+        [7.2, 1.38, 0.445, 0.27, -0.97, 6.0],
+        [8.2, 1.40, 0.430, 0.28, -0.92, 5.0],
+        [9.6, 1.35, 0.400, 0.20, -0.80, 4.0]
+      ]
+    }
+  },
+
+  "wing": {
+    "root_y": 2.10, "root_le_x": 8.2, "root_chord": 5.26,
+    "tip_y": 6.55, "tip_le_x": 12.63, "tip_chord": 1.73,
+    "tip_chamfer": 0.6,
+    "dihedral_deg": -1.0, "z": 0.20,
+    "tc_root": 0.066, "tc_tip": 0.030,
+    "te_thickness": 0.008,
+    "root_embed": 0.12,
+    "surfaces": [
+      { "name": "Flap",    "xi": 0.75, "eta": [0.00, 0.58] },
+      { "name": "Aileron", "xi": 0.75, "eta": [0.60, 0.92] }
+    ],
+    "spars": [0.15, 0.70], "rib_pitch": 0.55
+  },
+
+  "stab": {
+    "root_y": 1.95, "root_le_x": 15.6, "root_chord": 3.10,
+    "tip_y": 4.30, "tip_chord": 1.10, "le_sweep_deg": 50.0,
+    "z": -0.05, "dihedral_deg": 0.0,
+    "tc_root": 0.045, "tc_tip": 0.035,
+    "te_thickness": 0.006,
+    "root_embed": 0.12,
+    "dogtooth": { "eta": 0.35, "le_step": 0.12 },
+    "pivot_xi": 0.40,
+    "all_moving": true
+  },
+
+  "fins": {
+    "y": 1.55, "root_z": 0.55, "root_le_x": 14.4, "root_chord": 3.40,
+    "tip_chord": 1.20, "height": 3.23, "le_sweep_deg": 36.0,
+    "cant_deg": 0.0, "tc": 0.04,
+    "te_thickness": 0.006,
+    "root_embed": 0.08,
+    "rudder": { "xi": 0.70, "eta": [0.05, 0.45] },
+    "tip_band": 0.25
+  },
+
+  "canopy": {
+    "windscreen": { "x0": 4.3, "x1": 4.95, "pieces": 3, "frame": 0.05, "base_half_width": 0.30, "corner_t": 0.6 },
+    "bubble": {
+      "x0": 4.95, "x1": 8.0,
+      "peak": [[4.95, 1.30], [5.6, 1.38], [6.6, 1.34], [7.4, 1.18], [8.0, 0.92]],
+      "half_width": [[4.95, 0.55], [5.6, 0.58], [6.8, 0.58], [7.6, 0.45], [8.0, 0.22]],
+      "n": 2.2, "embed": 0.03
+    },
+    "glass_thickness": 0.008,
+    "tint": "neutral_grey", "reflect_boost": 0.10
+  },
+
+  "cockpit": {
+    "dep": [5.40, 1.00],
+    "tub": { "half_width": 0.44, "floor_dz": -1.05, "x_fwd": -1.1, "x_aft": 0.6 },
+    "seats": 1
+  },
+
+  "nozzle": {
+    "count": 2, "y": 0.66, "z": -0.05,
+    "shroud": { "x0": 17.6, "x1": 18.3, "r_out0": 0.62, "r_out1": 0.60, "r_in": 0.55 },
+    "petals": { "count": 16, "x0": 18.3, "length": 1.1, "r_base": 0.60, "r_exit_dry": 0.50, "r_exit_ab": 0.56, "thickness": 0.02, "fill": 0.92 },
+    "flameholder_depth": 1.4,
+    "tail_cone": { "x0": 17.6, "r": 0.22, "length": 0.7 },
+    "heat_tint": ["#b08a4a", "#4a4f7a", "#6f7378"]
+  },
+
+  "hardpoints": {
+    "Gun": [8.6, 2.30, 0.30],
+    "MSL_1": [9.5, 1.90, -0.95],
+    "MSL_2": [12.0, 1.90, -0.95]
+  },
+
+  "paint": {
+    "upper": "#6b7480", "band": "#5c6670", "lower": "#8a929a",
+    "roughness": 0.55, "metalness": 0.05,
+    "antiglare": "#1d1f22", "radome_value": -0.08,
+    "fin_band": "#5a6a7a",
+    "tub": "#4f5357", "seat": "#3d4a36"
+  },
+
+  "lod": {
+    "lod0": { "ring": 64, "rings": 64, "trunk_ring": 32, "trunk_rings": 26, "boom_ring": 24, "boom_rings": 20, "airfoil": 32, "span": 16, "fin_span": 12, "petal_ang": 3, "petal_len": 4, "canopy_ring": 32, "canopy_len": 16, "cockpit": true, "frames": true },
+    "lod1": { "ring": 24, "rings": 30, "trunk_ring": 16, "trunk_rings": 12, "boom_ring": 12, "boom_rings": 10, "airfoil": 12, "span": 6, "fin_span": 4, "petal_ang": 1, "petal_len": 1, "canopy_ring": 16, "canopy_len": 8, "cockpit": false, "frames": false },
+    "lod2": { "ring": 12, "rings": 14, "trunk_ring": 8, "trunk_rings": 5, "boom_ring": 8, "boom_rings": 5, "airfoil": 5, "span": 2, "fin_span": 2, "petal_ang": 0, "petal_len": 0, "canopy_ring": 8, "canopy_len": 4, "cockpit": false, "frames": false }
+  }
+}
