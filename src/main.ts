@@ -120,6 +120,25 @@ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;}
     e.set(0,Math.random()*3,0);q.setFromEuler(e);const sc=0.7+Math.random()*1.3;v.set(x,h+14*sc,z);s.set(sc,sc,sc);m.compose(v,q,s);pine.setMatrixAt(placed++,m);}
   pine.count=placed;scene.add(pine);
 }
+// Landmark: cable-stayed bridge over bay + skyline tower + harbor cranes (visible after turns)
+{
+  const conc=new THREE.MeshStandardMaterial({color:0x9aa3ab,roughness:0.8});
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(3400,18,90),conc);deck.position.set(-900,120,900);deck.rotation.y=0.5;scene.add(deck);
+  for(const t of[-0.28,0.28]){const px=-900+Math.cos(-0.5)*3400*t,pz=900+Math.sin(0.5)*3400*t;
+    const py=new THREE.Mesh(new THREE.BoxGeometry(36,520,36),conc);py.position.set(px,260,pz);scene.add(py);
+    const cableMat=new THREE.LineBasicMaterial({color:0xdfe8ee,transparent:true,opacity:0.8});
+    for(let i=-6;i<=6;i++){if(!i)continue;const ax=px+Math.cos(-0.5)*i*210,az=pz+Math.sin(0.5)*i*210;
+      const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(px,510,pz),new THREE.Vector3(ax,128,az)]);
+      scene.add(new THREE.Line(g,cableMat));}}
+  const tower=new THREE.Mesh(new THREE.CylinderGeometry(28,60,620,10),new THREE.MeshStandardMaterial({color:0xb8c4cc,roughness:0.4,metalness:0.3}));
+  tower.position.set(1500,terrainH(1500,-600)+310,-600);scene.add(tower);
+  const pod=new THREE.Mesh(new THREE.CylinderGeometry(85,85,42,14),new THREE.MeshStandardMaterial({color:0x8fa5b2,roughness:0.35,metalness:0.4}));
+  pod.position.set(1500,terrainH(1500,-600)+560,-600);scene.add(pod);
+  const craneMat=new THREE.MeshStandardMaterial({color:0xc75b39,roughness:0.7});
+  for(let i=0;i<6;i++){const x=200+i*260,z=1450+((i%2)*160);
+    const leg=new THREE.Mesh(new THREE.BoxGeometry(18,150,18),craneMat);leg.position.set(x,75,z);scene.add(leg);
+    const boom=new THREE.Mesh(new THREE.BoxGeometry(230,14,14),craneMat);boom.position.set(x-70,150,z);scene.add(boom);}
+}
 // Soft layered clouds: flattened ellipsoids whose alpha fades to zero at the silhouette (view·normal),
 // sun-side lit, dark undersides, forward scatter toward the sun, fogged like the scene. Shares sky/fog uniforms so TOD stays in sync.
 const cloudUni={sunDir:{value:skyUni.sunDir.value},sunCol:{value:skyUni.sunCol.value},fogCol:{value:(scene.fog as THREE.FogExp2).color},fogD:{value:0.00003},opacity:{value:0.5}};
