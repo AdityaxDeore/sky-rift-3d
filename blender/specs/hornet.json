@@ -487,18 +487,9 @@
    {
     "eta": [
      0.0,
-     1.0
-    ],
-    "name": "LEFlap",
-    "side": "le",
-    "xi": 0.18
-   },
-   {
-    "eta": [
-     0.0,
      0.53
     ],
-    "name": "TEFlap",
+    "name": "Flap",
     "side": "te",
     "xi": 0.75
    },

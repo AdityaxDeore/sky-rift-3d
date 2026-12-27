@@ -456,18 +456,9 @@
    {
     "eta": [
      0.0,
-     1.0
-    ],
-    "name": "LEFlap",
-    "side": "le",
-    "xi": 0.15
-   },
-   {
-    "eta": [
-     0.0,
      0.6
     ],
-    "name": "Flaperon",
+    "name": "Flap",
     "side": "te",
     "xi": 0.75
    }

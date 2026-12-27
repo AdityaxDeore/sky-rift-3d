@@ -153,7 +153,7 @@ def build_lod(spec, lod, parent, M, sfx):
     geom.recalc_normals(body)
     tv = intake.trunk(spec, cfg["trunk_ring"], cfg["trunk_rings"], L)
     tR = make_mesh("tmp_trunkR", *tv, material=M["skin"])
-    tL = make_mesh("tmp_trunkL", *mirror_y(*tv), material=M["skin"])
+    tL = make_mesh("tmp_trunkL", *mirror_y(*tv), material=M["skin"]) if spec["intake"].get("count",2)>1 else None
     bm = spec["booms"]
     tl = loft.TubeLoft(bm["stations"])
     bxs = tl.xs_for(cfg["boom_rings"])
@@ -165,14 +165,14 @@ def build_lod(spec, lod, parent, M, sfx):
     bN = cfg["boom_ring"]
     bv = loft_mesh(brings, lambda i, j: (bxs[i] / L, v0 + vh * fold(j / bN)), cap_uv=BLACK_UV)
     bR = make_mesh("tmp_boomR", *bv, material=M["skin"])
-    bL = make_mesh("tmp_boomL", *mirror_y(*bv), material=M["skin"])
-    for o in (tR, tL, bR, bL):
+    bL = make_mesh("tmp_boomL", *mirror_y(*bv), material=M["skin"]) if bm.get("count",2)>1 else None
+    parts=[o for o in (tR,tL,bR,bL) if o]
+    for o in parts:
         geom.recalc_normals(o)
-    boolean(body, [tR, tL, bR, bL], 'UNION')
+    boolean(body, parts, 'UNION')
     cv = intake.cavity(spec, max(12, cfg["trunk_ring"]), max(4, cfg["trunk_rings"] // 2))
     cR = make_mesh("tmp_cavR", *cv, material=M["skin"])
-    cL = make_mesh("tmp_cavL", *mirror_y(*cv), material=M["skin"])
-    cutters = [cR, cL]
+    cutters = [cR] + ([make_mesh("tmp_cavL", *mirror_y(*cv), material=M["skin"])] if spec["intake"].get("count",2)>1 else [])
     can = canopy.Canopy(spec, fus)
     if cfg["cockpit"]:
         cutters.append(cockpit_well(spec, can, M))
@@ -287,7 +287,7 @@ def build_lod(spec, lod, parent, M, sfx):
     fds = wing.span_stations(fkeys, cfg["fin_span"])
     f_ext = (lambda d: (0.0, rd["xi"]) if (split and r0 - 1e-6 <= d <= r1 + 1e-6) else (0.0, 1.0))
     fv = fsurf.build(fds, f_ext, cfg["airfoil"], lambda p, s: fin_uv(p[0], p[2], s))
-    for side, sgn in (("R", 1), ("L", -1)):
+    for side, sgn in ((("R",1),("L",-1)) if fn.get("count",2)>1 else (("R",1),)):
         vfu = fv if sgn > 0 else mirror_y(*fv)
         fo = obj(n(f"Fin_{side}"), vfu, (fn["root_le_x"], sgn * fn["y"], fn["root_z"]), M["skin"], body)
         nodes[f"Fin_{side}"] = fo
@@ -323,7 +323,7 @@ def build_lod(spec, lod, parent, M, sfx):
 
     # --- nozzles
     nz = spec["nozzle"]
-    for side, sgn in (("R", 1), ("L", -1)):
+    for side, sgn in ((("R",1),("L",-1)) if nz.get("count",2)>1 else (("R",1),)):
         yc = sgn * nz["y"]
         metal, dark = nozzle.nozzle_body(nz, yc, lod)
         parts = [(*p, "nozzle") for p in metal] + [(*p, "dark") for p in dark]
@@ -340,38 +340,39 @@ def build_lod(spec, lod, parent, M, sfx):
 
     # --- intake detail
     hw66 = fus.params(spec["intake"]["rake_top_x"])["hw"]
-    for side, sgn in (("R", 1), ("L", -1)):
+    for side, sgn in ((("R",1),("L",-1)) if spec["intake"].get("count",2)>1 else (("R",1),)):
         cvfu = intake.compressor(spec, lod)
         if sgn < 0:
             cvfu = mirror_y(*cvfu)
         nodes[f"IntakeFace_{side}"] = multi(n(f"IntakeFace_{side}"), [(*cvfu, "compressor")],
-                                            (9.4, sgn * spec["intake"]["face_yc"], -0.33), M, body)
-        if lod < 2:
+                                            (spec["intake"]["rake_top_x"]+spec["intake"]["compressor"]["depth"], sgn * spec["intake"]["face_yc"], -0.33), M, body)
+        if lod < 2 and "splitter" in spec["intake"]:
             sp = intake.splitter(spec, hw66)
             if sgn < 0:
                 sp = mirror_y(*sp)
-            nodes[f"Splitter_{side}"] = obj(n(f"Splitter_{side}"), sp, (6.6, sgn * 0.83, -0.35), M["skin"], body, 30)
+            nodes[f"Splitter_{side}"] = obj(n(f"Splitter_{side}"), sp, (spec["intake"]["rake_top_x"], sgn * spec["intake"]["face_yc"], -0.35), M["skin"], body, 30)
 
-    if lod == 0:
+    if lod == 0 and spec["fuselage"].get("speed_brake",{}).get("kind")!="split_side":
         sbv, sbf = cockpit.speed_brake(fus, spec["fuselage"]["speed_brake"])
         L_ = spec["dims"]["L"]
         sbu = [[(sbv[i][0] / L_, ATLAS["core"][0] + 0.985 * (ATLAS["core"][1] - ATLAS["core"][0]))
                 for i in ff] for ff in sbf]
         x0 = spec["fuselage"]["speed_brake"]["x0"]
         nodes["SpeedBrake"] = obj("SpeedBrake", (sbv, sbf, sbu), (x0, 0, fus.top_z(x0, 0)), M["skin"], body, 30)
-        nodes["Cockpit"] = multi("Cockpit", cockpit.cockpit(spec), tuple([spec["cockpit"]["dep"][0], 0,
-                                 spec["cockpit"]["dep"][1]]), M, body, 30)
-        for gname, (org, parts) in cockpit.gear(spec).items():
-            if gname.endswith("_R"):
-                gr = multi(gname, parts, org, M, body, 40)
-                nodes[gname] = gr
-                lparts = [(*mirror_y(v, f, u), k) for v, f, u, k in parts]
-                gl = gname[:-2] + "_L"
-                nodes[gl] = multi(gl, lparts, (org[0], -org[1], org[2]), M, body, 40)
-            else:
-                nodes[gname] = multi(gname, parts, org, M, body, 40)
-        for hp, p in spec["hardpoints"].items():
-            empty(f"HardPoint_{hp}", tuple(p), parent=body)
+    if lod == 0:
+    nodes["Cockpit"] = multi("Cockpit", cockpit.cockpit(spec), tuple([spec["cockpit"]["dep"][0], 0,
+                             spec["cockpit"]["dep"][1]]), M, body, 30)
+    for gname, (org, parts) in cockpit.gear(spec).items():
+        if gname.endswith("_R"):
+            gr = multi(gname, parts, org, M, body, 40)
+            nodes[gname] = gr
+            lparts = [(*mirror_y(v, f, u), k) for v, f, u, k in parts]
+            gl = gname[:-2] + "_L"
+            nodes[gl] = multi(gl, lparts, (org[0], -org[1], org[2]), M, body, 40)
+        else:
+            nodes[gname] = multi(gname, parts, org, M, body, 40)
+    for hp, p in spec["hardpoints"].items():
+        empty(f"HardPoint_{hp}", tuple(p), parent=body)
     return nodes
 
 
