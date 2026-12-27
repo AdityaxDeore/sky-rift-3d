@@ -360,19 +360,19 @@ def build_lod(spec, lod, parent, M, sfx):
         x0 = spec["fuselage"]["speed_brake"]["x0"]
         nodes["SpeedBrake"] = obj("SpeedBrake", (sbv, sbf, sbu), (x0, 0, fus.top_z(x0, 0)), M["skin"], body, 30)
     if lod == 0:
-    nodes["Cockpit"] = multi("Cockpit", cockpit.cockpit(spec), tuple([spec["cockpit"]["dep"][0], 0,
-                             spec["cockpit"]["dep"][1]]), M, body, 30)
-    for gname, (org, parts) in cockpit.gear(spec).items():
-        if gname.endswith("_R"):
-            gr = multi(gname, parts, org, M, body, 40)
-            nodes[gname] = gr
-            lparts = [(*mirror_y(v, f, u), k) for v, f, u, k in parts]
-            gl = gname[:-2] + "_L"
-            nodes[gl] = multi(gl, lparts, (org[0], -org[1], org[2]), M, body, 40)
-        else:
-            nodes[gname] = multi(gname, parts, org, M, body, 40)
-    for hp, p in spec["hardpoints"].items():
-        empty(f"HardPoint_{hp}", tuple(p), parent=body)
+        nodes["Cockpit"] = multi("Cockpit", cockpit.cockpit(spec), tuple([spec["cockpit"]["dep"][0], 0,
+                                 spec["cockpit"]["dep"][1]]), M, body, 30)
+        for gname, (org, parts) in cockpit.gear(spec).items():
+            if gname.endswith("_R"):
+                gr = multi(gname, parts, org, M, body, 40)
+                nodes[gname] = gr
+                lparts = [(*mirror_y(v, f, u), k) for v, f, u, k in parts]
+                gl = gname[:-2] + "_L"
+                nodes[gl] = multi(gl, lparts, (org[0], -org[1], org[2]), M, body, 40)
+            else:
+                nodes[gname] = multi(gname, parts, org, M, body, 40)
+        for hp, p in spec["hardpoints"].items():
+            empty(f"HardPoint_{hp}", tuple(p), parent=body)
     return nodes
 
 
