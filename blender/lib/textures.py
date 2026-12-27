@@ -95,7 +95,9 @@ def build(spec, n=1024):
     L = spec["dims"]["L"]
     p = spec["paint"]
     U, V = cv.U, cv.V
-    upper, band, lower = srgb(p["upper"]), srgb(p["band"]), srgb(p["lower"])
+    upper, lower = srgb(p["upper"]), srgb(p["lower"])
+    band = srgb(p["band"]) if "band" in p else upper * 0.86
+    UVF = loft.uv_frames(spec)
     fus = loft.Fuselage(spec)
 
     # half perimeter of the core (metres) per x, for metre <-> fold-coordinate conversion
@@ -134,9 +136,11 @@ def build(spec, n=1024):
     c0, ch = ATLAS["core"]
     fold_v = lambda key, f: ATLAS[key][0] + (ATLAS[key][1] - ATLAS[key][0]) * f
     wv0, wvh = ATLAS["wing"]
-    w = spec["wing"]
+    w = dict(spec["wing"])
+    if "root_y" not in w or "tip_le_x" not in w:
+        w.update(spec.get("tex_wing", {}))
     span = w["tip_y"] - w["root_y"]
-    c45 = w["tip_chamfer"] * math.cos(math.radians(45))
+    c45 = w.get("tip_chamfer", 0.0) * math.cos(math.radians(45))
     tanle = (w["tip_le_x"] - w["root_le_x"]) / span
     kx = w["root_le_x"] + (span - c45) * tanle
 
@@ -148,7 +152,8 @@ def build(spec, n=1024):
 
     w_te = lambda y: w["root_le_x"] + w["root_chord"] + (y - w["root_y"]) / span * (
         w["tip_le_x"] + w["tip_chord"] - w["root_le_x"] - w["root_chord"])
-    wuv = lambda x, y, top: ((0.0 if top else 0.5) + 0.5 * (x - 7.9) / 6.7, wv0 + wvh * (y - 1.9) / 4.75)
+    wx0, wdx, wy0, wdy = UVF["wing"]
+    wuv = lambda x, y, top: ((0.0 if top else 0.5) + 0.5 * (x - wx0) / wdx, wv0 + wvh * (y - wy0) / wdy)
 
     # ---------------- radome + anti-glare
     m_c, fc = band_mask("core")
@@ -167,7 +172,7 @@ def build(spec, n=1024):
     joints = spec["fuselage"]["major_joints"]
     frames = list(joints)
     x = 1.0
-    while x < 18.6:
+    while x < L - 0.8:
         x += rng.uniform(0.9, 1.3)
         if all(abs(x - j) > 0.35 for j in joints):
             frames.append(x)
@@ -183,11 +188,11 @@ def build(spec, n=1024):
                 cv.seg(u, a, u, b - 0.001, 1.6 if major else 1.1, 1.0 if major else 0.6, 0.35)
     for f in (0.222, 0.5, 0.806):
         v = fold_v("core", f)
-        cv.seg(3.4 / L, v, 18.0 / L, v, 1.1, 0.6, 0.3)
+        cv.seg(3.4 / L, v, 0.93, v, 1.1, 0.6, 0.3)
     for key in ("trunk", "boom"):
         for f in (0.3, 0.7):
             v = fold_v(key, f)
-            cv.seg(7.0 / L, v, 18.8 / L, v, 1.0, 0.5, 0.25)
+            cv.seg(7.0 / L, v, 0.97, v, 1.0, 0.5, 0.25)
 
     # ---------------- access panels with perimeter fasteners and per-panel variation
     placed = 0
@@ -196,7 +201,7 @@ def build(spec, n=1024):
         tries += 1
         key = rng.choice(["core", "core", "core", "trunk", "boom"])
         w_m, h_m = rng.uniform(0.3, 1.2), rng.uniform(0.3, 0.9)
-        x0 = rng.uniform(1.2, 17.6 - w_m)
+        x0 = rng.uniform(1.2, 0.91 * L - w_m)
         f0 = rng.uniform(0.08, 0.92)
         if key == "core":
             if 4.2 < x0 + w_m and x0 < 8.1 and f0 > 0.7:
@@ -251,7 +256,8 @@ def build(spec, n=1024):
             yy = np.linspace(y0, y1, 12)
             cv.poly([wuv(w_le(y) + s["xi"] * (w_te(y) - w_le(y)), y, top) for y in yy], 2.2, 1.0, 0.6)
             for ye in (y0, y1):
-                cv.seg(*wuv(w_le(ye) + s["xi"] * (w_te(ye) - w_le(ye)), ye, top), *wuv(w_te(ye) + 0.02, ye, top), 2.2, 1.0, 0.6)
+                xe = w_le(ye) - 0.02 if s.get("side") == "le" else w_te(ye) + 0.02
+                cv.seg(*wuv(w_le(ye) + s["xi"] * (w_te(ye) - w_le(ye)), ye, top), *wuv(xe, ye, top), 2.2, 1.0, 0.6)
         # leading-edge erosion: lighter band along the LE
         le_pts = [wuv(w_le(y) + 0.03, y, top) for y in ys]
         er = np.zeros((n, n), np.float32)
@@ -266,7 +272,8 @@ def build(spec, n=1024):
     tl = math.tan(math.radians(st["le_sweep_deg"]))
     s_le = lambda y: st["root_le_x"] + (y - st["root_y"]) * tl
     s_te = lambda y: st["root_le_x"] + st["root_chord"] + (y - st["root_y"]) / ss * (ss * tl + st["tip_chord"] - st["root_chord"])
-    suv = lambda x, y, top: ((0.0 if top else 0.25) + 0.25 * (x - 15.4) / 4.3, tv0 + tvh * (y - 1.8) / 2.6)
+    sx0, sdx, sy0, sdy = UVF["stab"]
+    suv = lambda x, y, top: ((0.0 if top else 0.25) + 0.25 * (x - sx0) / sdx, tv0 + tvh * (y - sy0) / sdy)
     yy = np.linspace(st["root_y"], st["tip_y"], 16)
     for top in (True, False):
         for frac in (0.2, 0.65):
@@ -275,7 +282,8 @@ def build(spec, n=1024):
     ftl = math.tan(math.radians(fn["le_sweep_deg"]))
     f_le = lambda d: fn["root_le_x"] + d * ftl
     f_te = lambda d: fn["root_le_x"] + fn["root_chord"] + d / fn["height"] * (fn["height"] * ftl + fn["tip_chord"] - fn["root_chord"])
-    fuv = lambda x, d, outer: ((0.5 if outer else 0.75) + 0.25 * (x - 14.2) / 4.0, tv0 + tvh * (fn["root_z"] + d - 0.45) / 3.4)
+    fx0, fdx, fz0, fdz = UVF["fin"]
+    fuv = lambda x, d, outer: ((0.5 if outer else 0.75) + 0.25 * (x - fx0) / fdx, tv0 + tvh * (fn["root_z"] + d - fz0) / fdz)
     dd = np.linspace(0, fn["height"], 16)
     rd = fn["rudder"]
     for outer in (True, False):

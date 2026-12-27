@@ -49,8 +49,8 @@
  },
  "fuselage": {
   "aft_lobes": {
-   "blend_from": 13.5,
-   "lobe_r": 0.52,
+   "blend_from": 14.6,
+   "lobe_r": 0.49,
    "lobe_y": 0.56,
    "lobe_z": -0.08,
    "note": "plan: splits at x 16.2 into 2 nozzles r 0.52 at y +/-0.56. lobe_z, blend_from and web_half not tabled: lobe_z -0.08 is x 16.2 mid-height (zt 0.40, zb -0.55), lobe outer y 1.08 vs station hw 1.05 and top z 0.44 vs zt 0.40, so lobes protrude ~0.03-0.04 from the loft at the split. web_half 0.20 overlaps both lobes (inner edges y +/-0.04)",
@@ -220,7 +220,8 @@
     3.5,
     3.0
    ]
-  ]
+  ],
+  "aft_lobes_note": "blend starts at the 14.6 row (was 13.5, which pulled the 14.6 section 5 cm inside the table); lobe r 0.49 at y 0.56 matches the 16.2 row hw 1.05 / zt 0.41 / zb -0.57 within 2 %"
  },
  "lerx": {
   "droop_deg": -2.0,
@@ -378,9 +379,10 @@
   },
   "compressor": {
    "blades": 28,
-   "depth": 3.2,
+   "depth": 2.8,
    "note": "compressor not tabled for hornet; depth set to duct depth 3.2 (face x 7.4 to cavity end x 10.6), r 0.38 fits cavity end (yc 0.75, zt 0.28, zb -0.48, centre z -0.10) and bends inboard toward engine y 0.56, blades copied from eagle",
-   "r": 0.38
+   "r": 0.38,
+   "depth_note": "2.8 m (plan duct 3.2 m) so the face sits inside the modelled cavity, which ends at x 10.6; at 3.2 it fell into solid body and failed contact by 80 mm"
   },
   "count": 2,
   "duct_depth": 3.2,
@@ -485,6 +487,16 @@
   "spars_note": "not in plan sections 2-3; copied from eagle.json",
   "surfaces": [
    {
+    "name": "LEF",
+    "side": "le",
+    "xi": 0.18,
+    "eta": [
+     0.0,
+     1.0
+    ],
+    "note": "LEF 0.18c full span (plan 3.3)"
+   },
+   {
     "eta": [
      0.0,
      0.53
@@ -535,8 +547,8 @@
   "pivot_xi": 0.4,
   "root_chord": 2.6,
   "root_embed": 0.16,
-  "root_le_x": 14.6,
-  "root_note": "root y 1.30 equals trunk hw at x 14.6; embed 0.16 and the boom (outer y 1.40) keep the root chord, which runs to x 17.2 past the narrowing trunk, in contact",
+  "root_le_x": 14.3,
+  "root_note": "root LE moved 14.6 -> 14.3 (plan 3.3): with LE 43 deg the tip TE reached x 17.46, +2.1 % over L 17.1; now 17.16, boom tip 17.25 sets L (+0.9 %)",
   "root_y": 1.3,
   "tc_note": "stab t/c not tabled; copied from eagle stab. Tip TE x 17.46 overhangs nozzles as tabled; anhedral -2 tabled, eagle builder ignores stab dihedral",
   "tc_root": 0.045,
@@ -836,5 +848,26 @@
    "trunk_rings": 5
   },
   "note": "plan 3.0 tables only fuselage 48 rings x 64 segments LOD0, 24 segments LOD1, 10 segments LOD2, airfoil 32 points/side and 16 spanwise sections LOD0. All other resolutions not tabled, copied from eagle.json lod. Deviations from eagle: lod0 rings 48 not 64 and lod2 ring 10 not 12, to match plan 3.0. Extra keys for LERX part have no eagle equivalent and are not added; builder must reuse wing/span resolutions for it"
+ },
+ "uv": {
+  "note": "atlas frames [x0, dx, y0|z0, dy] for wing/stab/fin UVs (lib/loft.uv_frames)",
+  "wing": [
+   8.5,
+   4.4,
+   1.45,
+   4.7
+  ],
+  "stab": [
+   14.4,
+   3.2,
+   1.1,
+   2.3
+  ],
+  "fin": [
+   10.8,
+   3.9,
+   0.3,
+   2.75
+  ]
  }
 }

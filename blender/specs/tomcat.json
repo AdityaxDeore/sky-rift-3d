@@ -524,14 +524,82 @@
    "length": 1.6,
    "note": "gap plan (large splitter plate); thickness/length/x derived, aft end embedded into trunk side so plate touches body+trunk",
    "thickness": 0.03,
-   "x0": 6.5
+   "x0": 6.5,
+   "y_in": 1.295,
+   "y_in_note": "plate stands 0.10 off the intake inner wall (y 1.425); the core is 0.7 wide here so the default body_hw+gap would float beside the nose"
   },
   "trunk": {
-   "note": "same loft as nacelles.stations (face ring raked rake_top_x..rake_bottom_x); kept as reference, do not build twice",
-   "ref": "nacelles.stations"
+   "note": "= nacelles.stations (plan 3.4: nacelle centres y +-1.90, max r 0.72); face ring raked 7.0 -> 7.9",
+   "columns": [
+    "x",
+    "yc",
+    "hw",
+    "zt",
+    "zb",
+    "n"
+   ],
+   "stations": [
+    [
+     7.0,
+     1.95,
+     0.525,
+     0.65,
+     -0.75,
+     6.0
+    ],
+    [
+     7.9,
+     1.93,
+     0.62,
+     0.68,
+     -0.75,
+     5.0
+    ],
+    [
+     9.5,
+     1.9,
+     0.72,
+     0.7,
+     -0.75,
+     3.5
+    ],
+    [
+     12.0,
+     1.9,
+     0.72,
+     0.72,
+     -0.75,
+     3.5
+    ],
+    [
+     13.8,
+     1.9,
+     0.7,
+     0.7,
+     -0.72,
+     3.0
+    ],
+    [
+     16.0,
+     1.9,
+     0.65,
+     0.65,
+     -0.7,
+     2.5
+    ],
+    [
+     17.6,
+     1.9,
+     0.62,
+     0.62,
+     -0.62,
+     2.0
+    ]
+   ]
   },
   "white_depth": 0.4,
-  "white_depth_note": "S3.0/S5.5 shared intake interior, not restated for tomcat"
+  "white_depth_note": "S3.0/S5.5 shared intake interior, not restated for tomcat",
+  "count": 2
  },
  "lod": {
   "lod0": {
@@ -580,7 +648,7 @@
    "petal_ang": 0,
    "petal_len": 0,
    "ring": 10,
-   "rings": 14,
+   "rings": 12,
    "span": 2,
    "trunk_ring": 8,
    "trunk_rings": 5
@@ -721,7 +789,7 @@
   "root_chord": 3.2,
   "root_embed": 0.2,
   "root_embed_note": "root_y 2.55 is exactly nacelle outer hw at x16.0, so root section is extended 0.20 inboard into the nacelle for contact",
-  "root_le_x": 16.0,
+  "root_le_x": 15.2,
   "root_y": 2.55,
   "tc_note": "derived, plan gives no stab tc (eagle pattern)",
   "tc_root": 0.05,
@@ -730,7 +798,8 @@
   "tip_chord": 1.2,
   "tip_te_x": 20.1,
   "tip_y": 4.99,
-  "z": -0.05
+  "z": -0.05,
+  "root_le_x_note": "15.2 (plan 16.0): at 16.0 the 50 deg LE put the tip TE at x 20.1, +5 % over L 19.1; at 15.2 the tip TE is 19.31 (+1.1 %)"
  },
  "stores": {
   "FuelTank2300L": {
@@ -795,29 +864,33 @@
   ],
   "surfaces": [
    {
+    "name": "LEF",
+    "side": "le",
+    "xi": 0.15,
     "eta": [
-     0.02,
-     0.98
+     0.0,
+     1.0
     ],
-    "name": "Slat",
-    "xi": 0.15
+    "note": "full-span slats (plan 3.4), node LEF_L/R per runtime contract"
    },
    {
-    "eta": [
-     0.02,
-     0.98
-    ],
     "name": "Flap",
-    "xi": 0.75
+    "side": "te",
+    "xi": 0.75,
+    "eta": [
+     0.02,
+     0.98
+    ]
    },
    {
+    "name": "Spoiler",
+    "side": "top",
+    "xi": 0.55,
     "eta": [
      0.15,
      0.85
     ],
-    "name": "Spoiler",
-    "side": "top",
-    "xi": 0.55
+    "note": "panel lines only"
    }
   ],
   "surfaces_note": "plan: spoilers on top, full-span slats/flaps (panel lines + separate nodes); xi/eta derived (slat/flap eta full-span per plan, spoiler eta guessed)",
@@ -853,6 +926,39 @@
   "tip_chord": 1.3,
   "tip_y_at_20deg": 9.75,
   "tip_y_at_68deg": 5.51,
-  "z": 0.35
+  "z": 0.32,
+  "z_note": "0.32 (plan +0.35) so the 9 % panel root stays inside the 7 % glove at the pivot instead of poking 1.5 cm through its upper skin",
+  "build_note": "panel built at the 20 deg pose: streamwise chords, axis x = pivot_x + y tan(20), chord 3.40 -> 1.30, tip y 9.75 (span 19.5). Runtime rotates WingPivot_L/R about the vertical to 68 deg."
+ },
+ "uv": {
+  "note": "atlas frames [x0, dx, y0|z0, dy] (lib/loft.uv_frames); wing frame covers glove + panel at 20 deg",
+  "wing": [
+   5.0,
+   10.2,
+   0.5,
+   9.3
+  ],
+  "stab": [
+   15.0,
+   4.4,
+   2.35,
+   2.7
+  ],
+  "fin": [
+   13.6,
+   3.7,
+   0.6,
+   2.75
+  ]
+ },
+ "tex_wing": {
+  "note": "planform the texture generator draws spars/ribs on: outer panel at 20 deg",
+  "root_y": 2.7,
+  "root_le_x": 9.67,
+  "root_chord": 3.4,
+  "tip_y": 9.75,
+  "tip_le_x": 13.18,
+  "tip_chord": 1.3,
+  "tip_chamfer": 0.0
  }
 }

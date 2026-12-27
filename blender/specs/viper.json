@@ -454,13 +454,24 @@
   "spars_note": "not in plan sections 2-3; copied from eagle.json",
   "surfaces": [
    {
+    "name": "LEF",
+    "side": "le",
+    "xi": 0.15,
+    "eta": [
+     0.0,
+     1.0
+    ],
+    "note": "LE flap 0.15c full span (plan 3.2)"
+   },
+   {
+    "name": "Aileron",
+    "side": "te",
+    "xi": 0.75,
     "eta": [
      0.0,
      0.6
     ],
-    "name": "Flap",
-    "side": "te",
-    "xi": 0.75
+    "note": "flaperon 0.25c inboard 60% (plan 3.2); named Aileron so the runtime roll channel drives it"
    }
   ],
   "surfaces_note": "plan: LE flap 0.15c full span, flaperon 0.25c inboard 60%. xi is hinge chord fraction (eagle convention: TE surface xi 0.75); side le is new, eagle builder only cuts TE surfaces (xi to 1.0)",
@@ -719,12 +730,13 @@
    "door_len": 1.6,
    "rake": 0.0,
    "strut_r": 0.09,
-   "strut_top_z": -0.85,
+   "strut_top_z": -0.75,
    "tyre_r": 0.4,
    "tyre_w": 0.22,
    "wheel_dy": 0.17,
    "x": 8.8,
-   "y": 0.95
+   "y": 0.7,
+   "note": "y 0.70 (wheel at 0.87 via wheel_dy) so the strut top sits inside the belly; at y 0.95 it hung 26 mm outside the blended body"
   }
  },
  "cockpit_well": {
@@ -818,5 +830,26 @@
    "trunk_rings": 5
   },
   "note": "plan 3.0 tables only fuselage 48 rings x 64 segments LOD0, 24 segments LOD1, 10 segments LOD2, airfoil 32 points/side and 16 spanwise sections LOD0. All other resolutions not tabled, copied from eagle.json lod. Deviations from eagle: lod0 rings 48 not 64 and lod2 ring 10 not 12, to match plan 3.0. Extra keys for strake/ventral/single-fin parts have no eagle equivalent and are not added; builder must reuse fin/span resolutions for them"
+ },
+ "uv": {
+  "note": "atlas frames [x0, dx, y0|z0, dy] for wing/stab/fin UVs (lib/loft.uv_frames)",
+  "wing": [
+   6.3,
+   4.45,
+   0.75,
+   4.0
+  ],
+  "stab": [
+   12.2,
+   3.0,
+   0.5,
+   2.4
+  ],
+  "fin": [
+   10.0,
+   4.3,
+   0.4,
+   3.0
+  ]
  }
 }

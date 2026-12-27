@@ -9,9 +9,13 @@ from .nozzle import revolve
 STRIP_V = 0.5 * (ATLAS["strip"][0] + ATLAS["strip"][1])
 
 
-def x_face(it, z):
+def x_face(it, z, y=None):
+    """Face plane: raked in z (top lip forward) and optionally in y (caret: outer edge aft)."""
     zt, zb = it["face_zt"], it["face_zb"]
-    return it["rake_top_x"] + (zt - z) * (it["rake_bottom_x"] - it["rake_top_x"]) / (zt - zb)
+    x = it["rake_top_x"] + (zt - z) * (it["rake_bottom_x"] - it["rake_top_x"]) / (zt - zb)
+    if y is not None and "rake_dxdy" in it:
+        x += it["rake_dxdy"] * (abs(y) - it["rake_y0"])
+    return x
 
 
 def trunk(spec, N, n_rings, L):
@@ -20,10 +24,11 @@ def trunk(spec, N, n_rings, L):
     xs = tl.xs_for(n_rings)
     a, b = xs[0], xs[-1]
     rings = []
+    fade = it.get("rake_fade")
     for x in xs:
-        s = (x - a) / (b - a)
+        s = min(1.0, (x - a) / fade) if fade else (x - a) / (b - a)
         ring = tl.ring(x, N)
-        rings.append([(x + (x_face(it, p[2]) - a) * (1 - s), p[1], p[2]) for p in ring])
+        rings.append([(x + (x_face(it, p[2], p[1]) - a) * (1 - s), p[1], p[2]) for p in ring])
     v0, vh = ATLAS["trunk"]
 
     def uv(i, j):
@@ -48,7 +53,7 @@ def cavity(spec, N, n_rings):
 def splitter(spec, body_hw):
     it = spec["intake"]
     sp = it["splitter"]
-    y_in = body_hw + sp["gap"]
+    y_in = sp.get("y_in", body_hw + sp["gap"])
     y_out = y_in + sp["thickness"]
     zt, zb = it["face_zt"] + 0.04, it["face_zb"] - 0.02
     lead = 0.25
@@ -72,6 +77,9 @@ def compressor(spec, lod):
     p = tl.params(min(x, rows[-1][0]))
     yc, zc = p["yc"], 0.5 * (p["zt"] + p["zb"])
     seg = 24 if lod == 0 else 10
+    # disc reaches the duct wall (+1 cm into it) so it never floats inside the cavity
+    r = max(cp["r"], min(p["hw"], 0.5 * (p["zt"] - p["zb"])) + 0.01)
+    cp = dict(cp, r=r)
     parts = [revolve([(x, 0.0), (x, cp["r"])], yc, zc, seg)]
     parts.append(revolve([(x - 0.25, 0.0), (x - 0.12, 0.10), (x, 0.16)], yc, zc, 12))
     if lod == 0:

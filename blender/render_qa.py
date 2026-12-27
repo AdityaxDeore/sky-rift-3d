@@ -65,10 +65,10 @@ def polyline(name, pts_spec, mat, coll, r=0.014):
 # ------------------------------------------------------------------ spec overlays
 def overlays(spec, mat):
     fus = loft.Fuselage(spec)
-    trunk = loft.TubeLoft(spec["intake"]["trunk"]["stations"])
-    boom = loft.TubeLoft(spec["booms"]["stations"])
-    tx = spec["intake"]["trunk"]["stations"]
-    bx = spec["booms"]["stations"]
+    tx = spec.get("intake", {}).get("trunk", {}).get("stations")
+    bx = spec.get("booms", {}).get("stations")
+    trunk = loft.TubeLoft(tx) if tx else None
+    boom = loft.TubeLoft(bx) if bx else None
     L = spec["dims"]["L"]
     groups = {}
     for v in ("top", "side", "front"):
@@ -79,10 +79,10 @@ def overlays(spec, mat):
     def env(x):
         p = fus.params(x)
         hw, zt, zb = p["hw"], p["zt"], p["zb"]
-        if tx[0][0] + 0.4 <= x <= tx[-1][0]:
+        if tx and tx[0][0] + 0.4 <= x <= tx[-1][0]:
             q = trunk.params(x)
             hw, zb = max(hw, q["yc"] + q["hw"]), min(zb, q["zb"])
-        if bx[0][0] <= x <= bx[-1][0]:
+        if bx and bx[0][0] <= x <= bx[-1][0]:
             q = boom.params(x)
             hw = max(hw, q["yc"] + q["hw"])
         return hw, zt, zb
@@ -92,8 +92,11 @@ def overlays(spec, mat):
     ZT = 6.0
     for s in (1, -1):
         polyline("ov_t_body", [(x, s * env(x)[0], ZT) for x in xs], mat, groups["top"])
-        w = spec["wing"]
-        c45 = w["tip_chamfer"] * math.cos(math.radians(45))
+        w = dict(spec["wing"])
+        w.update(spec.get("tex_wing", {}))
+        if "tip_le_x" not in w:
+            w["tip_le_x"] = w["root_le_x"]
+        c45 = w.get("tip_chamfer", 0.0) * math.cos(math.radians(45))
         span = w["tip_y"] - w["root_y"]
         tanle = (w["tip_le_x"] - w["root_le_x"]) / span
         kx = w["root_le_x"] + (span - c45) * tanle
@@ -104,7 +107,7 @@ def overlays(spec, mat):
         st = spec["stab"]
         ss = st["tip_y"] - st["root_y"]
         tl = math.tan(math.radians(st["le_sweep_deg"]))
-        dt = st["dogtooth"]
+        dt = st.get("dogtooth", {"eta": 0.0, "le_step": 0.0})
         yd = dt["eta"] * ss
         polyline("ov_t_stab", [(st["root_le_x"] + dt["le_step"], s * st["root_y"], ZT),
                                (st["root_le_x"] + yd * tl + dt["le_step"], s * (st["root_y"] + yd), ZT),
@@ -133,23 +136,26 @@ def overlays(spec, mat):
                           (fn["root_le_x"] + fn["height"] * tl + fn["tip_chord"], YS, ftip),
                           (fn["root_le_x"] + fn["root_chord"], YS, fn["root_z"])], mat, groups["side"])
     it = spec["intake"]
-    polyline("ov_s_intake", [(it["rake_top_x"], YS, it["face_zt"]), (it["rake_bottom_x"], YS, it["face_zb"])],
-             mat, groups["side"])
+    if "face_zt" in it:
+        polyline("ov_s_intake", [(it["rake_top_x"], YS, it["face_zt"]), (it["rake_bottom_x"], YS, it["face_zb"])],
+                 mat, groups["side"])
     zg = spec["dims"]["z_ground"]
     polyline("ov_s_ground", [(1.0, YS, zg), (L - 2.0, YS, zg)], mat, groups["side"])
     # FRONT (lines placed ahead of the nose)
     XF = -3.0
-    p = fus.params(10.5)
-    half = loft.superellipse_half(p["hw"], p["zt"], p["zb"], p["zw"], p["nt"], p["nb"], 80)
-    ring = [(XF, y, z) for y, z in half] + [(XF, -y, z) for y, z in reversed(half)]
-    polyline("ov_f_body", ring, mat, groups["front"])
-    w = spec["wing"]
-    dz = -math.tan(math.radians(-w["dihedral_deg"])) * (w["tip_y"] - w["root_y"])
+    xm = 0.55 * fus.x_end
+    ring = [(XF, y, z) for (_, y, z) in fus.ring(xm, 80)]
+    polyline("ov_f_body", ring + ring[:1], mat, groups["front"])
+    w = dict(spec["wing"])
+    w.update(spec.get("tex_wing", {}))
+    dz = -math.tan(math.radians(-w.get("dihedral_deg", 0.0))) * (w["tip_y"] - w["root_y"])
     for s in (1, -1):
         polyline("ov_f_wing", [(XF, s * w["root_y"], w["z"]), (XF, s * w["tip_y"], w["z"] + dz)], mat, groups["front"])
         polyline("ov_f_fin", [(XF, s * fn["y"], fn["root_z"]), (XF, s * fn["y"], ftip)], mat, groups["front"])
         st = spec["stab"]
         polyline("ov_f_stab", [(XF, s * st["root_y"], st["z"]), (XF, s * st["tip_y"], st["z"])], mat, groups["front"])
+        if "face_width" not in it:
+            continue
         y0 = it["face_yc"] - it["face_width"] / 2
         y1 = it["face_yc"] + it["face_width"] / 2
         polyline("ov_f_intake", [(XF, s * y0, it["face_zt"]), (XF, s * y1, it["face_zt"]), (XF, s * y1, it["face_zb"]),

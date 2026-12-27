@@ -91,8 +91,17 @@
   "reflect_note": "gold 35% plan S3.6; reflect colour S5.5 gold F0",
   "tint": "gold",
   "tint_strength": 0.35,
-  "windscreen": null,
-  "windscreen_note": "frameless one-piece, no separate windscreen (plan)"
+  "windscreen": {
+   "x0": 3.3,
+   "x1": 3.6,
+   "base_half_width": 0.3,
+   "corner_t": 0.6,
+   "frame": 0.0,
+   "pieces": 1,
+   "note": "frameless: short glass blend from the skin to the bubble (no frames)"
+  },
+  "windscreen_note": "frameless one-piece, no separate windscreen (plan)",
+  "frameless": true
  },
  "cockpit": {
   "dep": [
@@ -171,16 +180,6 @@
    "zb",
    "zc"
   ],
-  "derived_stations": [
-   [
-    7.2,
-    1.7,
-    0.71,
-    -0.8,
-    -0.06
-   ]
-  ],
-  "derived_stations_note": "blend core->chine/wing body between x6.4 and 8.0 so facets do not jump hw 0.95->2.10 (caret trunk covers sides)",
   "kind": "faceted_8pt_polygon",
   "major_joints": [
    3.6,
@@ -298,13 +297,6 @@
     0.45,
     -0.5,
     -0.05
-   ],
-   [
-    18.9,
-    1.4,
-    0.4,
-    -0.45,
-    -0.05
    ]
   ],
   "stations_note": "x6.4 row is CORE (hw 0.95, zb -0.55); caret intake to hw 1.70 / zb -0.95 is intake block. x18.9 zt/zb/zc derived - plan row gives hw 1.40 only ('nozzle exits'); sized to close body around 2D nozzle boxes (outer y 1.175, exit height 0.48/0.62)",
@@ -332,7 +324,17 @@
    "x0": 10.5,
    "x1": 12.5,
    "half_width": 0.5
-  }
+  },
+  "nozzle_exit_row": [
+   18.9,
+   1.4,
+   0.4,
+   -0.45,
+   -0.05
+  ],
+  "nozzle_exit_row_note": "plan row x 18.9 (hw 1.40) is the 2D nozzle exit plane, not body skin: the core ends at the 17.2 row and the nozzle boxes + booms carry the shape to 18.9",
+  "smooth_deg": 30,
+  "speed_brake_note": "dorsal panel kept as the runtime SpeedBrake node (the real type uses split control surfaces)"
  },
  "gear": {
   "Gear_Nose": {
@@ -430,7 +432,6 @@
     ]
    ]
   },
-  "compressor": null,
   "compressor_note": "no line of sight to compressor, rendered black beyond 1.2m (plan) - do not build fan face",
   "duct": "serpentine",
   "duct_depth": 3.5,
@@ -472,7 +473,6 @@
   },
   "kind": "caret",
   "note": "extra fields vs eagle: parallelogram face, no splitter plate. Face y/z derived sized for contact: inner y 0.95 = core hw at x6.4, top width 0.75 reaches caret hw 1.70, height 1.10 from intake zb -0.95 to z 0.15",
-  "splitter": null,
   "trunk": {
    "columns": [
     "x",
@@ -526,11 +526,16 @@
     ]
    ]
   },
-  "face_yc": 1.55,
-  "face_zt": 0.25,
-  "face_zb": -0.75,
-  "rake_top_x": 8.2,
-  "rake_bottom_x": 8.6
+  "face_yc": 1.32,
+  "face_zt": 0.15,
+  "face_zb": -0.95,
+  "rake_top_x": 6.4,
+  "rake_bottom_x": 6.52,
+  "rake_dxdy": 0.907,
+  "rake_y0": 0.95,
+  "rake_note": "caret face plane from plan corners: x = 6.4 + 0.109 (0.15 - z) + 0.907 (|y| - 0.95) -> top-outer 7.08, bottom-outer 7.20",
+  "rake_fade": 1.0,
+  "rake_fade_note": "face-plane offset fades out over 1.0 m behind the lip (default: whole trunk) so the 0.8 m caret rake does not drag the deep lip section aft past the x 8.0 row"
  },
  "lod": {
   "lod0": {
@@ -644,7 +649,7 @@
   "flameholder_depth": 1.2
  },
  "paint": {
-  "antiglare": null,
+  "antiglare": "#3a3f45",
   "band": "#6e737a",
   "fin_band": "#5a6a7a",
   "lower": "#6e737a",
@@ -686,11 +691,13 @@
   "tip_le_x": 17.57,
   "tip_te_x": 18.52,
   "tip_y": 4.4,
-  "z": -0.05,
+  "z": -0.2,
   "dogtooth": {
    "eta": 0.5,
    "le_step": 0.0
-  }
+  },
+  "z_note": "z -0.20 (plan -0.05): at -0.05 the stab LE root ran into the wing TE above it (wing root TE x 16.0 overlaps stab LE 15.0-15.5)",
+  "te_root_notch_note": "sawtooth TE notch drawn as panel line only"
  },
  "stores": {
   "FuelTank2300L": {
@@ -727,8 +734,8 @@
   "note": "forward-swept TE -17deg is the diamond signature; chine line becomes wing LE line at root",
   "rib_pitch": 0.55,
   "root_chord": 8.0,
-  "root_embed": 0.12,
-  "root_embed_note": "root_y 2.10 = body hw at x8.0 (chine), root section extended 0.12 into body; root chord 8.0 runs x8.0-16.0 along body side",
+  "root_embed": 0.5,
+  "root_embed_note": "0.50 so the 8 m root chord reaches into the tail booms aft of x 14 where the body narrows below y 2.1",
   "root_le_x": 8.0,
   "root_y": 2.1,
   "spars": [
@@ -737,12 +744,14 @@
   ],
   "surfaces": [
    {
+    "name": "LEF",
+    "side": "le",
+    "xi": 0.15,
     "eta": [
-     0.02,
-     0.98
+     0.0,
+     1.0
     ],
-    "name": "LEFlap",
-    "xi": 0.15
+    "note": "LEF 0.15c full span (plan 3.6)"
    },
    {
     "eta": [
@@ -820,5 +829,26 @@
    ]
   ],
   "note": "derived boom for builder"
+ },
+ "uv": {
+  "note": "atlas frames [x0, dx, y0|z0, dy] (lib/loft.uv_frames)",
+  "wing": [
+   7.8,
+   8.4,
+   1.9,
+   4.9
+  ],
+  "stab": [
+   14.8,
+   3.9,
+   1.35,
+   3.1
+  ],
+  "fin": [
+   12.6,
+   4.0,
+   0.5,
+   2.8
+  ]
  }
 }

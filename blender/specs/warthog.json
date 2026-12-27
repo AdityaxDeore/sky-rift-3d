@@ -105,20 +105,20 @@
  "fins": {
   "cant_deg": 0.0,
   "contact_note": "fin centreline y2.87 = stab tip_y; stab chord x14.2-16.0 overlaps fin chord x13.9-15.9 at stab z0.30, so fin slab intersects stab tip - no embed needed, do not shorten stab",
-  "height": 2.42,
+  "height": 3.42,
   "height_above_stab": 2.42,
   "height_below_stab": 1.0,
   "kind": "h_tail_on_stab_tips",
-  "le_sweep_deg": 7.1,
+  "le_sweep_deg": 5.0,
   "note": "extra fields vs eagle: fin extends BELOW stab as well as above; root_z is stab z, height split above/below",
   "root_chord": 2.0,
   "root_embed": 0.0,
   "root_le_x": 13.9,
-  "root_z": 0.3,
+  "root_z": -0.7,
   "rudder": {
    "eta": [
-    0.05,
-    0.9
+    0.08,
+    0.78
    ],
    "xi": 0.65
   },
@@ -126,7 +126,7 @@
   "tc": 0.08,
   "te_thickness": 0.006,
   "tip_band": 0.25,
-  "tip_chord": 1.4,
+  "tip_chord": 1.45,
   "tip_le_x": 14.2,
   "tip_tc_note": "tip_chord/tip_le_x/le_sweep/tc derived (plan: chord 2.0, x13.9-15.9, rounded top r0.6, z range only); tc 8% of 2.0 chord = 0.16 thick, inner face y2.79 overlaps stab tip y2.87",
   "top_radius": 0.6,
@@ -136,7 +136,11 @@
   ],
   "y": 2.87,
   "z_bottom": -0.7,
-  "z_top": 2.72
+  "z_top": 2.72,
+  "round_top": 0.6,
+  "round_bottom": 0.3,
+  "count": 2,
+  "build_note": "one surface from z_bottom -0.70 to z_top 2.72 through the stab tip (H-tail), parented to Stab_L/R; rounded top r 0.6 and bottom r 0.3 (chord factor), LE 5 deg so the tip LE lands at x 14.2"
  },
  "fuselage": {
   "columns": [
@@ -156,7 +160,7 @@
   ],
   "major_joints_note": "derived from S3.5 station notes (windscreen/wing LE/pylon LE/stab LE)",
   "nose_note": "derived (eagle value); blunt nose so ogive barely applies",
-  "nose_ogive_power": 0.55,
+  "nose_ogive_power": 0.3,
   "note": "blunt nose (x0.0 is a real section, not a point) to tail cone tip; gun cluster ahead of x0 is the gun block below",
   "stations": [
    [
@@ -259,7 +263,7 @@
     2.0
    ],
    [
-    16.3,
+    15.85,
     0.1,
     0.2,
     -0.05,
@@ -267,7 +271,20 @@
     2.0,
     2.0
    ]
-  ]
+  ],
+  "derived_stations": [
+   [
+    -0.12,
+    0.0,
+    -0.17,
+    -0.17,
+    -0.17,
+    2.6,
+    2.6
+   ]
+  ],
+  "derived_stations_note": "blunt nose cap ahead of the x 0 row (the 7-barrel gun protrudes to -0.45 through it)",
+  "tail_note": "tail-cone tip moved 16.3 -> 15.85 (plan 3.5): the gun muzzle at x -0.45 counts toward L, so with the cone at 16.3 the bbox was 16.75 (+2.8 %). Now the elevator TE (16.0) sets L = 16.45 (+0.9 %)."
  },
  "gear": {
   "Gear_Nose": {
@@ -294,7 +311,8 @@
    "tyre_w": 0.24,
    "wheel_dy": 0.17,
    "x": 7.8,
-   "y": 2.9
+   "y": 2.9,
+   "parent": "GearPod_R"
   }
  },
  "gun": {
@@ -641,8 +659,8 @@
   },
   "rib_pitch": 0.55,
   "root_chord": 3.04,
-  "root_embed": 0.12,
-  "root_embed_note": "root_y 0.78 = fuselage hw at x6.0, root section extended 0.12 into body for contact",
+  "root_embed": 0.3,
+  "root_embed_note": "0.30: low wing runs into the lower fuselage",
   "root_le_x": 6.0,
   "root_y": 0.78,
   "segments": [
@@ -697,5 +715,35 @@
    "length": 0.35
   },
   "z": -0.55
+ },
+ "tex_wing": {
+  "root_y": 0.78,
+  "root_le_x": 6.0,
+  "root_chord": 3.04,
+  "tip_y": 8.76,
+  "tip_le_x": 6.0,
+  "tip_chord": 1.99,
+  "tip_chamfer": 0.0
+ },
+ "uv": {
+  "note": "atlas frames [x0, dx, y0|z0, dy] (lib/loft.uv_frames)",
+  "wing": [
+   5.8,
+   3.5,
+   0.6,
+   8.3
+  ],
+  "stab": [
+   14.0,
+   2.2,
+   0.1,
+   2.9
+  ],
+  "fin": [
+   13.7,
+   2.4,
+   -0.8,
+   3.6
+  ]
  }
 }

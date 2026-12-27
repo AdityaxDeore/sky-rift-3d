@@ -70,6 +70,36 @@ def surface_z(hw, zt, zb, zw, nt, nb, y, top=True):
     return zw - (zw - zb) * (1 - u ** nb) ** (1.0 / nb)
 
 
+def faceted_half(hw, zt, zb, zc, N):
+    """Raptor 8-point section (plan 3.6), starboard half keel -> lower -> chine -> shoulder -> top,
+    resampled to N//2+1 points with every corner kept as an exact vertex."""
+    P = [(0.0, zb), (0.55 * hw, zb + 0.04), (hw, zc), (0.45 * hw, zt - 0.06), (0.0, zt)]
+    n = N // 2
+    L = [math.dist(P[i], P[i + 1]) for i in range(4)]
+    cnt = [max(1, round(n * l / sum(L))) for l in L]
+    while sum(cnt) > n:
+        cnt[cnt.index(max(cnt))] -= 1
+    while sum(cnt) < n:
+        cnt[L.index(max(L))] += 1
+    out = []
+    for i in range(4):
+        for k in range(cnt[i]):
+            t = k / cnt[i]
+            out.append((lerp(P[i][0], P[i + 1][0], t), lerp(P[i][1], P[i + 1][1], t)))
+    out.append(P[-1])
+    return out
+
+
+def faceted_top_z(hw, zt, zc, y):
+    y = abs(y)
+    if hw <= 1e-9:
+        return zt
+    ys = 0.45 * hw
+    if y <= ys:
+        return lerp(zt, zt - 0.06, y / ys)
+    return lerp(zt - 0.06, zc, min(1.0, (y - ys) / (hw - ys)))
+
+
 class Fuselage:
     def __init__(self, spec):
         f = spec["fuselage"]
@@ -78,18 +108,23 @@ class Fuselage:
         self.st = st
         self.xs = [s[0] for s in st]
         self.x_end = self.xs[-1]
+        self.faceted = f.get("kind", "").startswith("faceted")
+        names = ["x", "hw", "zt", "zb", "zc"] if self.faceted else ["x", "hw", "zt", "zb", "zw", "nt", "nb"]
         cols = list(zip(*st))
-        self.f = {k: Pchip(self.xs, cols[i]) for i, k in
-                  enumerate(["x", "hw", "zt", "zb", "zw", "nt", "nb"]) if k != "x"}
+        self.f = {k: Pchip(self.xs, cols[i]) for i, k in enumerate(names) if k != "x"}
         self.pow = f.get("nose_ogive_power", 0.5)
         self.lobes = f.get("aft_lobes")
+        self.x0 = st[0][0]
         self.x1 = st[1][0]
 
     def params(self, x):
         if x < self.x1:
             # power-law radome: blunt-rounded tip, matches the x1 station exactly
-            t = max(0.0, x / self.x1) ** self.pow
+            t = max(0.0, (x - self.x0) / (self.x1 - self.x0)) ** self.pow
             s0, s1 = self.st[0], self.st[1]
+            if self.faceted:
+                return dict(hw=s1[1] * t, zt=lerp(s0[2], s1[2], t), zb=lerp(s0[3], s1[3], t),
+                            zc=lerp(s0[4], s1[4], t))
             return dict(hw=s1[1] * t, zt=lerp(s0[2], s1[2], t), zb=lerp(s0[3], s1[3], t),
                         zw=lerp(s0[4], s1[4], t), nt=s1[5], nb=s1[6])
         return {k: fn(x) for k, fn in self.f.items()}
@@ -103,6 +138,8 @@ class Fuselage:
         p = self.params(x)
         if p["hw"] < 1e-6:
             return [(x, 0.0, p["zt"])] * N
+        if self.faceted:
+            return [(x, y, z) for (y, z) in full_ring_from_half(faceted_half(p["hw"], p["zt"], p["zb"], p["zc"], N))]
         se = superellipse_half(p["hw"], p["zt"], p["zb"], p["zw"], p["nt"], p["nb"])
         ring = ring_from_half(se, N, x)
         lb = self.lobes
@@ -115,6 +152,8 @@ class Fuselage:
 
     def top_z(self, x, y):
         p = self.params(x)
+        if self.faceted:
+            return faceted_top_z(p["hw"], p["zt"], p["zc"], y)
         return surface_z(p["hw"], p["zt"], p["zb"], p["zw"], p["nt"], p["nb"], y, True)
 
     def ring_xs(self, n_rings):
@@ -122,7 +161,7 @@ class Fuselage:
         xs = self.xs
         segs = []
         for a, b in zip(xs, xs[1:]):
-            w = 3.0 if b <= 2.0 else (1.6 if a >= 16.0 else 1.0)
+            w = 3.0 if b <= 2.0 + self.x0 else (1.6 if a >= self.x_end - 2.0 else 1.0)
             segs.append((a, b, (b - a) * w))
         tot = sum(s[2] for s in segs)
         extra = max(len(segs), n_rings - 1)
@@ -131,7 +170,7 @@ class Fuselage:
             m = max(1, round(extra * w / tot))
             for k in range(1, m + 1):
                 t = k / m
-                if a == 0.0:
+                if a == xs[0]:
                     t = t * t  # cluster towards the tip
                 out.append(a + (b - a) * t)
         return out
@@ -167,6 +206,16 @@ class TubeLoft:
         a = self.xs[0] if x0 is None else x0
         b = self.xs[-1] if x1 is None else x1
         return merge_xs([a, b] + [x for x in self.xs if a < x < b], a, b, n_rings)
+
+
+EAGLE_UV = {"wing": [7.9, 6.7, 1.9, 4.75], "stab": [15.4, 4.3, 1.8, 2.6], "fin": [14.2, 4.0, 0.45, 3.4]}
+
+
+def uv_frames(spec):
+    """Per-jet atlas frames [x0, dx, y0(or z0), dy] for wing / stab / fin (eagle defaults)."""
+    u = dict(EAGLE_UV)
+    u.update(spec.get("uv", {}))
+    return u
 
 
 def merge_xs(must, a, b, n):

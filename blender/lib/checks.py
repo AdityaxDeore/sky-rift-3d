@@ -14,6 +14,35 @@ REQUIRED = ["Body", "Canopy", "CanopyFrame", "Windscreen", "Wing_L", "Wing_R", "
             "Nozzle_L", "Nozzle_R", "SpeedBrake", "Cockpit", "Gear_Nose", "Gear_L", "Gear_R"]
 
 
+def required(spec):
+    """Runtime contract (plan 10.4) adapted to the jet's layout: control surfaces from the wing
+    spec, single fin -> Fin/Rudder, nozzle count, speed brake only where the jet has one."""
+    req = ["Body", "Canopy", "CanopyFrame", "Windscreen", "Wing_L", "Wing_R", "Stab_L", "Stab_R",
+           "Cockpit", "Gear_Nose", "Gear_L", "Gear_R"]
+    for s in spec["wing"].get("surfaces", []):
+        if s.get("side", "te") in ("te", "le"):
+            req += [s["name"] + "_L", s["name"] + "_R"]
+    fn = spec["fins"]
+    if fn.get("count", 2) == 1:
+        req += ["Fin", "Rudder"]
+    else:
+        req += ["Fin_L", "Fin_R", "Rudder_L", "Rudder_R"]
+    req += ["Nozzle_R"] + (["Nozzle_L"] if spec["nozzle"].get("count", 2) > 1 else [])
+    f = spec["fuselage"]
+    if f.get("speed_brake") or f.get("beaver_tail", {}).get("speed_brakes"):
+        req.append("SpeedBrake")
+    if spec["wing"].get("kind") == "swing_outer_panel":
+        req += ["WingPivot_L", "WingPivot_R", "Glove_L", "Glove_R"]
+    return req
+
+
+def mesh_parent(ob):
+    p = ob.parent
+    while p is not None and p.type != 'MESH':
+        p = p.parent
+    return p
+
+
 def wbm(ob):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
@@ -73,12 +102,13 @@ def run(spec, all_nodes, root):
 
     # --- contact: every mesh whose parent is a mesh
     for name, ob in lod0.items():
-        if ob.type != 'MESH' or ob.parent is None or ob.parent.type != 'MESH':
+        par = mesh_parent(ob) if ob.type == 'MESH' else None
+        if par is None:
             continue
-        d = contact(ob, ob.parent)
-        rep["contact"][name] = {"parent": ob.parent.name, "dist_mm": round(d * 1000, 3)}
+        d = contact(ob, par)
+        rep["contact"][name] = {"parent": par.name, "dist_mm": round(d * 1000, 3)}
         if d > CONTACT_MAX:
-            rep["fail"].append(f"contact {name}->{ob.parent.name} {d*1000:.1f} mm")
+            rep["fail"].append(f"contact {name}->{par.name} {d*1000:.1f} mm")
 
     # --- bbox (LOD0, gear excluded) in spec frame
     dims = spec["dims"]
@@ -94,6 +124,8 @@ def run(spec, all_nodes, root):
             if name.startswith("Gear_"):
                 gear_z.append(s[2])
                 continue
+            if name.startswith("Store_"):
+                continue   # stores ride outside the plan dims (span is to the rail outer face)
             xs.append(s[0])
             ys.append(s[1])
             zs.append(s[2])
@@ -142,7 +174,7 @@ def run(spec, all_nodes, root):
 
     # --- naming
     names = set(bpy.data.objects.keys())
-    missing = [n for n in REQUIRED if n not in names]
+    missing = [n for n in required(spec) if n not in names]
     for lod in all_nodes:
         if lod > 0 and f"LOD{lod}" not in names:
             missing.append(f"LOD{lod}")
@@ -156,26 +188,34 @@ def run(spec, all_nodes, root):
     body = lod0.get("Body")
     if body is not None:
         fus = loft.Fuselage(spec)
-        trunk = loft.TubeLoft(spec["intake"]["trunk"]["stations"])
-        boom = loft.TubeLoft(spec["booms"]["stations"])
+        it = spec.get("intake", {})
+        tx = it.get("trunk", {}).get("stations")
+        bx = spec.get("booms", {}).get("stations")
+        trunk = loft.TubeLoft(tx) if tx else None
+        boom = loft.TubeLoft(bx) if bx else None
         cw = spec.get("cockpit_well", {"x0": 1e9, "x1": -1e9})
-        tx = spec["intake"]["trunk"]["stations"]
-        bx = spec["booms"]["stations"]
+        rk = (it.get("rake_top_x", 0.0), it.get("rake_bottom_x", 0.0))
         for row in spec["fuselage"]["stations"][1:]:
             x, hw, zt, zb = row[0], row[1], row[2], row[3]
             exp = {"hw": hw, "zt": zt, "zb": zb}
-            if tx[0][0] + 0.45 <= x <= tx[-1][0]:
+            # trunk counts once the whole raked face is behind the station
+            if tx and max(rk) + (0.05 if rk[0] != rk[1] else 0.0) <= x <= tx[-1][0]:
                 p = trunk.params(x)
                 exp["hw"] = max(exp["hw"], p["yc"] + p["hw"])
                 exp["zt"] = max(exp["zt"], p["zt"])
                 exp["zb"] = min(exp["zb"], p["zb"])
-            if bx[0][0] <= x <= bx[-1][0]:
+            if bx and bx[0][0] <= x <= bx[-1][0]:
                 p = boom.params(x)
                 exp["hw"] = max(exp["hw"], p["yc"] + p["hw"])
                 exp["zt"] = max(exp["zt"], p["zt"])
                 exp["zb"] = min(exp["zb"], p["zb"])
             # the core ends in a flat cap at the last station: slice 1 cm ahead of it
             pts = slice_x(body, x - 0.01 if x >= fus.x_end else x)
+            if tx and min(rk) - 1e-6 <= x < max(rk) + (0.05 if rk[0] != rk[1] else 0.0):
+                # station cuts the raked intake face: judge the core only (inboard of the trunk)
+                p = trunk.params(max(x, tx[0][0]))
+                lim = max(p["yc"] - p["hw"] - 0.01, hw + 0.02)
+                pts = [q for q in pts if abs(q[0]) <= lim] or pts
             if not pts:
                 rep["fail"].append(f"section x={x}: no slice")
                 continue
