@@ -1,1 +1,31 @@
-{"author":"Aditya Chandrajit Deore","dependencies":{"three":"^0.188.0"},"description":"Extreme-graphics canyon flight game in Three.js — high-poly Blender plane, displacement terrain, river reflections, volumetric fog, adaptive 60fps on integrated GPUs.","devDependencies":{"@types/three":"^0.188.0","gh-pages":"^6.3.0","playwright-core":"^1.66.1","typescript":"^7.1.2","vite":"^8.4.6"},"keywords":["threejs","webgl","flight","game","blender"],"license":"MIT","name":"sky-rift-3d","scripts":{"build":"tsc --noEmit && vite build","deploy":"npm run build && gh-pages -d dist","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
+{
+  "author": "Aditya Chandrajit Deore",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "description": "Ace Combat-style Three.js fighter game: 6 high-poly Blender jets, HUD combat, missiles, volumetric clouds, ocean coast city, adaptive 60fps.",
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "gh-pages": "^6.3.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "flight",
+    "game",
+    "blender"
+  ],
+  "license": "MIT",
+  "name": "sky-rift-3d",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "deploy": "npm run build && gh-pages -d dist",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "2.0.0"
+}

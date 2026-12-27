@@ -1,67 +1,33 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Sky Rift 3D — Canyon Flight</title>
-<meta name="description" content="Extreme-graphics Three.js canyon flight game: high-poly Blender plane, displacement terrain, river reflections, volumetric fog, adaptive 60fps." />
-<link rel="stylesheet" href="/src/style.css" />
-</head>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Sky Rift 3D — Ace Combat Flight</title>
+<meta name="description" content="Three.js fighter combat: 6 Blender jets, Ace Combat HUD, missiles, volumetric clouds, ocean city coast, adaptive 60fps."/>
+<link rel="stylesheet" href="/src/style.css"/></head>
 <body>
-<canvas id="game"></canvas>
-<div id="vignette"></div>
-
+<canvas id="game"></canvas><div id="vignette"></div>
+<div id="targets"></div>
 <div id="hud" class="hidden">
-  <div id="hud-top">
-    <div class="hud-box"><span class="hud-label">SCORE</span><span id="score">0</span></div>
-    <div class="hud-box"><span class="hud-label">COMBO</span><span id="combo">×1</span></div>
-    <div class="hud-box"><span class="hud-label">HULL</span><span id="hull">♥♥♥</span></div>
-    <div class="hud-box"><span class="hud-label">ALTITUDE</span><span id="alt">0 m</span></div>
-    <div class="hud-box right"><span class="hud-label">FPS · QUALITY</span><span id="fps">—</span></div>
-  </div>
-  <div id="toast"></div>
-  <div id="speedo">
-    <div id="speed">0</div><div id="speed-unit">km/h</div>
-    <div id="nitro-wrap"><div id="nitro"></div></div>
-    <div id="nitro-label">BOOST · SHIFT</div>
-  </div>
-  <button id="pause-btn" aria-label="Pause">❚❚</button>
+  <div id="hud-tl"><div id="mission">MISSION 01 · COASTAL STRIKE</div><div>TIME <span id="time">10:00</span></div><div>SCORE <span id="score">000000</span></div><div id="objective">TARGETS 14</div></div>
+  <div id="hud-tr"><div id="fps">—</div><div id="warn"></div><div id="lock">NO LOCK</div></div>
+  <div id="speedbox">SPEED <b id="speed">0</b></div>
+  <div id="altbox">ALT <b id="alt">0</b></div>
+  <div id="cross">＋</div><div id="toast"></div>
+  <canvas id="radar" width="180" height="180"></canvas>
+  <div id="weapons"><div>GUN <b id="gun">∞</b></div><div>&gt;MSL <b id="msl">24</b></div><div>FLR <b id="flr">12</b></div><div>DMG <b id="dmg">0%</b></div><div id="jeticon">✈</div></div>
+  <button id="pause-btn">❚❚</button>
 </div>
-
-<div id="touch" class="hidden">
-  <div class="touch-side">
-    <button id="t-left">◀</button><button id="t-right">▶</button>
-  </div>
-  <div class="touch-side">
-    <button id="t-down">▼</button><button id="t-boost">BOOST</button><button id="t-up">▲</button>
-  </div>
-</div>
-
-<div id="menu">
-  <div class="menu-card">
-    <div class="menu-kicker">THREE.JS · WEBGL2 · BLENDER PIPELINE</div>
-    <h1>SKY<span>RIFT</span></h1>
-    <p class="menu-sub">Golden-hour canyon run. Thread the rings, skim the floating rocks, ride the river light.<br/>High-poly plane · displacement terrain · planar river reflections · volumetric fog · adaptive 60fps.</p>
-    <div class="paint-row" id="paints"></div>
-    <button id="start">TAKE OFF</button>
-    <div class="controls">
-      <span><b>W A S D / ←↑↓→</b> fly</span><span><b>SHIFT</b> boost</span>
-      <span><b>SPACE</b> brake</span><span><b>drag</b> steer</span><span><b>P</b> pause</span><span><b>C</b> camera</span>
-    </div>
-    <div id="best"></div>
-  </div>
-</div>
-
-<div id="gameover" class="hidden">
-  <div class="menu-card">
-    <div class="menu-kicker">HULL BREACHED</div>
-    <h1 class="small">DOWN</h1>
-    <p class="menu-sub" id="final-stats"></p>
-    <button id="restart">FLY AGAIN</button>
-  </div>
-</div>
-
-<div id="loading">LOADING CANYON…</div>
-<script type="module" src="/src/main.ts"></script>
-</body>
-</html>
+<div id="touch" class="hidden"><div class="tside"><button id="t-left">◀</button><button id="t-right">▶</button><button id="t-up">▲</button><button id="t-down">▼</button></div>
+<div class="tside"><button id="t-gun">GUN</button><button id="t-msl">MSL</button><button id="t-flr">FLR</button><button id="t-boost">BURN</button></div></div>
+<div id="menu"><div class="panel">
+<div class="kicker">THREE.JS · BLENDER · WEBGL2</div><h1>SKY<span>RIFT</span></h1>
+<p class="sub">Coastal strike. Six fighters, enemy squadron, SAMs and destroyers. Lock on, fire, flare, come home.</p>
+<div id="jets"></div>
+<div class="row"><label>TIME <select id="tod"><option value="sunset">Sunset</option><option value="day">Day</option></select></label>
+<label>QUALITY <select id="quality"><option value="auto">Auto</option><option value="ultra">Ultra</option><option value="high">High</option><option value="smooth">Smooth</option></select></label></div>
+<button id="start">▶ &nbsp;MISSION START</button>
+<div class="controls"><span><b>WASD/Arrows</b> fly</span><span><b>Q/E</b> yaw</span><span><b>SHIFT</b> afterburner</span><span><b>SPACE</b> gun</span><span><b>F</b> missile</span><span><b>G</b> flares</span><span><b>C</b> cockpit</span><span><b>P</b> pause</span></div>
+<div id="best"></div></div></div>
+<div id="gameover" class="hidden"><div class="panel center"><div class="kicker" id="go-kicker">MISSION COMPLETE</div><h1 class="small" id="go-title">RETURN TO BASE</h1><p class="sub" id="final"></p><button id="restart">FLY AGAIN</button><button id="hangar">HANGAR</button></div></div>
+<div id="loading">LOADING FIGHTERS…</div>
+<script type="module" src="/src/main.ts"></script></body></html>
