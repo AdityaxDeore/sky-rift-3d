@@ -42,13 +42,25 @@ function setTOD(mode:string){
 }
 
 // ---------- terrain / ocean / city ----------
-function noise(x:number,z:number){return Math.sin(x*0.0011+z*0.0017)*0.5+Math.sin(x*0.0031-z*0.0023)*0.3+Math.sin((x+z)*0.006)*0.2;}
+// value-noise fbm + ridged multifractal with domain warp (v3: no cone mountains)
+function hash2(x:number,z:number){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);}
+function vnoise(x:number,z:number){const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+  return hash2(xi,zi)*(1-u)*(1-v)+hash2(xi+1,zi)*u*(1-v)+hash2(xi,zi+1)*(1-u)*v+hash2(xi+1,zi+1)*u*v;}
+function fbm(x:number,z:number,oct=5){let a=0.5,f=1,s=0,n=0;for(let i=0;i<oct;i++){s+=a*vnoise(x*f,z*f);n+=a;a*=0.5;f*=2.03;}return s/n;}
+function ridged(x:number,z:number,oct=5){let a=0.55,f=1,s=0,n=0,w=1;for(let i=0;i<oct;i++){let v=1-Math.abs(vnoise(x*f,z*f)*2-1);v=v*v*w;s+=a*v;n+=a;w=Math.min(1,v*2.2);a*=0.5;f*=2.11;}return s/n;}
+function noise(x:number,z:number){return fbm(x*0.0016+7.3,z*0.0016-2.1)*2-1;}
 function terrainH(x:number,z:number){
   const coast=THREE.MathUtils.smoothstep(x,-2600,1800);
-  let h=coast*(180+noise(x,z)*260);
-  const m=Math.max(0,noise(x*0.6+900,z*0.6)-0.25);h+=coast*m*m*2600;
-  h+=coast*Math.abs(noise(x*3.7+200,z*3.7-500))*70; // ridged detail so slopes break up
-  const cityD=Math.hypot(x-1500,z+600);h*=THREE.MathUtils.clamp(cityD/1400,0.12,1);
+  const wx=x+900*(fbm(x*0.00035+3.1,z*0.00035)-0.5)*2, wz=z+900*(fbm(x*0.00035,z*0.00035+8.7)-0.5)*2;
+  let h=coast*(120+fbm(wx*0.0011,wz*0.0011)*340);
+  const mMask=THREE.MathUtils.smoothstep(fbm(wx*0.00028+11,wz*0.00028-4),0.48,0.78);
+  h+=coast*mMask*Math.pow(ridged(wx*0.00085,wz*0.00085),1.6)*2100;
+  h+=coast*ridged(wx*0.004,wz*0.004,4)*90;
+  // canyon landmark carved east
+  const cd=Math.abs(z-2600-500*Math.sin(x*0.0006));
+  h-=coast*THREE.MathUtils.smoothstep(cd,900,180)*420*THREE.MathUtils.smoothstep(x,1800,3600);
+  const cityD=Math.hypot(x-1500,z+600);h*=THREE.MathUtils.clamp(cityD/1500,0.1,1);
+  const baseD=Math.hypot(x+800,z-3200);h*=THREE.MathUtils.clamp(baseD/900,0.25,1);
   return h-30;
 }
 {
@@ -97,13 +109,14 @@ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;}
   const mat=new THREE.MeshStandardMaterial({map:wt,roughness:0.7,metalness:0.15,emissive:0xffca7a,emissiveIntensity:0.22,emissiveMap:wt});
   const city=new THREE.InstancedMesh(geo,mat,1100);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s=new THREE.Vector3();
   let placed=0,guard=0;
-  while(placed<1100&&guard++<20000){const x=1500+(Math.random()-0.5)*2600,z=-600+(Math.random()-0.5)*2600,h=terrainH(x,z);if(h<-5)continue;
-    const bh=30+Math.pow(Math.random(),2.2)*260;e.set(0,Math.random()*Math.PI,0);q.setFromEuler(e);
+  while(placed<1100&&guard++<20000){const gx=Math.floor(Math.random()*26)-13,gz=Math.floor(Math.random()*26)-13;const x=1500+gx*104+(Math.random()-0.5)*36,z=-600+gz*104+(Math.random()-0.5)*36,h=terrainH(x,z);if(h<-5)continue;
+    const dc=Math.hypot(x-1500,z+600);const bh=(26+Math.pow(Math.random(),2.2)*300)*THREE.MathUtils.clamp(1.25-dc/1900,0.25,1.25);e.set(0,(Math.random()<0.85?0:Math.PI/4),0);q.setFromEuler(e);
     v.set(x,h-2,z);s.set(34+Math.random()*46,bh,34+Math.random()*46);m.compose(v,q,s);city.setMatrixAt(placed++,m);}
   city.count=placed;city.castShadow=true;city.receiveShadow=true;scene.add(city);
-  const pine=new THREE.InstancedMesh(new THREE.ConeGeometry(9,34,7),new THREE.MeshStandardMaterial({color:0x2e5d33,roughness:0.9}),2600);
+  const pineGeo=mergeGeometries([new THREE.CylinderGeometry(0.7,1.1,9,5).translate(0,-12,0),new THREE.ConeGeometry(10,22,8).translate(0,-2,0),new THREE.ConeGeometry(7.5,19,8).translate(0,7,0),new THREE.ConeGeometry(4.5,15,7).translate(0,15,0)])!;
+  const pine=new THREE.InstancedMesh(pineGeo,new THREE.MeshStandardMaterial({color:0x2a5230,roughness:0.95,flatShading:true}),3200);
   placed=0;guard=0;
-  while(placed<2600&&guard++<30000){const x=(Math.random()-0.5)*11000,z=(Math.random()-0.5)*11000,h=terrainH(x,z);if(h<15||h>620)continue;
+  while(placed<3200&&guard++<40000){const x=(Math.random()-0.5)*11000,z=(Math.random()-0.5)*11000,h=terrainH(x,z);if(h<15||h>620)continue;
     e.set(0,Math.random()*3,0);q.setFromEuler(e);const sc=0.7+Math.random()*1.3;v.set(x,h+14*sc,z);s.set(sc,sc,sc);m.compose(v,q,s);pine.setMatrixAt(placed++,m);}
   pine.count=placed;scene.add(pine);
 }
@@ -613,16 +626,17 @@ function updateHUD(){
   const incoming=missiles.some(m=>m.active&&m.hostile&&!m.decoy);
   $('warn').textContent=incoming?'⚠ MISSILE':(speed<135?'STALL':'');
   // target boxes
-  const list=allTargets();let bi=0;
-  for(const t of list){if(bi>=tboxPool.length)break;
+  const list=allTargets().sort((a,b)=>a.obj.position.distanceToSquared(player!.position)-b.obj.position.distanceToSquared(player!.position));let bi=0;const shown:[number,number][]=[];
+  for(const t of list){if(bi>=8)break;
     tmpV.copy(t.obj.position).project(camera);
     if(tmpV.z>1||tmpV.z<-1)continue;
     const x=(tmpV.x*0.5+0.5)*W,y=(-tmpV.y*0.5+0.5)*H;
     if(x<-80||x>W+80||y<-80||y>H+80)continue;
+    if(shown.some(([sx,sy])=>Math.abs(sx-x)<110&&Math.abs(sy-y)<54)&&t!==lockTarget)continue;shown.push([x,y]);
     const d=tboxPool[bi++];d.style.display='block';d.style.left=x+'px';d.style.top=y+'px';
     d.className='tbox'+(t.kind==='enemy'?' enemy':'')+(t===lockTarget&&lockProgress>=1?' locked':'');
-    const dist=Math.round(t.obj.position.distanceTo(player.position));
-    (d.firstChild as HTMLElement).textContent=`${t.name} ${dist}`;
+    const dist=t.obj.position.distanceTo(player.position);
+    (d.firstChild as HTMLElement).textContent=`${t.name} ${dist>=1000?(dist/1000).toFixed(1)+' km':Math.round(dist)+' m'}`;
   }
   for(;bi<tboxPool.length;bi++)tboxPool[bi].style.display='none';
   // radar

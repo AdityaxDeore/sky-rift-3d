@@ -439,7 +439,7 @@ def main():
         path = os.path.join(ROOT, "public", "models", f"{a.jet}.raw.glb")
         bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=False,
                                   export_yup=True, export_apply=True, export_extras=True,
-                                  export_texcoord=True, export_normals=True, export_materials='EXPORT',
+                                  export_texcoords=True, export_normals=True, export_materials='EXPORT',
                                   export_draco_mesh_compression_enable=False)
         print("[export]", path, os.path.getsize(path))
     print("[checks]", "PASS" if report["pass"] else "FAIL")
