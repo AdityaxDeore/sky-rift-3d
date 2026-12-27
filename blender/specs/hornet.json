@@ -1,0 +1,542 @@
+{
+  "id": "hornet",
+  "name": "Hornet",
+  "type": "F/A-18-like carrier multirole",
+  "units": "metres; x aft from nose tip, y starboard, z up from FRL",
+  "dims": {
+    "H": 4.7,
+    "L": 17.1,
+    "engines": 2,
+    "note": "span 12.3 includes tip AAMs: wing tip y 5.72, tip rail adds 0.43 to y 6.15, span 12.31 in plan text. H from fin tip z 2.94 - z_ground -1.75 = 4.69, roster 4.7",
+    "span": 12.3,
+    "tails": "twin, cant 20 deg",
+    "tol": 0.02,
+    "wing_area": 37.2,
+    "x_cg": 8.89,
+    "z_ground": -1.75
+  },
+  "budgets": {
+    "lod0": 45000,
+    "lod1": 12000,
+    "lod2": 2500
+  },
+  "build": {
+    "airfoil_points_per_side_lod0": 32,
+    "contact_tol": 0.002,
+    "loft_rings": 48,
+    "note": "shared method plan 3.0; eagle.json has no build key",
+    "root_fillet_r": 0.12,
+    "segments_lod0": 64,
+    "segments_lod1": 24,
+    "segments_lod2": 10,
+    "spanwise_sections_lod0": 16,
+    "te_thickness": 0.008,
+    "trunk_union_bevel": 0.04
+  },
+  "controls": {
+    "aileron": 20,
+    "le_flap": [0, 25],
+    "note": "plan 3.0 limits, degrees; eagle.json has no controls key",
+    "rudder": 30,
+    "speed_brake": [0, 45],
+    "stab": 20
+  },
+  "fuselage": {
+    "aft_lobes": {
+      "blend_from": 13.5,
+      "lobe_r": 0.52,
+      "lobe_y": 0.56,
+      "lobe_z": -0.08,
+      "note": "plan: splits at x 16.2 into 2 nozzles r 0.52 at y +/-0.56. lobe_z, blend_from and web_half not tabled: lobe_z -0.08 is x 16.2 mid-height (zt 0.40, zb -0.55), lobe outer y 1.08 vs station hw 1.05 and top z 0.44 vs zt 0.40, so lobes protrude ~0.03-0.04 from the loft at the split. web_half 0.20 overlaps both lobes (inner edges y +/-0.04)",
+      "web_half": 0.2,
+      "x_end": 16.2
+    },
+    "columns": [
+      "x",
+      "hw",
+      "zt",
+      "zb",
+      "zw",
+      "nt",
+      "nb"
+    ],
+    "derived_stations": [
+      [8.1, 1.25, 0.6, -0.95, 0.05, 3.0, 3.3]
+    ],
+    "derived_stations_note": "not in the plan table: shape-only station between plan rows (checked rows stay exactly as tabled). x 8.1 bridges core hw 0.70 at x 7.4 to trunk hw 1.70 at x 8.8 so the intake trunk (outer y 1.68 at x 8.2) overlaps the loft instead of floating beside a near-vertical step",
+    "major_joints": [3.6, 4.2, 7.4, 8.8, 11.0, 12.72, 14.6, 16.2],
+    "major_joints_note": "not tabled per jet; windscreen/LERX/intake/wing LE/fin LE/wing TE root/stab/nozzle stations from plan text",
+    "nose_ogive_note": "not in plan; copied from eagle.json",
+    "nose_ogive_power": 0.55,
+    "speed_brake": {
+      "half_width": 0.45,
+      "kind": "dorsal",
+      "note": "speed brake not mentioned in plan 3.3 at all; derived dorsal panel between the fins (y +/-1.10) on the trunk top (zt ~0.52-0.49 over x 12.8-14.2) only to keep the eagle schema key. Omit the part if the plan omission is intentional",
+      "x0": 12.8,
+      "x1": 14.2
+    },
+    "station_notes": {
+      "0.0": "radome tip; nt/nb not tabled at tip, 2.0/2.0 as eagle tip",
+      "11.0": "fin root LE",
+      "14.6": "stab root LE",
+      "16.2": "section splits into 2 nozzles r 0.52 at y +/-0.56 (see aft_lobes); nt/nb not tabled, carried from x 14.6",
+      "17.1": "no station tabled; exits r 0.40 dry / 0.50 AB in nozzle",
+      "2.4": "gun port top centreline x 1.4, soot decal (see hardpoints Gun)",
+      "3.6": "windscreen base",
+      "4.8": "zt 0.66 is sill; LERX starts x 4.2",
+      "6.6": "hw 0.66 is core; LERX edge hw 1.10 (see lerx)",
+      "7.4": "hw 0.70 core / LERX 1.40; zb -0.65 core / -0.95 intake. Intake lips",
+      "8.8": "hw 1.70 is trunk; wing root LE, LERX meets wing"
+    },
+    "stations": [
+      [0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0],
+      [1.0, 0.28, 0.26, -0.26, 0.0, 2.0, 2.0],
+      [2.4, 0.46, 0.46, -0.44, 0.0, 2.0, 2.2],
+      [3.6, 0.56, 0.62, -0.55, 0.0, 2.2, 2.4],
+      [4.8, 0.6, 0.66, -0.6, 0.0, 2.3, 2.6],
+      [6.6, 0.66, 0.68, -0.62, 0.05, 2.5, 2.8],
+      [7.4, 0.7, 0.62, -0.65, 0.05, 2.6, 3.0],
+      [8.8, 1.7, 0.58, -0.95, 0.05, 3.2, 3.5],
+      [11.0, 1.62, 0.55, -0.8, 0.05, 3.5, 3.5],
+      [13.5, 1.4, 0.5, -0.7, 0.0, 3.5, 3.5],
+      [14.6, 1.3, 0.48, -0.65, 0.0, 3.5, 3.0],
+      [16.2, 1.05, 0.4, -0.55, 0.0, 3.5, 3.0]
+    ]
+  },
+  "lerx": {
+    "droop_deg": -2.0,
+    "edge_z": [
+      [4.2, 0.45],
+      [6.6, 0.36],
+      [7.4, 0.32],
+      [8.8, 0.25]
+    ],
+    "fence_slot_x": 6.8,
+    "le_sweep_deg": 77.0,
+    "note": "plan: from (x 4.2, y 0.62) to wing LE root (x 8.8, y 1.65), LE sweep approx 77 deg, thickness 0.08, droop -2 deg, fence slot at x 6.8 panel only. Intermediate planform points are the tabled station LERX half-widths (1.10 at x 6.6, 1.40 at 7.4). Edge z and root embed not tabled, derived: root edge embeds inboard to y 0.40 inside the core (hw 0.60-0.70) and edge z falls to wing z 0.25 at (8.8, 1.65) so LERX, wing root and body contact; intake top z -0.05 is below the LERX underside. Eagle.json has no lerx key",
+    "planform": [
+      [4.2, 0.62],
+      [6.6, 1.1],
+      [7.4, 1.4],
+      [8.8, 1.65]
+    ],
+    "root_embed": 0.12,
+    "root_y": 0.4,
+    "thickness": 0.08
+  },
+  "booms": {
+    "columns": [
+      "x",
+      "yc",
+      "hw",
+      "zt",
+      "zb",
+      "n"
+    ],
+    "count": 2,
+    "note": "tail booms not tabled in plan. Sized so fin root y 1.10, root_z 0.40 sits in the boom top (zt 0.42 at x 11.0) and stab root y 1.30 embeds in the boom outer side (yc 1.18 + hw 0.22 = 1.40) aft where the trunk narrows past the stab root (hw 1.30 at x 14.6, nozzle lobe outer 1.08 at 16.2, stab root chord runs to x 17.2). Forward stations are buried in the trunk (hw 1.62 at x 11.0) and emerge as it narrows, so the boom contacts the body along its whole length. tip_x 17.25 is past L 17.1, within the 2% bbox tolerance, as eagle boom tip 19.45 is past its L",
+    "stations": [
+      [10.8, 1.18, 0.22, 0.42, -0.3, 2.5],
+      [13.5, 1.18, 0.22, 0.4, -0.32, 2.5],
+      [14.6, 1.18, 0.22, 0.38, -0.34, 2.5],
+      [16.2, 1.16, 0.2, 0.32, -0.3, 2.5],
+      [17.0, 1.14, 0.14, 0.22, -0.2, 2.2]
+    ],
+    "tip_x": 17.25
+  },
+  "intake": {
+    "cavity": {
+      "columns": [
+        "x",
+        "yc",
+        "hw",
+        "zt",
+        "zb",
+        "n"
+      ],
+      "note": "duct cavity subtracted from body, not tabled; starts ahead of the face so the boolean leaves a 0.03 lip, bends inboard and up to the compressor face at x 10.6 (3.2 m duct as tabled)",
+      "stations": [
+        [7.1, 1.15, 0.33, -0.08, -0.92, 4.0],
+        [8.2, 1.18, 0.4, 0.1, -0.9, 4.0],
+        [9.5, 1.1, 0.38, 0.15, -0.8, 3.5],
+        [10.0, 0.92, 0.37, 0.2, -0.62, 3.0],
+        [10.6, 0.75, 0.36, 0.28, -0.48, 2.5]
+      ]
+    },
+    "compressor": {
+      "blades": 28,
+      "depth": 3.2,
+      "note": "compressor not tabled for hornet; depth set to duct depth 3.2 (face x 7.4 to cavity end x 10.6), r 0.38 fits cavity end (yc 0.75, zt 0.28, zb -0.48, centre z -0.10) and bends inboard toward engine y 0.56, blades copied from eagle",
+      "r": 0.38
+    },
+    "count": 2,
+    "duct_depth": 3.2,
+    "face_height": 0.9,
+    "face_width": 0.72,
+    "face_yc": 1.15,
+    "face_zb": -0.95,
+    "face_zt": -0.05,
+    "kind": "d_shaped",
+    "lip": 0.03,
+    "lip_note": "plan: D-shaped, flat inner side vertical, half-ellipse outer, 0.72 w x 0.90 h, centre y +/-1.15, z -0.05 to -0.95, under LERX, lip at x 7.4 raked 8 deg bottom forward. Rake split derived: bottom lip at tabled x 7.4, top lip 0.90*tan(8 deg) = 0.13 aft. Lip thickness not tabled, eagle value. D-shape flat inner side is not a superellipse; trunk/cavity n 4.0 approximates it and will round the inner wall",
+    "rake_bottom_x": 7.4,
+    "rake_top_x": 7.53,
+    "splitter": {
+      "aft_embed_x": 8.2,
+      "gap": 0.07,
+      "length": 0.9,
+      "note": "plan: splitter plate on inner side, gap 0.07. Thickness/x/length/y derived: plate at y 0.72 is 0.07 inboard of the face inner edge y 0.79 and overlaps the core side (hw 0.70 at x 7.4) so it contacts both",
+      "thickness": 0.02,
+      "x0": 7.2,
+      "y": 0.72
+    },
+    "trunk": {
+      "columns": [
+        "x",
+        "yc",
+        "hw",
+        "zt",
+        "zb",
+        "n"
+      ],
+      "note": "intake trunk loft not tabled in plan. Face ring is the tabled D mouth (0.72 x 0.90 at yc 1.15) raked between rake_bottom_x and rake_top_x. Aft stations rise into and stay inside the trunk loft (hw 1.70 at x 8.8, 1.62 at 11.0) so the union contacts, then bury toward the engine centreline y 0.56",
+      "stations": [
+        [7.4, 1.15, 0.36, -0.05, -0.95, 4.0],
+        [8.2, 1.2, 0.48, 0.25, -0.95, 4.0],
+        [8.8, 1.25, 0.5, 0.45, -0.95, 4.0],
+        [11.0, 1.15, 0.48, 0.4, -0.85, 4.0],
+        [13.0, 0.95, 0.42, 0.3, -0.7, 3.5],
+        [14.0, 0.8, 0.35, 0.2, -0.6, 3.0]
+      ]
+    },
+    "white_depth": 0.4,
+    "white_depth_note": "not tabled for hornet; eagle plan value, shared intake-interior rule"
+  },
+  "wing": {
+    "dihedral_deg": -3.0,
+    "fold_note": "plan: fold line at y 3.90, deep panel line only",
+    "fold_y": 3.9,
+    "le_sweep_deg": 26.7,
+    "rib_pitch": 0.55,
+    "root_chord": 3.92,
+    "root_embed": 0.12,
+    "root_le_x": 8.8,
+    "root_note": "root y 1.65 is inside trunk hw 1.70 at x 8.8 and LERX meets the root LE at (8.8, 1.65, z 0.25)",
+    "root_y": 1.65,
+    "spars": [0.15, 0.7],
+    "spars_note": "not in plan sections 2-3; copied from eagle.json",
+    "surfaces": [
+      {
+        "eta": [0.0, 1.0],
+        "name": "LEFlap",
+        "side": "le",
+        "xi": 0.18
+      },
+      {
+        "eta": [0.0, 0.53],
+        "name": "TEFlap",
+        "side": "te",
+        "xi": 0.75
+      },
+      {
+        "eta": [0.55, 1.0],
+        "name": "Aileron",
+        "side": "te",
+        "xi": 0.75
+      }
+    ],
+    "surfaces_note": "plan: LEF 0.18c full span, aileron 0.25c outer 45%, TEF inboard. xi is hinge chord fraction (eagle convention); side le is new, eagle builder only cuts TE surfaces. TEF/aileron split eta 0.53/0.55 derived from aileron outer 45%",
+    "tc_root": 0.05,
+    "tc_tip": 0.035,
+    "te_note": "root TE x 12.72, tip TE x 12.54, TE approx -2.5 deg slightly forward as tabled",
+    "te_sweep_deg": -2.5,
+    "te_thickness": 0.008,
+    "tip_chamfer": 0.0,
+    "tip_chamfer_note": "not tabled; tip covered by tip rail, 0 keeps eagle schema key",
+    "tip_chord": 1.69,
+    "tip_le_x": 10.85,
+    "tip_rail": {
+      "note": "plan: tip rail adds 0.43 m, span 12.31 with SRAAMs. Rail section not tabled",
+      "store": "SRAAM",
+      "y0": 5.72,
+      "y1": 6.15
+    },
+    "tip_y": 5.72,
+    "z": 0.25
+  },
+  "stab": {
+    "all_moving": true,
+    "dihedral_deg": -2.0,
+    "dogtooth": {
+      "eta": 0.0,
+      "le_step": 0.0
+    },
+    "dogtooth_note": "no dogtooth in plan; zeroed to keep eagle schema key",
+    "le_sweep_deg": 43.0,
+    "pivot_note": "not tabled; copied from eagle",
+    "pivot_xi": 0.4,
+    "root_chord": 2.6,
+    "root_embed": 0.16,
+    "root_le_x": 14.6,
+    "root_note": "root y 1.30 equals trunk hw at x 14.6; embed 0.16 and the boom (outer y 1.40) keep the root chord, which runs to x 17.2 past the narrowing trunk, in contact",
+    "root_y": 1.3,
+    "tc_note": "stab t/c not tabled; copied from eagle stab. Tip TE x 17.46 overhangs nozzles as tabled; anhedral -2 tabled, eagle builder ignores stab dihedral",
+    "tc_root": 0.045,
+    "tc_tip": 0.035,
+    "te_thickness": 0.006,
+    "tip_chord": 1.0,
+    "tip_y": 3.29,
+    "z": -0.1
+  },
+  "fins": {
+    "cant_deg": 20.0,
+    "count": 2,
+    "height": 2.7,
+    "le_sweep_deg": 35.0,
+    "root_chord": 3.5,
+    "root_embed": 0.08,
+    "root_le_x": 11.0,
+    "root_note": "root chord x 11.0-14.5 at y 1.10, z 0.40 is below the trunk top surface there (z ~0.51 at x 11.0) and inside the boom top (zt 0.42-0.38), so the root contacts along its length",
+    "root_z": 0.4,
+    "rudder": {
+      "eta": [0.05, 0.75],
+      "xi": 0.7
+    },
+    "rudder_note": "rudder size not tabled for hornet; xi 0.70 (0.30c) from eagle/viper, eta derived",
+    "tc": 0.04,
+    "tc_note": "fin t/c not tabled; eagle fin value. Height is span along the canted fin: tip z 0.40 + 2.70*cos(20 deg) = 2.94, H = 4.69 as tabled",
+    "te_thickness": 0.006,
+    "tip_band": 0.25,
+    "tip_band_note": "not tabled; copied from eagle",
+    "tip_chord": 1.3,
+    "y": 1.1
+  },
+  "canopy": {
+    "bubble": {
+      "embed": 0.03,
+      "half_width": [
+        [4.6, 0.52],
+        [5.0, 0.56],
+        [6.0, 0.54],
+        [6.8, 0.28]
+      ],
+      "n": 2.2,
+      "peak": [
+        [4.6, 1.12],
+        [5.0, 1.22],
+        [5.8, 1.16],
+        [6.8, 0.72]
+      ],
+      "x0": 4.6,
+      "x1": 6.8
+    },
+    "glass_thickness": 0.008,
+    "note": "plan: windscreen x 3.6-4.6 with 2 side frames 0.05, one-piece canopy x 4.6-6.8, peak z 1.22 at x 5.0, sill half-width 0.56, light grey tint. pieces 3, base_half_width, corner_t, reflect_boost and all peak/half_width curve points except peak (5.0, 1.22) and max half-width 0.56 are derived to keep the eagle schema; bubble aft end lands on the fuselage top (zt ~0.68 at x 6.8) so the glass contacts the sill",
+    "reflect_boost": 0.1,
+    "tint": "light_grey",
+    "windscreen": {
+      "base_half_width": 0.36,
+      "corner_t": 0.6,
+      "frame": 0.05,
+      "pieces": 3,
+      "x0": 3.6,
+      "x1": 4.6
+    }
+  },
+  "cockpit": {
+    "dep": [4.9, 0.92],
+    "dep_note": "plan section 6 table (eagle.json carries dep); headroom 0.30",
+    "seats": 1,
+    "tub": {
+      "floor_dz": -1.05,
+      "half_width": 0.44,
+      "x_aft": 0.6,
+      "x_fwd": -1.1
+    }
+  },
+  "nozzle": {
+    "count": 2,
+    "flameholder_depth": 1.4,
+    "heat_tint": [
+      "#b08a4a",
+      "#4a4f7a",
+      "#6f7378"
+    ],
+    "note": "plan: 2 nozzles, 12 petals each, length 1.0, exit r 0.40 dry to 0.50 AB. Petal x0 16.1 = L - length as in eagle, 0.1 ahead of the tabled split station x 16.2 r 0.52. Shroud, r_base, r_in, thickness, fill, flameholder depth, tail cone, heat tint and nozzle centre z not tabled for hornet, derived/copied from eagle; z -0.08 is the x 16.2 station mid-height",
+    "petals": {
+      "count": 12,
+      "fill": 0.92,
+      "length": 1.0,
+      "r_base": 0.5,
+      "r_exit_ab": 0.5,
+      "r_exit_dry": 0.4,
+      "thickness": 0.02,
+      "x0": 16.1
+    },
+    "shroud": {
+      "r_in": 0.44,
+      "r_out0": 0.52,
+      "r_out1": 0.5,
+      "x0": 15.5,
+      "x1": 16.1
+    },
+    "tail_cone": {
+      "length": 0.6,
+      "r": 0.18,
+      "x0": 15.5
+    },
+    "y": 0.56,
+    "z": -0.08
+  },
+  "afterburner": {
+    "core_colours": [
+      "#ffd9a0",
+      "#ff7a2a"
+    ],
+    "core_cone_len": 2.0,
+    "dry_turbine_emissive": "#5a1a08",
+    "dry_turbine_emissive_strength": 0.15,
+    "flicker": 0.06,
+    "flicker_hz": 18,
+    "hold_s": 0.3,
+    "note": "plan 3.7, all AB jets; eagle.json has no afterburner key",
+    "outer_alpha_root": 0.25,
+    "outer_colour": "#3a6cff",
+    "outer_cone_len": 4.5,
+    "petal_open_s": 0.4,
+    "shock_diamonds": 5,
+    "shock_spacing": 0.55,
+    "throttle_min": 0.95
+  },
+  "stores": {
+    "MRAAM": {
+      "diameter": 0.178,
+      "fins": "4 mid + 4 tail, span 0.53",
+      "length": 3.65
+    },
+    "SRAAM": {
+      "diameter": 0.127,
+      "fins": "4 canards + 4 tail, span 0.64",
+      "length": 2.87,
+      "station": "tip rails"
+    },
+    "bomb_2000lb": {
+      "diameter": 0.46,
+      "fins": "4 tail, span 0.64",
+      "length": 3.84
+    },
+    "note": "plan 3.8 real-scale stores relevant to hornet; eagle.json has no stores key. Pylons airfoil chord 1.2 thickness 0.10, must touch wing underside and store",
+    "pylon": {
+      "chord": 1.2,
+      "thickness": 0.1
+    }
+  },
+  "gear": {
+    "Gear_Nose": {
+      "door_dy": 0.26,
+      "door_len": 1.0,
+      "fork": true,
+      "rake": -0.12,
+      "strut_r": 0.07,
+      "strut_top_z": -0.55,
+      "tyre_r": 0.3,
+      "tyre_w": 0.18,
+      "x": 5.0,
+      "y": 0.0
+    },
+    "Gear_R": {
+      "door_dy": -0.24,
+      "door_len": 1.6,
+      "rake": 0.0,
+      "strut_r": 0.09,
+      "strut_top_z": -0.8,
+      "tyre_r": 0.42,
+      "tyre_w": 0.24,
+      "wheel_dy": 0.17,
+      "x": 10.2,
+      "y": 1.05
+    },
+    "note": "gear not in plan sections 2-3 at all; derived for hangar (z_ground -1.75), sized so tyre bottoms sit on z_ground and strut tops embed in the body. Positions are guesses, not plan numbers"
+  },
+  "cockpit_well": {
+    "floor_z": -0.13,
+    "inset": 0.07,
+    "max_hw": 0.44,
+    "note": "not tabled; derived inside canopy x 3.6-6.8, floor = dep z 0.92 + tub floor_dz -1.05",
+    "x0": 4.0,
+    "x1": 6.5
+  },
+  "hardpoints": {
+    "Gun": [1.4, 0.0, 0.34],
+    "MSL_1": [9.8, 2.6, -0.05],
+    "MSL_2": [10.2, 4.0, -0.15],
+    "note": "MSL points not in plan sections 2-3, derived guesses in eagle schema form; Gun x 1.4 top centreline is tabled in plan 3.3 station note, z 0.34 is the fuselage top there"
+  },
+  "paint": {
+    "antiglare": "#1d1f22",
+    "band": "#6b7480",
+    "fin_band": "#5a6a7a",
+    "lower": "#8a929a",
+    "metalness": 0.05,
+    "note": "upper FS36320 / lower FS36375 from plan 5.4 table, as eagle.json carries paint; no disruptive band tabled for hornet so band = upper. Antiglare, radome_value, fin_band, tub, seat copied from eagle",
+    "radome_value": -0.08,
+    "roughness": 0.58,
+    "seat": "#3d4a36",
+    "tub": "#4f5357",
+    "upper": "#6b7480"
+  },
+  "lod": {
+    "lod0": {
+      "airfoil": 32,
+      "boom_ring": 24,
+      "boom_rings": 20,
+      "canopy_len": 16,
+      "canopy_ring": 32,
+      "cockpit": true,
+      "fin_span": 12,
+      "frames": true,
+      "petal_ang": 3,
+      "petal_len": 4,
+      "ring": 64,
+      "rings": 48,
+      "span": 16,
+      "trunk_ring": 32,
+      "trunk_rings": 26
+    },
+    "lod1": {
+      "airfoil": 12,
+      "boom_ring": 12,
+      "boom_rings": 10,
+      "canopy_len": 8,
+      "canopy_ring": 16,
+      "cockpit": false,
+      "fin_span": 4,
+      "frames": false,
+      "petal_ang": 1,
+      "petal_len": 1,
+      "ring": 24,
+      "rings": 30,
+      "span": 6,
+      "trunk_ring": 16,
+      "trunk_rings": 12
+    },
+    "lod2": {
+      "airfoil": 5,
+      "boom_ring": 8,
+      "boom_rings": 5,
+      "canopy_len": 4,
+      "canopy_ring": 8,
+      "cockpit": false,
+      "fin_span": 2,
+      "frames": false,
+      "petal_ang": 0,
+      "petal_len": 0,
+      "ring": 10,
+      "rings": 14,
+      "span": 2,
+      "trunk_ring": 8,
+      "trunk_rings": 5
+    },
+    "note": "plan 3.0 tables only fuselage 48 rings x 64 segments LOD0, 24 segments LOD1, 10 segments LOD2, airfoil 32 points/side and 16 spanwise sections LOD0. All other resolutions not tabled, copied from eagle.json lod. Deviations from eagle: lod0 rings 48 not 64 and lod2 ring 10 not 12, to match plan 3.0. Extra keys for LERX part have no eagle equivalent and are not added; builder must reuse wing/span resolutions for it"
+  }
+}
